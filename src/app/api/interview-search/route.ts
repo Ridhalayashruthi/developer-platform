@@ -195,7 +195,14 @@ export async function POST(req: NextRequest) {
   const paidRegion = country && paidRegions.has(country);
   const regionAllowed = !paidRegion || process.env.GEMINI_PAID_SERVICE === 'true';
   let aiStatus: 'not-requested' | 'unavailable' | 'no-result' = request.adultConfirmed ? 'unavailable' : 'not-requested';
-  if (apiKey && request.adultConfirmed && regionAllowed && !req.signal.aborted && allowGeneration(req)) {
+  const generationBlock = !request.adultConfirmed || req.signal.aborted
+    ? null
+    : !apiKey ? 'missing-key'
+    : !regionAllowed ? 'region-restricted'
+    : !allowGeneration(req) ? 'rate-limited'
+    : null;
+  if (generationBlock) console.info('[interview-search] fallback:', generationBlock);
+  if (apiKey && request.adultConfirmed && !req.signal.aborted && !generationBlock) {
     try {
       const api = new GoogleGenAI({ apiKey });
       const result = await api.models.generateContent({
@@ -214,9 +221,13 @@ export async function POST(req: NextRequest) {
         if (questions.length) return json({ source: 'ai-live', questions });
       }
       aiStatus = 'no-result';
-    } catch {
-      // Log only an operational category, never prompts, payloads, or credentials.
-      console.warn('[interview-search] provider request failed');
+      console.info('[interview-search] fallback: unusable-provider-response');
+    } catch (error) {
+      // Record the numeric status only; provider messages can contain sensitive data.
+      const rawStatus = error && typeof error === 'object' && 'status' in error ? error.status : null;
+      const status = typeof rawStatus === 'number' && rawStatus >= 400 && rawStatus <= 599 ? rawStatus : null;
+      const reason = error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError') ? 'timeout-or-abort' : 'provider-error';
+      console.warn('[interview-search] fallback:', reason, status);
     }
   }
   const questions = curatedMatches(request);
