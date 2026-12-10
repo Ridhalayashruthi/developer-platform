@@ -9,14 +9,14 @@ export default function HomePage() {
   const financeTools = tools.filter((t) => t.category === "finance");
 
   return (
-    <main className="pb-20">
+    <div className="pb-12">
       {/* Hero Section */}
-      <section className="pt-16 pb-14 border-b border-slate-800/80">
+      <section className="border-b border-slate-800/80 bg-linear-to-b from-violet-950/25 to-transparent py-12 sm:py-16">
         <Container>
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1 text-xs font-medium text-violet-300">
               <Sparkles className="w-3.5 h-3.5" />
-              100% Client-Side • Zero Uploads • Instant Execution
+              Browser tools with local processing
             </div>
 
             <h1 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
@@ -36,7 +36,7 @@ export default function HomePage() {
                 href="/tools"
                 className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-500 transition"
               >
-                Explore All 12 Tools
+                Explore all tools
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
@@ -44,14 +44,14 @@ export default function HomePage() {
                 href="/tools/pdf-signer"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-violet-500 hover:text-white transition"
               >
-                ✍️ Open DevDocuSign
+                Sign a PDF
               </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-6 text-xs text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                Files never leave your device
+                PDF files stay on your device
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Zap className="w-4 h-4 text-violet-400" />
@@ -91,7 +91,21 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Developer Utilities (9 Cards - 3x3 Grid) */}
+      <section className="pt-6" aria-labelledby="interview-practice-link">
+        <Container>
+          <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/55 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div className="space-y-1">
+              <h2 id="interview-practice-link" className="font-semibold text-white">Preparing for a developer interview?</h2>
+              <p className="text-sm text-slate-300">Browse the question bank or request practice for a specific role, topic, and level.</p>
+            </div>
+            <Link href="/interview" className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-violet-500/40 px-4 py-3 text-sm font-semibold text-violet-200 hover:bg-violet-500/10">
+              Practice interview questions <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Developer Utilities */}
       <section className="pt-14">
         <Container>
           <div className="flex items-end justify-between mb-6">
@@ -186,6 +200,6 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
-    </main>
+    </div>
   );
 }

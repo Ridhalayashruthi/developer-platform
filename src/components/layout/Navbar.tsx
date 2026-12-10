@@ -20,7 +20,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/" ? pathname === "/" : (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090D16]/85 backdrop-blur-md">
@@ -35,6 +35,7 @@ export default function Navbar() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     className={`text-sm font-medium transition ${
                       isActive(item.href)
                         ? "text-violet-400"
@@ -54,34 +55,36 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 p-2 text-slate-300 hover:border-violet-500 hover:text-white transition"
+            aria-controls="mobile-site-navigation"
+            className="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 min-h-11 min-w-11 p-2 text-slate-300 hover:border-violet-500 hover:text-white transition"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {/* Mobile Drawer */}
-        {mobileOpen && (
-          <nav
-            aria-label="Mobile Navigation"
-            className="md:hidden border-t border-slate-800 py-4 space-y-2"
-          >
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                  isActive(item.href)
-                    ? "bg-violet-950/60 text-violet-300 border border-violet-700/50"
-                    : "text-slate-300 hover:bg-slate-900 hover:text-white"
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-        )}
+        <nav
+          id="mobile-site-navigation"
+          aria-label="Mobile Navigation"
+          hidden={!mobileOpen}
+          className="md:hidden border-t border-slate-800 py-4 space-y-2"
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                isActive(item.href)
+                  ? "bg-violet-950/60 text-violet-300 border border-violet-700/50"
+                  : "text-slate-300 hover:bg-slate-900 hover:text-white"
+              }`}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
       </Container>
     </header>
   );

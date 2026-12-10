@@ -56,13 +56,16 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className='min-h-screen flex flex-col bg-background text-foreground'>
+        <a href='#main-content' className='sr-only z-[60] rounded-lg bg-slate-900 px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3'>
+          Skip to content
+        </a>
         <Navbar />
-        <main className='flex-1'>{children}</main>
+        <main id='main-content' tabIndex={-1} className='flex-1'>{children}</main>
         <Footer />
+        {process.env.NODE_ENV === 'production' && (
+          <GoogleAnalytics gaId='G-J6920SV1L5' />
+        )}
       </body>
-      {process.env.NODE_ENV === 'production' && (
-        <GoogleAnalytics gaId='G-J6920SV1L5' />
-      )}
     </html>
   );
 }

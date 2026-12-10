@@ -82,6 +82,16 @@ Use code with caution.
 
 Copy code text to clipboard.
 
+#### Interview practice
+
+The curated bank works without any API key. Custom practice only calls Gemini after the visitor explicitly submits an adult-confirmed request. Prompts are not embedded in share links or written to a cache by this endpoint.
+
+- `GEMINI_API_KEY`: optional server-only credential. Without it, custom practice returns relevant matches from the bank.
+- `GEMINI_MODEL`: optional provider model override. Default: `gemini-3.5-flash-lite`.
+- `GEMINI_PAID_SERVICE`: leave unset unless the configured Google Cloud project has active billing. With Vercel country detection, requests from the EEA, Switzerland, and the UK fall back to the bank unless this is set to `true`.
+
+The endpoint enforces a per-instance request budget. Set quotas in the provider project before opening AI generation to public traffic; instance limits are not a deployment-wide spending cap.
+
 #### 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).

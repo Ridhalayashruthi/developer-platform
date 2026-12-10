@@ -1,127 +1,70 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | DevToolkit Hub',
-  description:
-    'Privacy Policy for DevToolkit Hub, including details on client-side processing, Google Analytics, and Google AdSense.',
+  title: 'Privacy Policy',
+  description: 'How DevToolkit Hub handles browser tool inputs, interview practice requests, and site analytics.',
 };
+
+const linkClass = 'text-violet-300 underline underline-offset-4 hover:text-violet-200';
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className='max-w-3xl mx-auto px-4 py-12 space-y-6'>
-      <h1 className='text-3xl font-bold'>Privacy Policy for DevToolkit Hub</h1>
-      <p className='text-sm text-gray-500'>Last Updated: November 22, 2026</p>
+    <article className="mx-auto max-w-3xl space-y-8 px-5 py-12 sm:py-16">
+      <header className="space-y-3 border-b border-slate-800 pb-6">
+        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Privacy Policy</h1>
+        <p className="text-sm text-slate-400">DevToolkit Hub · Updated December 10, 2026</p>
+        <p className="leading-relaxed text-slate-300">
+          Most tools run in your browser. AI interview practice and site analytics work differently.
+          Here is what each feature sends and why.
+        </p>
+      </header>
 
-      <p>
-        At <strong>DevToolkit Hub</strong> (accessible from{' '}
-        <code>https://devtoolkit-hub.vercel.app/</code>), one of our main
-        priorities is the privacy of our visitors. This Privacy Policy outlines
-        the types of information collected and recorded by DevToolkit Hub and
-        how we use it.
-      </p>
-
-      <section className='space-y-2'>
-        <h2 className='text-xl font-semibold'>
-          1. Client-Side Data Processing
-        </h2>
-        <p>
-          All developer utilities available on DevToolkit Hub (such as JSON
-          formatting, Base64 encoding/decoding, regex testing, and token
-          inspection) operate primarily{' '}
-          <strong>client-side within your web browser</strong>. Input data
-          pasted into our tools is processed locally on your device and is not
-          permanently stored on our servers.
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold text-white">Browser tools and saved progress</h2>
+        <p className="leading-relaxed text-slate-300">
+          The PDF Signer, JSON Formatter, JWT Decoder and similar browser utilities process
+          their tool inputs on your device. Those inputs are not sent to DevToolkit Hub for
+          processing. Interview progress you mark in the question bank is saved in browser
+          storage on this device; clearing that storage removes the saved progress.
         </p>
       </section>
 
-      <section className='space-y-2'>
-        <h2 className='text-xl font-semibold'>
-          2. Log Files &amp; Google Analytics (GA4)
-        </h2>
-        <p>
-          DevToolkit Hub uses standard log files and{' '}
-          <strong>Google Analytics (GA4)</strong> to understand how visitors
-          interact with our website. Information collected includes anonymized
-          IP addresses, browser type, Internet Service Provider (ISP), date/time
-          stamps, referring/exit pages, and event interactions to improve site
-          performance and fix broken links.
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold text-white">AI interview practice</h2>
+        <p className="leading-relaxed text-slate-300">
+          When you explicitly submit a request for personalized questions, DevToolkit Hub sends
+          your prompt and selected difficulty to its server and, when AI generation is available,
+          to Google Gemini to generate a response. Do not enter passwords, private code,
+          confidential job documents or personal information. You can browse the curated
+          question bank without submitting an AI prompt.
+        </p>
+        <a className={linkClass} href="https://ai.google.dev/gemini-api/terms">Google Gemini API terms and data-use information</a>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold text-white">Analytics and advertising</h2>
+        <p className="leading-relaxed text-slate-300">
+          The live site uses Google Analytics 4 to understand which pages people use and how
+          they interact with the site. Google Analytics can use cookies and receive device,
+          browser, and approximate location information. See{' '}
+          <a className={linkClass} href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner sites</a>.
+          You can manage cookies in your browser and use{' '}
+          <a className={linkClass} href="https://tools.google.com/dlpage/gaoptout">Google’s Analytics opt-out add-on</a>.
+        </p>
+        <p className="leading-relaxed text-slate-300">
+          DevToolkit Hub does not currently serve AdSense ads. If advertising is enabled in
+          the future, this policy will be updated to describe the advertising services and
+          available choices.
         </p>
       </section>
 
-      <section className='space-y-2'>
-        <h2 className='text-xl font-semibold'>3. Cookies and Web Beacons</h2>
-        <p>
-          DevToolkit Hub uses cookies to store visitors&apos; preferences and
-          optimize user experience by customizing web page content based on
-          browser type or other technical information.
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold text-white">Contact</h2>
+        <p className="leading-relaxed text-slate-300">
+          For privacy questions or requests, email{' '}
+          <a className={linkClass} href="mailto:shruthilakshmanan21@gmail.com">shruthilakshmanan21@gmail.com</a>.
         </p>
       </section>
-
-      <section className='space-y-2'>
-        <h2 className='text-xl font-semibold'>
-          4. Google AdSense &amp; DoubleClick DART Cookie
-        </h2>
-        <p>
-          <strong>Google</strong> is a third-party vendor on our site and uses
-          cookies (known as <strong>DART cookies</strong>) to serve ads to
-          visitors based upon their visit to{' '}
-          <code>https://devtoolkit-hub.vercel.app/</code> and other websites on
-          the internet.
-        </p>
-        <ul className='list-disc pl-6 space-y-1'>
-          <li>
-            Visitors may decline the use of DART cookies by visiting the{' '}
-            <a
-              href='https://google.com'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-blue-600 underline'
-            >
-              Google Ad and Content Network Privacy Policy
-            </a>
-            .
-          </li>
-          <li>
-            Users can opt out of personalized advertising anytime via{' '}
-            <a
-              href='https://google.com'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-blue-600 underline'
-            >
-              Google Ads Settings
-            </a>
-            .
-          </li>
-        </ul>
-      </section>
-
-      <section className='space-y-2'>
-        <h2 className='text-xl font-semibold'>
-          5. GDPR &amp; CCPA Data Protection Rights
-        </h2>
-        <p>
-          Depending on your region, you have the right to request access to,
-          correction of, or deletion of personal data, and to opt out of
-          non-essential analytics and advertising cookies via your browser
-          settings.
-        </p>
-      </section>
-
-      <section className='space-y-2'>
-        <h2 className='text-xl font-semibold'>6. Contact Information</h2>
-        <p>
-          If you have any questions about this Privacy Policy, please contact us
-          at{' '}
-          <a
-            href='mailto:shruthilakshmanan21@gmail.com'
-            className='text-blue-600 underline'
-          >
-            shruthilakshmanan21@gmail.com
-          </a>
-          .
-        </p>
-      </section>
-    </main>
+    </article>
   );
 }
