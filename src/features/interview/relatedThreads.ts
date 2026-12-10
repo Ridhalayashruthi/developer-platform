@@ -1,4 +1,7 @@
+export const MAX_COMMUNITY_PAGE = 5;
+
 export type RelatedThread = {
+  site: 'Stack Overflow' | 'Software Engineering';
   title: string;
   url: string;
   author: string;
@@ -36,17 +39,30 @@ const concepts = [
   ['flexbox', /\bflexbox\b/i],
   ['pagination', /\b(?:pagination|infinite scroll)\b/i],
   ['generics', /\bgenerics?\b/i],
+  ['state management', /\b(?:state management|redux)\b/i],
+  ['virtualization', /\b(?:virtualization|virtualized|windowing)\b/i],
+  ['event loop', /\b(?:event loop|microtasks?|macrotasks?)\b/i],
+  ['caching', /\b(?:cach(?:e|ing)|redis)\b/i],
+  ['testing', /\b(?:testing|jest|cypress|playwright)\b/i],
+  ['REST', /\b(?:rest api|restful|api design)\b/i],
 ] as const;
 
 export function relatedSearch(query: string) {
   const tag = topics.find(([, pattern]) => pattern.test(query))?.[0];
-  const concept = concepts.find(([, pattern]) => pattern.test(query))?.[0];
+  const concept = concepts.find(([keyword, pattern]) => pattern.test(query) && (keyword !== 'useEffect' || tag === 'reactjs' || /\buseEffect\b/i.test(query)))?.[0];
   return tag ? { tag, concept } : concept ? { tag: undefined, concept } : null;
 }
 
 const licenses = new Set(['CC BY-SA 2.5', 'CC BY-SA 3.0', 'CC BY-SA 4.0']);
-const cache = new Map<string, { expires: number; threads: RelatedThread[] }>();
-let nextRequest = 0;
+type ThreadPage = { threads: RelatedThread[]; hasMore: boolean; unavailable: boolean };
+const cache = new Map<string, { expires: number; result: ThreadPage }>();
+const blockedUntil = new Map<string, number>();
+const EMPTY: ThreadPage = { threads: [], hasMore: false, unavailable: false };
+const UNAVAILABLE: ThreadPage = { ...EMPTY, unavailable: true };
+const sites = {
+  stackoverflow: { site: 'Stack Overflow', host: 'stackoverflow.com' },
+  softwareengineering: { site: 'Software Engineering', host: 'softwareengineering.stackexchange.com' },
+} as const;
 function decodeText(value: string) {
   const entities: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
   return value.replace(/&(#(?:x[0-9a-f]+|\d+)|[a-z]+);/gi, (entity, code: string) => {
@@ -61,37 +77,34 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object';
 }
 
-export async function findRelatedThreads(query: string, signal: AbortSignal): Promise<RelatedThread[]> {
-  const filters = relatedSearch(query);
-  if (!filters || signal.aborted) return [];
-  const key = JSON.stringify(filters);
+async function fetchPage(network: keyof typeof sites, filters: { tag?: string; concept?: string }, page: number, signal: AbortSignal): Promise<ThreadPage> {
+  const key = JSON.stringify([network, filters.tag, filters.concept, page]);
   const now = Date.now();
   const saved = cache.get(key);
-  if (saved && saved.expires > now) return saved.threads;
-  if (nextRequest > now) return [];
-  nextRequest = now + 1_000;
-  const params = new URLSearchParams({ site: 'stackoverflow', accepted: 'true', closed: 'false', sort: 'relevance', order: 'desc', pagesize: '8' });
+  if (saved && saved.expires > now) return saved.result;
+  // One warm instance only; respect API quotas and documented backoff.
+  if ((blockedUntil.get(network) ?? 0) > now) return UNAVAILABLE;
+  blockedUntil.set(network, now + 1000);
+  const params = new URLSearchParams({ site: network, accepted: 'true', closed: 'false', sort: 'relevance', order: 'desc', pagesize: '12', page: String(page) });
   if (filters.tag) params.set('tagged', filters.tag);
   if (filters.concept) params.set('q', filters.concept);
   try {
-    const res = await fetch('https://api.stackexchange.com/2.3/search/advanced?' + params, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
-      redirect: 'error',
-      cache: 'no-store',
+    const response = await fetch('https://api.stackexchange.com/2.3/search/advanced?' + params, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(5500)]), redirect: 'error', cache: 'no-store',
     });
-    if (!res.ok) {
-      if (res.status === 429 || res.status === 503) nextRequest = Date.now() + 60_000;
-      return [];
+    if (!response.ok) {
+      if (response.status === 429 || response.status === 503) blockedUntil.set(network, Date.now() + 60_000);
+      return UNAVAILABLE;
     }
-    const data: unknown = await res.json();
-    if (!isRecord(data)) return [];
+    const data: unknown = await response.json();
+    if (!isRecord(data) || !Array.isArray(data.items)) return UNAVAILABLE;
     if (typeof data.backoff === 'number' && Number.isFinite(data.backoff) && data.backoff > 0)
-      nextRequest = Math.max(nextRequest, Date.now() + data.backoff * 1000);
-    if (data.quota_remaining === 0) nextRequest = Math.max(nextRequest, Date.now() + 60 * 60_000);
-    if (!Array.isArray(data.items)) return [];
+      blockedUntil.set(network, Date.now() + data.backoff * 1000);
+    if (data.quota_remaining === 0) blockedUntil.set(network, Math.max(blockedUntil.get(network) ?? 0, Date.now() + 60 * 60_000));
     const threads: RelatedThread[] = [];
     const seen = new Set<number>();
-    for (const item of data.items.slice(0, 8)) {
+    const { site, host } = sites[network];
+    for (const item of data.items.slice(0, 12)) {
       if (!isRecord(item) || !isRecord(item.owner)) continue;
       const { question_id: id, accepted_answer_id: answer, title, content_license: license, owner } = item;
       const { user_id: authorId, display_name: author } = owner;
@@ -103,18 +116,38 @@ export async function findRelatedThreads(query: string, signal: AbortSignal): Pr
           typeof license !== 'string' || !licenses.has(license)) continue;
       const displayTitle = decodeText(title);
       const displayAuthor = decodeText(author);
-      if (!displayAuthor || !displayTitle || /\b(?:exploit|payload|malware|ransomware|intrusion|shellcode)\b/i.test(displayTitle)) continue;
+      if (!displayAuthor || !displayTitle || /\b(?:exploit|payload|malware|ransomware|intrusion|shellcode|credential stuffing)\b/i.test(displayTitle)) continue;
       seen.add(id);
-      threads.push({ title: displayTitle, author: displayAuthor, license, url: 'https://stackoverflow.com/questions/' + id + '#' + answer, authorUrl: 'https://stackoverflow.com/users/' + authorId });
-      if (threads.length === 4) break;
+      threads.push({ site, title: displayTitle, author: displayAuthor, license,
+        url: 'https://' + host + '/questions/' + id + '#' + answer, authorUrl: 'https://' + host + '/users/' + authorId });
     }
-    if (cache.size >= 80) {
+    const result = { threads, hasMore: data.has_more === true && page < MAX_COMMUNITY_PAGE, unavailable: false };
+    if (cache.size >= 120) {
       const oldest = cache.keys().next().value;
       if (oldest !== undefined) cache.delete(oldest);
     }
-    cache.set(key, { expires: Date.now() + 10 * 60_000, threads });
-    return threads;
+    cache.set(key, { expires: Date.now() + 10 * 60_000, result });
+    return result;
   } catch {
-    return [];
+    return UNAVAILABLE;
   }
+}
+
+export async function findRelatedThreads(query: string, page: number, signal: AbortSignal): Promise<ThreadPage> {
+  if (signal.aborted) return EMPTY;
+  const filters = relatedSearch(query);
+  const design = /\b(?:catalog|architecture|system design|design pattern|microservices|api design)\b/i.test(query);
+  const designConcept = /\b(?:catalog|facets?)\b/i.test(query) ? 'product catalog' :
+    /\bmicroservices\b/i.test(query) ? 'microservices' :
+    /\bapi design\b/i.test(query) ? 'REST API design' :
+    /\bdesign pattern\b/i.test(query) ? 'design pattern' : 'software architecture';
+  const results = await Promise.all([
+    filters ? fetchPage('stackoverflow', filters, page, signal) : EMPTY,
+    design ? fetchPage('softwareengineering', { concept: designConcept }, page, signal) : EMPTY,
+  ]);
+  return {
+    threads: results.flatMap((item) => item.threads),
+    hasMore: results.some((item) => item.hasMore),
+    unavailable: results.some((item) => item.unavailable),
+  };
 }

@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, Loader2, Search, Shuffle, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, Loader2, Search, Shuffle } from 'lucide-react';
 import { DIFFICULTIES, QUESTIONS, TOPICS, type QuestionItem } from './questions';
 
 import type { RelatedThread } from './relatedThreads';
@@ -10,8 +10,8 @@ import type { RelatedThread } from './relatedThreads';
 type Difficulty = (typeof DIFFICULTIES)[number];
 type Topic = (typeof TOPICS)[number];
 type Mode = 'bank' | 'practice';
-type PracticeResult = { source: 'ai-live' | 'curated'; questions: QuestionItem[]; relatedThreads?: RelatedThread[]; aiStatus?: 'not-requested' | 'unavailable' | 'no-result' };
-type PracticeState = { status: 'idle' } | { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; query: string; result: PracticeResult };
+type PracticeResult = { questions: QuestionItem[]; community: { threads: RelatedThread[]; hasMore: boolean; unavailable: boolean }; references: { title: string; href: string; source: string }[] };
+type PracticeState = { status: 'idle' } | { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; query: string; page: number; result: PracticeResult };
 
 const STORAGE_KEY = 'devtoolkit_interview_mastered_v1';
 const LIMIT = 320;
@@ -73,13 +73,13 @@ function QuestionCard({ item, practiced, onPractice, onAdapt, busy }: { item: Qu
     </div>
     <div className="mt-3 flex flex-wrap gap-2">
       {onPractice && <button type="button" onClick={onPractice} aria-pressed={Boolean(practiced)} className={SECONDARY}>{practiced && <Check aria-hidden="true" className="size-4 text-emerald-300" />}{practiced ? 'Practiced' : 'Mark practiced'}</button>}
-      <button type="button" onClick={onAdapt} disabled={busy} className={SECONDARY}><Sparkles aria-hidden="true" className="size-4 text-violet-300" /> Adapt this question</button>
+      <button type="button" onClick={onAdapt} disabled={busy} className={SECONDARY}><Search aria-hidden="true" className="size-4" /> Find related questions</button>
     </div>
   </article>;
 }
 
 export default function InterviewPreparation() {
-  const [mode, setMode] = useState<Mode>('bank');
+  const [mode, setMode] = useState<Mode>('practice');
   const [bankSearch, setBankSearch] = useState('');
   const [topic, setTopic] = useState<Topic>('All');
   const [bankLevel, setBankLevel] = useState<Difficulty>('All');
@@ -89,13 +89,14 @@ export default function InterviewPreparation() {
   const [shareStatus, setShareStatus] = useState('');
   const [prompt, setPrompt] = useState('');
   const [practiceLevel, setPracticeLevel] = useState<Difficulty>('All');
-  const [practiceMode, setPracticeMode] = useState<'search' | 'ai'>('search');
-  const [adultConfirmed, setAdultConfirmed] = useState(false);
+  const [visibleBank, setVisibleBank] = useState(8);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState('');
   const [practice, setPractice] = useState<PracticeState>({ status: 'idle' });
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const requestRef = useRef<AbortController | null>(null);
   const shouldFocus = useRef(false);
-  const busy = practice.status === 'loading';
+  const busy = practice.status === 'loading' || loadingMore;
 
   useEffect(() => {
     let active = true;
@@ -110,6 +111,7 @@ export default function InterviewPreparation() {
       const q = params.get('q');
       const d = params.get('d') as Difficulty | null;
       const t = params.get('topic') as Topic | null;
+      if (q || d || t || params.get('mode') === 'bank') setMode('bank');
       if (q) setBankSearch(q.slice(0, 120));
       if (d && DIFFICULTIES.includes(d)) setBankLevel(d);
       if (t && TOPICS.includes(t)) setTopic(t);
@@ -142,6 +144,7 @@ export default function InterviewPreparation() {
 
   async function shareBank() {
     const url = new URL('/interview', window.location.origin);
+    url.searchParams.set('mode', 'bank');
     if (bankSearch.trim()) url.searchParams.set('q', bankSearch.trim());
     if (bankLevel !== 'All') url.searchParams.set('d', bankLevel);
     if (topic !== 'All') url.searchParams.set('topic', topic);
@@ -159,9 +162,8 @@ export default function InterviewPreparation() {
   function adaptQuestion(item: QuestionItem) {
     if (busy) return;
     setPractice({ status: 'idle' });
-    setPracticeMode('ai');
     setPracticeLevel(item.difficulty);
-    setPrompt(`Adapt this interview question into a practical scenario: ${item.question}`.slice(0, LIMIT));
+    setPrompt(`${item.topic} ${item.question}`.slice(0, LIMIT));
     if (mode === 'practice') {
       promptRef.current?.scrollIntoView({ block: 'center' });
       promptRef.current?.focus({ preventScroll: true });
@@ -170,27 +172,58 @@ export default function InterviewPreparation() {
       setMode('practice');
     }
   }
-  async function generate(event: FormEvent<HTMLFormElement>) {
+  async function runSearch(query: string, page: number, signal: AbortSignal): Promise<PracticeResult> {
+    const response = await fetch('/api/interview-search', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, difficulty: practiceLevel, page }), signal,
+    });
+    const result = await response.json() as PracticeResult & { error?: string };
+    if (!response.ok) throw new Error(result.error || 'Could not search right now.');
+    if (!Array.isArray(result.questions) || !Array.isArray(result.community?.threads) || !Array.isArray(result.references))
+      throw new Error('Could not load search results.');
+    return result;
+  }
+
+  async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = prompt.trim();
-    const wantsAi = practiceMode === 'ai';
-    if (busy || requestRef.current || query.length < 2 || query.length > LIMIT || (wantsAi && !adultConfirmed)) return;
+    if (busy || requestRef.current || query.length < 2 || query.length > LIMIT) return;
     const controller = new AbortController();
     requestRef.current = controller;
+    setVisibleBank(8);
+    setMoreError('');
     setPractice({ status: 'loading' });
     try {
-      const response = await fetch('/api/interview-search', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, difficulty: practiceLevel, adultConfirmed: wantsAi && adultConfirmed }), signal: controller.signal,
-      });
-      const result = await response.json() as PracticeResult & { error?: string };
-      if (!response.ok) throw new Error(result.error || 'Practice generation is unavailable. Try again or browse the question bank.');
-      if ((result.source !== 'ai-live' && result.source !== 'curated') || !Array.isArray(result.questions)) throw new Error('Could not load your practice questions. Please try again.');
-      setPractice({ status: 'ready', query, result });
+      const result = await runSearch(query, 1, controller.signal);
+      setPractice({ status: 'ready', query, page: 1, result });
     } catch (error) {
-      if (!controller.signal.aborted) setPractice({ status: 'error', message: error instanceof Error ? error.message : 'Could not load your practice questions.' });
+      if (!controller.signal.aborted) setPractice({ status: 'error', message: error instanceof Error ? error.message : 'Could not load search results.' });
     } finally {
       requestRef.current = null;
+    }
+  }
+
+  async function loadMoreThreads() {
+    if (busy || requestRef.current || practice.status !== 'ready' || !practice.result.community.hasMore) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setLoadingMore(true);
+    setMoreError('');
+    try {
+      const page = practice.page + 1;
+      const next = await runSearch(practice.query, page, controller.signal);
+      if (next.community.unavailable && !next.community.threads.length) {
+        setMoreError('Community results are temporarily unavailable. Try again shortly.');
+        return;
+      }
+      const unique = new Map(practice.result.community.threads.map((thread) => [thread.url.split('#')[0], thread]));
+      for (const thread of next.community.threads) if (!unique.has(thread.url.split('#')[0])) unique.set(thread.url.split('#')[0], thread);
+      setPractice({ ...practice, page, result: { ...practice.result, community: { ...next.community, threads: [...unique.values()] } } });
+    } catch {
+      if (!controller.signal.aborted) setMoreError('Could not load more results. Try again shortly.');
+    } finally {
+      requestRef.current = null;
+      setLoadingMore(false);
     }
   }
 
@@ -199,7 +232,7 @@ export default function InterviewPreparation() {
       <div>
         <p className="mb-2 inline-flex items-center gap-2 text-sm font-semibold text-violet-200"><BookOpen aria-hidden="true" className="size-4" /> Interview studio</p>
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">Developer interview practice</h1>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">Use the question bank or build a practice set for your role, experience level, and the skills you want to work on.</p>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">Search interview questions and answered discussions, or browse the question bank by topic and difficulty.</p>
       </div>
       <div className="rounded-2xl border border-slate-700/70 bg-slate-950/60 p-4">
         <div className="flex justify-between gap-2 text-sm"><span className="text-slate-300">Bank progress</span><span className="font-semibold text-violet-200">{practicedCount} / {QUESTIONS.length}</span></div>
@@ -210,7 +243,7 @@ export default function InterviewPreparation() {
 
     <div role="group" aria-label="Practice mode" className="mb-5 grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-1.5 sm:max-w-md">
       <button type="button" aria-pressed={mode === 'bank'} onClick={() => setMode('bank')} className={mode === 'bank' ? PRIMARY : SECONDARY}><BookOpen aria-hidden="true" className="size-4 shrink-0" /> Question bank</button>
-      <button type="button" aria-pressed={mode === 'practice'} onClick={() => setMode('practice')} className={mode === 'practice' ? PRIMARY : SECONDARY}><Sparkles aria-hidden="true" className="size-4 shrink-0" /> Custom practice</button>
+      <button type="button" aria-pressed={mode === 'practice'} onClick={() => setMode('practice')} className={mode === 'practice' ? PRIMARY : SECONDARY}><Search aria-hidden="true" className="size-4" /> Search Q&A</button>
     </div>
 
     {mode === 'bank' ? <section aria-labelledby="bank-heading">
@@ -237,52 +270,45 @@ export default function InterviewPreparation() {
       </div>
       {filtered.length ? <div className="grid min-w-0 gap-3">{filtered.map((item) => <QuestionCard key={item.id} item={item} practiced={mastered[item.id]} onPractice={() => setMastered((previous) => ({ ...previous, [item.id]: !previous[item.id] }))} onAdapt={() => adaptQuestion(item)} busy={busy} />)}</div> : <p className={`${PANEL} p-6 text-sm text-slate-300`}>No questions match these filters. Try fewer terms or switch to Custom practice.</p>}
     </section> : <section aria-labelledby="practice-heading">
-      <form onSubmit={generate} className={`${PANEL} p-4 sm:p-5`}>
-        <h2 id="practice-heading" className="text-lg font-semibold text-white">Create a practice set</h2>
-        <p className="mt-1 text-sm text-slate-300">Tell us the role, topic, or scenario, or start with an example.</p>
+      <form onSubmit={search} className={`${PANEL} p-4 sm:p-5`}>
+        <h2 id="practice-heading" className="text-lg font-semibold text-white">Find interview questions and answers</h2>
+        <p className="mt-1 text-sm text-slate-300">Search by topic or scenario, or start with an example.</p>
         <div className="my-4 flex flex-wrap gap-2" aria-label="Example prompts">{EXAMPLES.map((example) => <button key={example.label} type="button" className={SECONDARY} disabled={busy} onClick={() => { setPractice({ status: 'idle' }); setPrompt(example.request); promptRef.current?.focus(); }}>{example.label}</button>)}</div>
         <label htmlFor="interview-practice-prompt" className="block text-sm font-medium text-slate-200">What do you want to practice?</label>
         <textarea ref={promptRef} id="interview-practice-prompt" autoComplete="off" className={`${FIELD} mt-1.5 resize-y`} rows={3} maxLength={LIMIT} required minLength={2} disabled={busy} value={prompt} onChange={(event) => { setPrompt(event.target.value); setPractice({ status: 'idle' }); }} aria-describedby="interview-practice-privacy" placeholder="e.g., Senior React questions about fixing a slow dashboard" />
-        <fieldset disabled={busy} className="mt-4">
-          <legend className="text-sm font-medium text-slate-200">How do you want to practice?</legend>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
-            {([['search', 'Search existing Q&A'], ['ai', 'Generate with AI']] as const).map(([value, label]) =>
-              <label key={value} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-700 px-3 py-2 text-sm text-slate-200 has-checked:border-violet-400 has-checked:bg-violet-500/10">
-                <input type="radio" name="practice-mode" value={value} checked={practiceMode === value} onChange={() => { setPracticeMode(value); setAdultConfirmed(false); setPractice({ status: 'idle' }); }} className="size-4 shrink-0 accent-violet-500" />
-                {label}
-              </label>)}
-          </div>
-        </fieldset>
-        <p id="interview-practice-privacy" className="mt-2 text-xs leading-5 text-slate-300">{practiceMode === 'ai' ? 'AI generation may send your request to Google Gemini.' : 'Search uses our question bank and looks for answered Stack Overflow threads using technical keywords, not your full prompt.'} Don&apos;t include personal information, secrets, or private code. <Link href="/privacy-policy" className="text-violet-200 underline underline-offset-4">Privacy details</Link></p>
-        {practiceMode === 'ai' && <label className="mt-3 flex min-h-10 items-center gap-2 text-sm text-slate-200">
-          <input type="checkbox" checked={adultConfirmed} disabled={busy} onChange={(event) => setAdultConfirmed(event.target.checked)} className="size-4 shrink-0 accent-violet-500" />
-          I’m 18 or older and want to use AI generation
-        </label>}
+        <p id="interview-practice-privacy" className="mt-2 text-xs leading-5 text-slate-300">Only selected technical keywords are shared with community search. Don&apos;t enter personal information, secrets, or private code. <Link href="/privacy-policy" className="text-violet-200 underline underline-offset-4">Privacy details</Link></p>
         <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(10rem,15rem)_auto] sm:items-end sm:justify-between">
           <DifficultySelect id="interview-practice-level" value={practiceLevel} onChange={(level) => { setPracticeLevel(level); setPractice({ status: 'idle' }); }} disabled={busy} />
-          <button type="submit" className={PRIMARY} disabled={busy || prompt.trim().length < 2 || (practiceMode === 'ai' && !adultConfirmed)}>{busy ? <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" /> : <Sparkles aria-hidden="true" className="size-4" />}{busy ? 'Preparing questions…' : practiceMode === 'ai' ? 'Generate AI questions' : 'Find practice questions'}</button>
+          <button type="submit" className={PRIMARY} disabled={busy || prompt.trim().length < 2}>{practice.status === 'loading' ? <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" /> : <Search aria-hidden="true" className="size-4" />}{practice.status === 'loading' ? 'Searching…' : 'Search questions'}</button>
         </div>
       </form>
-      <p role="status" className="mt-4 text-sm text-slate-300">{busy ? 'Preparing your practice set…' : practice.status === 'ready' ? `${practice.result.questions.length} practice questions available.` : ''}</p>
+      <p role="status" className="mt-4 text-sm text-slate-300">{practice.status === 'loading' ? 'Searching for questions…' : practice.status === 'ready' ? `${practice.result.questions.length} bank matches · ${practice.result.community.threads.length} community threads` : ''}</p>
       {practice.status === 'error' && <p role="alert" className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">{practice.message}</p>}
       {practice.status === 'ready' && <div className="mt-3 grid min-w-0 gap-3">
-        <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-4">
-          <h3 className="font-semibold text-white">{practice.result.source === 'ai-live' ? 'AI-generated practice set' : 'Question bank matches'}</h3>
+        <section aria-labelledby="bank-matches" className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-4">
+          <h3 id="bank-matches" className="font-semibold text-white">Question bank matches</h3>
           <p className="mt-1 wrap-break-word text-sm text-slate-200">{practice.query}</p>
-          {practice.result.aiStatus === 'unavailable' && <p className="mt-2 text-sm text-amber-200">AI generation is unavailable right now. No AI questions were generated.</p>}
-          {practice.result.aiStatus === 'no-result' && <p className="mt-2 text-sm text-amber-200">AI didn’t return usable questions for this request.</p>}
-          <p className="mt-2 text-sm text-slate-300">{practice.result.source === 'ai-live' ? 'Use these to practice. Double-check important technical details.' : practice.result.questions.length ? 'These matches are from the question bank, not generated.' : 'No bank matches at this difficulty. Try Any level or check the related threads, if available.'}</p>
-        </div>
-        {practice.result.questions.map((item) => <QuestionCard key={`${practice.query}-${item.id}`} item={item} onAdapt={() => adaptQuestion(item)} busy={busy} />)}
-        {!!practice.result.relatedThreads?.length && <section aria-labelledby="related-threads" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
-          <h3 id="related-threads" className="text-base font-semibold text-white">Related answered threads</h3>
-          <p className="mt-1 text-sm text-slate-300">Community Q&amp;A from Stack Overflow (Stack Exchange Network). These links are matched by topic, not interview level.</p>
-          <ul className="mt-3 grid gap-2">
-            {practice.result.relatedThreads.map((thread) => <li key={thread.url} className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-              <a href={thread.url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-violet-200 underline underline-offset-4"><span className="wrap-break-word">{thread.title}</span><ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /><span className="sr-only"> (opens Stack Overflow in a new tab)</span></a>
-              <p className="text-xs text-slate-400">Question by <a href={thread.authorUrl} rel="noreferrer" className="underline">{thread.author}</a> · <a href={'https://creativecommons.org/licenses/by-sa/' + thread.license.slice(-3) + '/'} rel="noreferrer" className="underline">{thread.license}</a></p>
+          {!practice.result.questions.length && <p className="mt-2 text-sm text-slate-300">No bank matches. Try Any level or search with a shorter topic.</p>}
+        </section>
+        {practice.result.questions.slice(0, visibleBank).map((item) => <QuestionCard key={item.id} item={item} onAdapt={() => adaptQuestion(item)} busy={busy} />)}
+        {visibleBank < practice.result.questions.length && <button type="button" className={SECONDARY} onClick={() => setVisibleBank((value) => value + 8)}>Show more bank questions</button>}
+        <section aria-labelledby="related-threads" className={`${PANEL} p-4 sm:p-5`}>
+          <h3 id="related-threads" className="text-base font-semibold text-white">Answered community questions</h3>
+          <p className="mt-1 text-sm text-slate-300">From the Stack Exchange Network. Community threads are matched by topic, not interview level.</p>
+          {!!practice.result.community.threads.length && <ul className="mt-3 grid gap-2">
+            {practice.result.community.threads.map((thread) => <li key={thread.url} className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <a href={thread.url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-violet-200 underline underline-offset-4"><span className="wrap-break-word">{thread.title}</span><ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /><span className="sr-only"> (opens the accepted answer in a new tab)</span></a>
+              <p className="text-xs text-slate-400">{thread.site} · Question by <a href={thread.authorUrl} rel="noreferrer" className="underline">{thread.author}</a> · <a href={'https://creativecommons.org/licenses/by-sa/' + thread.license.slice(-3) + '/'} rel="noreferrer" className="underline">{thread.license}</a></p>
             </li>)}
-          </ul>
+          </ul>}
+          {!practice.result.community.threads.length && !practice.result.community.unavailable && <p className="mt-3 text-sm text-slate-300">No answered threads found. Try a specific technology or concept.</p>}
+          {practice.result.community.unavailable && <p className="mt-3 text-sm text-slate-300">Some community results couldn’t load. You can still use the question bank and references.</p>}
+          {practice.result.community.hasMore && <button type="button" className={`${SECONDARY} mt-3`} disabled={busy} onClick={() => void loadMoreThreads()}>{loadingMore ? 'Loading…' : 'Load more answered questions'}</button>}
+          {!!moreError && <p role="status" className="mt-3 text-sm text-slate-300">{moreError}</p>}
+        </section>
+        {!!practice.result.references.length && <section aria-labelledby="practice-references" className={`${PANEL} p-4 sm:p-5`}>
+          <h3 id="practice-references" className="text-base font-semibold text-white">Official references</h3>
+          <ul className="mt-2 grid gap-1">{practice.result.references.map((ref) => <li key={ref.href}><a href={ref.href} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm text-violet-200 underline underline-offset-4">{ref.title} <span className="text-slate-300">({ref.source})</span><ArrowUpRight aria-hidden="true" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
         </section>}
       </div>}
     </section>}

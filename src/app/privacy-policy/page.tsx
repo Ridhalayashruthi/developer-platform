@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Privacy Policy</h1>
         <p className="text-sm text-slate-400">DevToolkit Hub · Updated December 10, 2026</p>
         <p className="leading-relaxed text-slate-300">
-          Most tools run in your browser. Interview search, AI practice, and site analytics work differently.
+          Most tools run in your browser. Interview search and site analytics work differently.
           Here is what each feature sends and why.
         </p>
       </header>
@@ -35,21 +35,9 @@ export default function PrivacyPolicyPage() {
           Search submits your query and selected difficulty to our server to match the question
           bank. To find related community threads, the server may send recognized technical
           keywords, such as React or useEffect, to the Stack Exchange API. It does not send
-          your full prompt, selected difficulty, or browser identity to Stack Exchange.
+          your full prompt, selected difficulty, or browser identity to Stack Exchange. Opening a result takes you to the source site.
         </p>
         <a className={linkClass} href="https://stackoverflow.com/legal/privacy-policy">Stack Overflow privacy policy</a>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-white">AI interview practice</h2>
-        <p className="leading-relaxed text-slate-300">
-          When you explicitly submit a request for personalized questions, DevToolkit Hub sends
-          your prompt and selected difficulty to its server and, when AI generation is available,
-          to Google Gemini to generate a response. Do not enter passwords, private code,
-          confidential job documents or personal information. You can browse the curated
-          question bank without submitting an AI prompt.
-        </p>
-        <a className={linkClass} href="https://ai.google.dev/gemini-api/terms">Google Gemini API terms and data-use information</a>
       </section>
 
       <section className="space-y-2">
