@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -18,28 +18,38 @@ const navItems = [
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileButton = useRef<HTMLButtonElement>(null);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090D16]/85 backdrop-blur-md">
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && mobileOpen) {
+          event.preventDefault();
+          setMobileOpen(false);
+          mobileButton.current?.focus();
+        }
+      }}
+      className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090D16]/85 backdrop-blur-md"
+    >
       <Container>
         <div className="flex h-16 items-center justify-between">
           <Logo />
 
           {/* Desktop Navigation */}
           <nav aria-label="Primary Navigation" className="hidden md:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-2 lg:gap-4">
               {navItems.map((item) => (
                 <li key={item.name}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`text-sm font-medium transition ${
+                    className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${
                       isActive(item.href)
-                        ? "text-violet-400"
-                        : "text-slate-300 hover:text-white"
+                        ? "bg-violet-500/15 text-violet-200"
+                        : "text-slate-300 hover:bg-slate-900 hover:text-white"
                     }`}
                   >
                     {item.name}
@@ -52,13 +62,14 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             type="button"
+            ref={mobileButton}
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-site-navigation"
-            className="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 min-h-11 min-w-11 p-2 text-slate-300 hover:border-violet-500 hover:text-white transition"
+            className="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 min-h-11 min-w-11 p-2 text-slate-300 hover:border-violet-500 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X aria-hidden="true" className="w-5 h-5" /> : <Menu aria-hidden="true" className="w-5 h-5" />}
           </button>
         </div>
 
@@ -75,7 +86,7 @@ export default function Navbar() {
               href={item.href}
               onClick={() => setMobileOpen(false)}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+              className={`flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${
                 isActive(item.href)
                   ? "bg-violet-950/60 text-violet-300 border border-violet-700/50"
                   : "text-slate-300 hover:bg-slate-900 hover:text-white"

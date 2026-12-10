@@ -228,22 +228,24 @@ export default function InterviewPreparation() {
   }
 
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
-    <header className="mb-6 grid items-end gap-5 rounded-3xl border border-violet-500/20 bg-linear-to-br from-violet-950/45 via-slate-900/80 to-slate-900/60 p-5 sm:p-8 md:grid-cols-[1fr_15rem]">
-      <div>
-        <p className="mb-2 inline-flex items-center gap-2 text-sm font-semibold text-violet-200"><BookOpen aria-hidden="true" className="size-4" /> Interview studio</p>
-        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">Developer interview practice</h1>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">Search interview questions and answered discussions, or browse the question bank by topic and difficulty.</p>
-      </div>
-      <div className="rounded-2xl border border-slate-700/70 bg-slate-950/60 p-4">
-        <div className="flex justify-between gap-2 text-sm"><span className="text-slate-300">Bank progress</span><span className="font-semibold text-violet-200">{practicedCount} / {QUESTIONS.length}</span></div>
-        <progress className="mt-2 h-2 w-full accent-violet-400" value={practicedCount} max={QUESTIONS.length} aria-label="Question bank practice progress" />
-        <p className="mt-1 text-xs text-slate-400">Saved in this browser</p>
+    <header className="relative mb-5 overflow-hidden rounded-3xl border border-violet-500/20 bg-linear-to-br from-violet-950/60 via-slate-900 to-slate-950 px-5 py-6 sm:px-9 sm:py-8">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 size-64 rounded-full bg-cyan-500/10 blur-3xl" />
+      <div className="relative grid items-end gap-5 sm:grid-cols-[1fr_auto]">
+        <div>
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-1 text-xs font-semibold text-violet-100"><BookOpen aria-hidden="true" className="size-3.5" /> Interview studio</p>
+          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">Practice your next interview</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base">Find technical questions, reveal sample answers and follow-ups, or explore answered discussions from the developer community.</p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-3 sm:min-w-44">
+          <div className="flex items-baseline justify-between gap-2 text-xs"><span className="text-slate-300">Bank progress</span><span className="font-semibold text-violet-100">{practicedCount} / {QUESTIONS.length}</span></div>
+          <progress className="mt-2 block h-2 w-full accent-violet-400" value={practicedCount} max={QUESTIONS.length} aria-label="Question bank practice progress" />
+        </div>
       </div>
     </header>
 
-    <div role="group" aria-label="Practice mode" className="mb-5 grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-1.5 sm:max-w-md">
+    <div role="group" aria-label="Practice mode" className="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-1.5 sm:max-w-md">
+      <button type="button" aria-pressed={mode === 'practice'} onClick={() => setMode('practice')} className={mode === 'practice' ? PRIMARY : SECONDARY}><Search aria-hidden="true" className="size-4 shrink-0" /> Search Q&amp;A</button>
       <button type="button" aria-pressed={mode === 'bank'} onClick={() => setMode('bank')} className={mode === 'bank' ? PRIMARY : SECONDARY}><BookOpen aria-hidden="true" className="size-4 shrink-0" /> Question bank</button>
-      <button type="button" aria-pressed={mode === 'practice'} onClick={() => setMode('practice')} className={mode === 'practice' ? PRIMARY : SECONDARY}><Search aria-hidden="true" className="size-4" /> Search Q&A</button>
     </div>
 
     {mode === 'bank' ? <section aria-labelledby="bank-heading">
@@ -275,7 +277,7 @@ export default function InterviewPreparation() {
         <p className="mt-1 text-sm text-slate-300">Search by topic or scenario, or start with an example.</p>
         <div className="my-4 flex flex-wrap gap-2" aria-label="Example prompts">{EXAMPLES.map((example) => <button key={example.label} type="button" className={SECONDARY} disabled={busy} onClick={() => { setPractice({ status: 'idle' }); setPrompt(example.request); promptRef.current?.focus(); }}>{example.label}</button>)}</div>
         <label htmlFor="interview-practice-prompt" className="block text-sm font-medium text-slate-200">What do you want to practice?</label>
-        <textarea ref={promptRef} id="interview-practice-prompt" autoComplete="off" className={`${FIELD} mt-1.5 resize-y`} rows={3} maxLength={LIMIT} required minLength={2} disabled={busy} value={prompt} onChange={(event) => { setPrompt(event.target.value); setPractice({ status: 'idle' }); }} aria-describedby="interview-practice-privacy" placeholder="e.g., Senior React questions about fixing a slow dashboard" />
+        <textarea ref={promptRef} id="interview-practice-prompt" autoComplete="off" className={`${FIELD} mt-1.5 resize-y`} rows={3} maxLength={LIMIT} required minLength={2} disabled={busy} value={prompt} onChange={(event) => { setPrompt(event.target.value); setPractice({ status: 'idle' }); }} aria-describedby="interview-practice-privacy" placeholder="e.g., React effects that run twice" />
         <p id="interview-practice-privacy" className="mt-2 text-xs leading-5 text-slate-300">Only selected technical keywords are shared with community search. Don&apos;t enter personal information, secrets, or private code. <Link href="/privacy-policy" className="text-violet-200 underline underline-offset-4">Privacy details</Link></p>
         <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(10rem,15rem)_auto] sm:items-end sm:justify-between">
           <DifficultySelect id="interview-practice-level" value={practiceLevel} onChange={(level) => { setPracticeLevel(level); setPractice({ status: 'idle' }); }} disabled={busy} />
@@ -285,18 +287,23 @@ export default function InterviewPreparation() {
       <p role="status" className="mt-4 text-sm text-slate-300">{practice.status === 'loading' ? 'Searching for questions…' : practice.status === 'ready' ? `${practice.result.questions.length} bank matches · ${practice.result.community.threads.length} community threads` : ''}</p>
       {practice.status === 'error' && <p role="alert" className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">{practice.message}</p>}
       {practice.status === 'ready' && <div className="mt-3 grid min-w-0 gap-3">
+        <nav aria-label="Jump to result type" className="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/60 p-2.5">
+          <a className={SECONDARY} href="#bank-matches">Question bank <span className="text-violet-200">{practice.result.questions.length}</span></a>
+          <a className={SECONDARY} href="#related-threads">Community answers <span className="text-violet-200">{practice.result.community.threads.length}</span></a>
+          {!!practice.result.references.length && <a className={SECONDARY} href="#practice-references">Official references <span className="text-violet-200">{practice.result.references.length}</span></a>}
+        </nav>
         <section aria-labelledby="bank-matches" className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-4">
-          <h3 id="bank-matches" className="font-semibold text-white">Question bank matches</h3>
+          <h3 id="bank-matches" className="scroll-mt-24 font-semibold text-white">Question bank matches</h3>
           <p className="mt-1 wrap-break-word text-sm text-slate-200">{practice.query}</p>
           {!practice.result.questions.length && <p className="mt-2 text-sm text-slate-300">No bank matches. Try Any level or search with a shorter topic.</p>}
         </section>
         {practice.result.questions.slice(0, visibleBank).map((item) => <QuestionCard key={item.id} item={item} onAdapt={() => adaptQuestion(item)} busy={busy} />)}
         {visibleBank < practice.result.questions.length && <button type="button" className={SECONDARY} onClick={() => setVisibleBank((value) => value + 8)}>Show more bank questions</button>}
         <section aria-labelledby="related-threads" className={`${PANEL} p-4 sm:p-5`}>
-          <h3 id="related-threads" className="text-base font-semibold text-white">Answered community questions</h3>
+          <h3 id="related-threads" className="scroll-mt-24 text-base font-semibold text-white">Answered community questions</h3>
           <p className="mt-1 text-sm text-slate-300">From the Stack Exchange Network. Community threads are matched by topic, not interview level.</p>
-          {!!practice.result.community.threads.length && <ul className="mt-3 grid gap-2">
-            {practice.result.community.threads.map((thread) => <li key={thread.url} className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          {!!practice.result.community.threads.length && <ul className="mt-3 grid gap-2 lg:grid-cols-2">
+            {practice.result.community.threads.map((thread) => <li key={thread.url} className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-3 transition-colors hover:border-slate-600">
               <a href={thread.url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-violet-200 underline underline-offset-4"><span className="wrap-break-word">{thread.title}</span><ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /><span className="sr-only"> (opens the accepted answer in a new tab)</span></a>
               <p className="text-xs text-slate-400">{thread.site} · Question by <a href={thread.authorUrl} rel="noreferrer" className="underline">{thread.author}</a> · <a href={'https://creativecommons.org/licenses/by-sa/' + thread.license.slice(-3) + '/'} rel="noreferrer" className="underline">{thread.license}</a></p>
             </li>)}
@@ -307,7 +314,7 @@ export default function InterviewPreparation() {
           {!!moreError && <p role="status" className="mt-3 text-sm text-slate-300">{moreError}</p>}
         </section>
         {!!practice.result.references.length && <section aria-labelledby="practice-references" className={`${PANEL} p-4 sm:p-5`}>
-          <h3 id="practice-references" className="text-base font-semibold text-white">Official references</h3>
+          <h3 id="practice-references" className="scroll-mt-24 text-base font-semibold text-white">Official references</h3>
           <ul className="mt-2 grid gap-1">{practice.result.references.map((ref) => <li key={ref.href}><a href={ref.href} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm text-violet-200 underline underline-offset-4">{ref.title} <span className="text-slate-300">({ref.source})</span><ArrowUpRight aria-hidden="true" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
         </section>}
       </div>}
