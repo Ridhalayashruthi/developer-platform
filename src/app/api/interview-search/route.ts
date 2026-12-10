@@ -110,6 +110,7 @@ function terms(value: string) {
 function curatedMatches({ query, difficulty, count }: PracticeRequest) {
   const wanted = [...new Set(terms(query).filter((term) => term.length >= 2 && !ignored.has(term) && !/^\d+$/.test(term)))];
   if (!wanted.length) return [];
+  const catalogScenario = wanted.includes('catalog') && wanted.some((term) => ['product', 'search', 'filter', 'filters', 'facets'].includes(term));
   let level = difficulty;
   if (level === 'All') {
     if (/\b(senior|staff|principal|lead)\b/i.test(query)) level = 'Senior';
@@ -118,6 +119,7 @@ function curatedMatches({ query, difficulty, count }: PracticeRequest) {
   }
   return QUESTIONS.flatMap((item) => {
     if (level !== 'All' && item.difficulty !== level) return [];
+    if (catalogScenario && item.id.startsWith('catalog-')) return [{ item, score: 100 }];
     const title = new Set(terms(item.question));
     const detail = new Set(terms([item.answer, item.followUp, item.code].join(' ')));
     const topic = new Set(terms(item.topic));
@@ -192,6 +194,7 @@ export async function POST(req: NextRequest) {
   const country = req.headers.get('x-vercel-ip-country')?.toUpperCase();
   const paidRegion = country && paidRegions.has(country);
   const regionAllowed = !paidRegion || process.env.GEMINI_PAID_SERVICE === 'true';
+  let aiStatus: 'not-requested' | 'unavailable' | 'no-result' = request.adultConfirmed ? 'unavailable' : 'not-requested';
   if (apiKey && request.adultConfirmed && regionAllowed && !req.signal.aborted && allowGeneration(req)) {
     try {
       const api = new GoogleGenAI({ apiKey });
@@ -210,10 +213,12 @@ export async function POST(req: NextRequest) {
         const questions = normalizeQuestions(JSON.parse(result.text), request);
         if (questions.length) return json({ source: 'ai-live', questions });
       }
+      aiStatus = 'no-result';
     } catch {
-      // Do not log visitor prompts, provider payloads, or credentials.
+      // Log only an operational category, never prompts, payloads, or credentials.
+      console.warn('[interview-search] provider request failed');
     }
   }
   const questions = curatedMatches(request);
-  return json({ source: 'curated', questions, reason: questions.length ? 'unavailable' : 'no-match' });
+  return json({ source: 'curated', questions, aiStatus, reason: questions.length ? 'unavailable' : 'no-match' });
 }

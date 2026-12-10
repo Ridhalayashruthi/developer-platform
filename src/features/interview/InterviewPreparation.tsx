@@ -8,7 +8,7 @@ import { DIFFICULTIES, QUESTIONS, TOPICS, type QuestionItem } from './questions'
 type Difficulty = (typeof DIFFICULTIES)[number];
 type Topic = (typeof TOPICS)[number];
 type Mode = 'bank' | 'practice';
-type PracticeResult = { source: 'ai-live' | 'curated'; questions: QuestionItem[]; reason?: 'unavailable' | 'no-match' };
+type PracticeResult = { source: 'ai-live' | 'curated'; questions: QuestionItem[]; reason?: 'unavailable' | 'no-match'; aiStatus?: 'not-requested' | 'unavailable' | 'no-result' };
 type PracticeState = { status: 'idle' } | { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; query: string; result: PracticeResult };
 
 const STORAGE_KEY = 'devtoolkit_interview_mastered_v1';
@@ -244,7 +244,7 @@ export default function InterviewPreparation() {
           I’m 18 or older and want to use AI generation
         </label>
         <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(10rem,15rem)_auto] sm:items-end sm:justify-between">
-          <DifficultySelect id="interview-practice-level" value={practiceLevel} onChange={setPracticeLevel} disabled={busy} />
+          <DifficultySelect id="interview-practice-level" value={practiceLevel} onChange={(level) => { setPracticeLevel(level); setPractice({ status: 'idle' }); }} disabled={busy} />
           <button type="submit" className={PRIMARY} disabled={busy || prompt.trim().length < 2}>{busy ? <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" /> : <Sparkles aria-hidden="true" className="size-4" />}{busy ? 'Preparing questions…' : adultConfirmed ? 'Generate AI questions' : 'Find practice questions'}</button>
         </div>
       </form>
@@ -254,7 +254,9 @@ export default function InterviewPreparation() {
         <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-4">
           <h3 className="font-semibold text-white">{practice.result.source === 'ai-live' ? 'AI-generated practice set' : 'Curated practice suggestions'}</h3>
           <p className="mt-1 wrap-break-word text-sm text-slate-200">{practice.query}</p>
-          <p className="mt-2 text-sm text-slate-300">{practice.result.source === 'ai-live' ? 'Use these to practice. Double-check important technical details.' : practice.result.questions.length ? 'These matches are from the question bank, not generated.' : 'No close matches in the bank. Try a more specific skill or browse all questions.'}</p>
+          {practice.result.aiStatus === 'unavailable' && <p className="mt-2 text-sm text-amber-200">AI generation is unavailable right now. No AI questions were generated.</p>}
+          {practice.result.aiStatus === 'no-result' && <p className="mt-2 text-sm text-amber-200">AI didn’t return usable questions for this request.</p>}
+          <p className="mt-2 text-sm text-slate-300">{practice.result.source === 'ai-live' ? 'Use these to practice. Double-check important technical details.' : practice.result.questions.length ? 'These matches are from the question bank, not generated.' : 'No close matches at this difficulty. Try Any level, simplify the request, or browse the question bank.'}</p>
         </div>
         {practice.result.questions.map((item) => <QuestionCard key={`${practice.query}-${item.id}`} item={item} onAdapt={() => adaptQuestion(item)} busy={busy} />)}
       </div>}
