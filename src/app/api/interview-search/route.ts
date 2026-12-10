@@ -3,6 +3,8 @@ import { GoogleGenAI, Type } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
 import { DIFFICULTIES, QUESTIONS, TOPICS, type QuestionItem } from '@/features/interview/questions';
 
+import { findRelatedThreads } from '@/features/interview/relatedThreads';
+
 export const maxDuration = 20;
 
 type Difficulty = (typeof DIFFICULTIES)[number];
@@ -231,5 +233,6 @@ export async function POST(req: NextRequest) {
     }
   }
   const questions = curatedMatches(request);
-  return json({ source: 'curated', questions, aiStatus, reason: questions.length ? 'unavailable' : 'no-match' });
+  const relatedThreads = securityTopic.test(request.query) ? [] : await findRelatedThreads(request.query, req.signal);
+  return json({ source: 'curated', questions, aiStatus, relatedThreads });
 }

@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, Loader2, Search, Shuffle, Sparkles } from 'lucide-react';
 import { DIFFICULTIES, QUESTIONS, TOPICS, type QuestionItem } from './questions';
 
+import type { RelatedThread } from './relatedThreads';
+
 type Difficulty = (typeof DIFFICULTIES)[number];
 type Topic = (typeof TOPICS)[number];
 type Mode = 'bank' | 'practice';
-type PracticeResult = { source: 'ai-live' | 'curated'; questions: QuestionItem[]; reason?: 'unavailable' | 'no-match'; aiStatus?: 'not-requested' | 'unavailable' | 'no-result' };
+type PracticeResult = { source: 'ai-live' | 'curated'; questions: QuestionItem[]; relatedThreads?: RelatedThread[]; aiStatus?: 'not-requested' | 'unavailable' | 'no-result' };
 type PracticeState = { status: 'idle' } | { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; query: string; result: PracticeResult };
 
 const STORAGE_KEY = 'devtoolkit_interview_mastered_v1';
@@ -87,6 +89,7 @@ export default function InterviewPreparation() {
   const [shareStatus, setShareStatus] = useState('');
   const [prompt, setPrompt] = useState('');
   const [practiceLevel, setPracticeLevel] = useState<Difficulty>('All');
+  const [practiceMode, setPracticeMode] = useState<'search' | 'ai'>('search');
   const [adultConfirmed, setAdultConfirmed] = useState(false);
   const [practice, setPractice] = useState<PracticeState>({ status: 'idle' });
   const promptRef = useRef<HTMLTextAreaElement>(null);
@@ -156,6 +159,7 @@ export default function InterviewPreparation() {
   function adaptQuestion(item: QuestionItem) {
     if (busy) return;
     setPractice({ status: 'idle' });
+    setPracticeMode('ai');
     setPracticeLevel(item.difficulty);
     setPrompt(`Adapt this interview question into a practical scenario: ${item.question}`.slice(0, LIMIT));
     if (mode === 'practice') {
@@ -169,14 +173,15 @@ export default function InterviewPreparation() {
   async function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = prompt.trim();
-    if (busy || requestRef.current || query.length < 2 || query.length > LIMIT) return;
+    const wantsAi = practiceMode === 'ai';
+    if (busy || requestRef.current || query.length < 2 || query.length > LIMIT || (wantsAi && !adultConfirmed)) return;
     const controller = new AbortController();
     requestRef.current = controller;
     setPractice({ status: 'loading' });
     try {
       const response = await fetch('/api/interview-search', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, difficulty: practiceLevel, adultConfirmed }), signal: controller.signal,
+        body: JSON.stringify({ query, difficulty: practiceLevel, adultConfirmed: wantsAi && adultConfirmed }), signal: controller.signal,
       });
       const result = await response.json() as PracticeResult & { error?: string };
       if (!response.ok) throw new Error(result.error || 'Practice generation is unavailable. Try again or browse the question bank.');
@@ -238,27 +243,47 @@ export default function InterviewPreparation() {
         <div className="my-4 flex flex-wrap gap-2" aria-label="Example prompts">{EXAMPLES.map((example) => <button key={example.label} type="button" className={SECONDARY} disabled={busy} onClick={() => { setPractice({ status: 'idle' }); setPrompt(example.request); promptRef.current?.focus(); }}>{example.label}</button>)}</div>
         <label htmlFor="interview-practice-prompt" className="block text-sm font-medium text-slate-200">What do you want to practice?</label>
         <textarea ref={promptRef} id="interview-practice-prompt" autoComplete="off" className={`${FIELD} mt-1.5 resize-y`} rows={3} maxLength={LIMIT} required minLength={2} disabled={busy} value={prompt} onChange={(event) => { setPrompt(event.target.value); setPractice({ status: 'idle' }); }} aria-describedby="interview-practice-privacy" placeholder="e.g., Senior React questions about fixing a slow dashboard" />
-        <p id="interview-practice-privacy" className="mt-2 text-xs leading-5 text-slate-300">When you generate questions, your request goes to our server and may go to Google Gemini. Don&apos;t include personal information, secrets, or private code. <Link href="/privacy-policy" className="text-violet-200 underline underline-offset-4">Privacy details</Link></p>
-        <label className="mt-3 flex min-h-10 items-center gap-2 text-sm text-slate-200">
+        <fieldset disabled={busy} className="mt-4">
+          <legend className="text-sm font-medium text-slate-200">How do you want to practice?</legend>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {([['search', 'Search existing Q&A'], ['ai', 'Generate with AI']] as const).map(([value, label]) =>
+              <label key={value} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-700 px-3 py-2 text-sm text-slate-200 has-checked:border-violet-400 has-checked:bg-violet-500/10">
+                <input type="radio" name="practice-mode" value={value} checked={practiceMode === value} onChange={() => { setPracticeMode(value); setAdultConfirmed(false); setPractice({ status: 'idle' }); }} className="size-4 shrink-0 accent-violet-500" />
+                {label}
+              </label>)}
+          </div>
+        </fieldset>
+        <p id="interview-practice-privacy" className="mt-2 text-xs leading-5 text-slate-300">{practiceMode === 'ai' ? 'AI generation may send your request to Google Gemini.' : 'Search uses our question bank and looks for answered Stack Overflow threads using technical keywords, not your full prompt.'} Don&apos;t include personal information, secrets, or private code. <Link href="/privacy-policy" className="text-violet-200 underline underline-offset-4">Privacy details</Link></p>
+        {practiceMode === 'ai' && <label className="mt-3 flex min-h-10 items-center gap-2 text-sm text-slate-200">
           <input type="checkbox" checked={adultConfirmed} disabled={busy} onChange={(event) => setAdultConfirmed(event.target.checked)} className="size-4 shrink-0 accent-violet-500" />
           I’m 18 or older and want to use AI generation
-        </label>
+        </label>}
         <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(10rem,15rem)_auto] sm:items-end sm:justify-between">
           <DifficultySelect id="interview-practice-level" value={practiceLevel} onChange={(level) => { setPracticeLevel(level); setPractice({ status: 'idle' }); }} disabled={busy} />
-          <button type="submit" className={PRIMARY} disabled={busy || prompt.trim().length < 2}>{busy ? <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" /> : <Sparkles aria-hidden="true" className="size-4" />}{busy ? 'Preparing questions…' : adultConfirmed ? 'Generate AI questions' : 'Find practice questions'}</button>
+          <button type="submit" className={PRIMARY} disabled={busy || prompt.trim().length < 2 || (practiceMode === 'ai' && !adultConfirmed)}>{busy ? <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" /> : <Sparkles aria-hidden="true" className="size-4" />}{busy ? 'Preparing questions…' : practiceMode === 'ai' ? 'Generate AI questions' : 'Find practice questions'}</button>
         </div>
       </form>
       <p role="status" className="mt-4 text-sm text-slate-300">{busy ? 'Preparing your practice set…' : practice.status === 'ready' ? `${practice.result.questions.length} practice questions available.` : ''}</p>
       {practice.status === 'error' && <p role="alert" className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">{practice.message}</p>}
       {practice.status === 'ready' && <div className="mt-3 grid min-w-0 gap-3">
         <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-4">
-          <h3 className="font-semibold text-white">{practice.result.source === 'ai-live' ? 'AI-generated practice set' : 'Curated practice suggestions'}</h3>
+          <h3 className="font-semibold text-white">{practice.result.source === 'ai-live' ? 'AI-generated practice set' : 'Question bank matches'}</h3>
           <p className="mt-1 wrap-break-word text-sm text-slate-200">{practice.query}</p>
           {practice.result.aiStatus === 'unavailable' && <p className="mt-2 text-sm text-amber-200">AI generation is unavailable right now. No AI questions were generated.</p>}
           {practice.result.aiStatus === 'no-result' && <p className="mt-2 text-sm text-amber-200">AI didn’t return usable questions for this request.</p>}
-          <p className="mt-2 text-sm text-slate-300">{practice.result.source === 'ai-live' ? 'Use these to practice. Double-check important technical details.' : practice.result.questions.length ? 'These matches are from the question bank, not generated.' : 'No close matches at this difficulty. Try Any level, simplify the request, or browse the question bank.'}</p>
+          <p className="mt-2 text-sm text-slate-300">{practice.result.source === 'ai-live' ? 'Use these to practice. Double-check important technical details.' : practice.result.questions.length ? 'These matches are from the question bank, not generated.' : 'No bank matches at this difficulty. Try Any level or check the related threads, if available.'}</p>
         </div>
         {practice.result.questions.map((item) => <QuestionCard key={`${practice.query}-${item.id}`} item={item} onAdapt={() => adaptQuestion(item)} busy={busy} />)}
+        {!!practice.result.relatedThreads?.length && <section aria-labelledby="related-threads" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+          <h3 id="related-threads" className="text-base font-semibold text-white">Related answered threads</h3>
+          <p className="mt-1 text-sm text-slate-300">Community Q&amp;A from Stack Overflow (Stack Exchange Network). These links are matched by topic, not interview level.</p>
+          <ul className="mt-3 grid gap-2">
+            {practice.result.relatedThreads.map((thread) => <li key={thread.url} className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <a href={thread.url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-violet-200 underline underline-offset-4"><span className="wrap-break-word">{thread.title}</span><ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /><span className="sr-only"> (opens Stack Overflow in a new tab)</span></a>
+              <p className="text-xs text-slate-400">Question by <a href={thread.authorUrl} rel="noreferrer" className="underline">{thread.author}</a> · <a href={'https://creativecommons.org/licenses/by-sa/' + thread.license.slice(-3) + '/'} rel="noreferrer" className="underline">{thread.license}</a></p>
+            </li>)}
+          </ul>
+        </section>}
       </div>}
     </section>}
   </div>;
