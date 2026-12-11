@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, Loader2, Search, Shuffle } from 'lucide-react';
 import { DIFFICULTIES, QUESTIONS, TOPICS, type QuestionItem } from './questions';
 
+import InlinePracticeAnswers from './InlinePracticeAnswers';
 import type { RelatedThread } from './relatedThreads';
 
 type Difficulty = (typeof DIFFICULTIES)[number];
@@ -88,6 +89,7 @@ export default function InterviewPreparation() {
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [shareStatus, setShareStatus] = useState('');
   const [prompt, setPrompt] = useState('');
+  const [submittedQuery, setSubmittedQuery] = useState('');
   const [practiceLevel, setPracticeLevel] = useState<Difficulty>('All');
   const [visibleBank, setVisibleBank] = useState(8);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -162,6 +164,7 @@ export default function InterviewPreparation() {
   function adaptQuestion(item: QuestionItem) {
     if (busy) return;
     setPractice({ status: 'idle' });
+    setSubmittedQuery('');
     setPracticeLevel(item.difficulty);
     setPrompt(`${item.topic} ${item.question}`.slice(0, LIMIT));
     if (mode === 'practice') {
@@ -190,6 +193,7 @@ export default function InterviewPreparation() {
     if (busy || requestRef.current || query.length < 2 || query.length > LIMIT) return;
     const controller = new AbortController();
     requestRef.current = controller;
+    setSubmittedQuery(query);
     setVisibleBank(8);
     setMoreError('');
     setPractice({ status: 'loading' });
@@ -238,7 +242,7 @@ export default function InterviewPreparation() {
         </div>
         <div className="rounded-2xl border border-border bg-inset/60 p-3 sm:min-w-44">
           <div className="flex items-baseline justify-between gap-2 text-xs"><span className="text-subtle">Bank progress</span><span className="font-semibold text-brand">{practicedCount} / {QUESTIONS.length}</span></div>
-          <progress className="mt-2 block h-2 w-full accent-violet-400" value={practicedCount} max={QUESTIONS.length} aria-label="Question bank practice progress" />
+          <progress className="mt-2 block h-2 w-full accent-brand" value={practicedCount} max={QUESTIONS.length} aria-label="Question bank practice progress" />
         </div>
       </div>
     </header>
@@ -270,26 +274,27 @@ export default function InterviewPreparation() {
           <span className="self-center text-xs text-subtle" role="status">{shareStatus}</span>
         </div>
       </div>
-      {filtered.length ? <div className="grid min-w-0 gap-3">{filtered.map((item) => <QuestionCard key={item.id} item={item} practiced={mastered[item.id]} onPractice={() => setMastered((previous) => ({ ...previous, [item.id]: !previous[item.id] }))} onAdapt={() => adaptQuestion(item)} busy={busy} />)}</div> : <p className={`${PANEL} p-6 text-sm text-subtle`}>No questions match these filters. Try fewer terms or switch to Custom practice.</p>}
+      {filtered.length ? <div className="grid min-w-0 gap-3">{filtered.map((item) => <QuestionCard key={item.id} item={item} practiced={mastered[item.id]} onPractice={() => setMastered((previous) => ({ ...previous, [item.id]: !previous[item.id] }))} onAdapt={() => adaptQuestion(item)} busy={busy} />)}</div> : <p className={`${PANEL} p-6 text-sm text-subtle`}>No questions match these filters. Try fewer terms or switch to Search Q&A.</p>}
     </section> : <section aria-labelledby="practice-heading">
       <form onSubmit={search} className={`${PANEL} p-4 sm:p-5`}>
         <h2 id="practice-heading" className="text-lg font-semibold text-foreground">Find interview questions and answers</h2>
         <p className="mt-1 text-sm text-subtle">Search by topic or scenario, or start with an example.</p>
-        <div className="my-4 flex flex-wrap gap-2" aria-label="Example prompts">{EXAMPLES.map((example) => <button key={example.label} type="button" className={SECONDARY} disabled={busy} onClick={() => { setPractice({ status: 'idle' }); setPrompt(example.request); promptRef.current?.focus(); }}>{example.label}</button>)}</div>
+        <div className="my-4 flex flex-wrap gap-2" aria-label="Example prompts">{EXAMPLES.map((example) => <button key={example.label} type="button" className={SECONDARY} disabled={busy} onClick={() => { setPractice({ status: 'idle' }); setSubmittedQuery(''); setPrompt(example.request); promptRef.current?.focus(); }}>{example.label}</button>)}</div>
         <label htmlFor="interview-practice-prompt" className="block text-sm font-medium text-foreground">What do you want to practice?</label>
-        <textarea ref={promptRef} id="interview-practice-prompt" autoComplete="off" className={`${FIELD} mt-1.5 resize-y`} rows={3} maxLength={LIMIT} required minLength={2} disabled={busy} value={prompt} onChange={(event) => { setPrompt(event.target.value); setPractice({ status: 'idle' }); }} aria-describedby="interview-practice-privacy" placeholder="e.g., React effects that run twice" />
+        <textarea ref={promptRef} id="interview-practice-prompt" autoComplete="off" className={`${FIELD} mt-1.5 resize-y`} rows={3} maxLength={LIMIT} required minLength={2} disabled={busy} value={prompt} onChange={(event) => { setPrompt(event.target.value); setSubmittedQuery(''); setPractice({ status: 'idle' }); }} aria-describedby="interview-practice-privacy" placeholder="e.g., React effects that run twice" />
         <p id="interview-practice-privacy" className="mt-2 text-xs leading-5 text-subtle">Only selected technical keywords are shared with community search. Don&apos;t enter personal information, secrets, or private code. <Link href="/privacy-policy" className="text-brand underline underline-offset-4">Privacy details</Link></p>
         <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(10rem,15rem)_auto] sm:items-end sm:justify-between">
-          <DifficultySelect id="interview-practice-level" value={practiceLevel} onChange={(level) => { setPracticeLevel(level); setPractice({ status: 'idle' }); }} disabled={busy} />
+          <DifficultySelect id="interview-practice-level" value={practiceLevel} onChange={(level) => { setPracticeLevel(level); setSubmittedQuery(''); setPractice({ status: 'idle' }); }} disabled={busy} />
           <button type="submit" className={PRIMARY} disabled={busy || prompt.trim().length < 2}>{practice.status === 'loading' ? <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" /> : <Search aria-hidden="true" className="size-4" />}{practice.status === 'loading' ? 'Searching…' : 'Search questions'}</button>
         </div>
       </form>
+      <InlinePracticeAnswers key={submittedQuery} query={submittedQuery} />
       <p role="status" className="mt-4 text-sm text-subtle">{practice.status === 'loading' ? 'Searching for questions…' : practice.status === 'ready' ? `${practice.result.questions.length} bank matches · ${practice.result.community.threads.length} community threads` : ''}</p>
       {practice.status === 'error' && <p role="alert" className="mt-3 rounded-xl border border-danger/45 bg-danger-soft/70 p-3 text-sm text-danger">{practice.message}</p>}
       {practice.status === 'ready' && <div className="mt-3 grid min-w-0 gap-3">
         <nav aria-label="Jump to result type" className="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-border bg-inset/60 p-2.5">
           <a className={SECONDARY} href="#bank-matches">Question bank <span className="text-brand">{practice.result.questions.length}</span></a>
-          <a className={SECONDARY} href="#related-threads">Community answers <span className="text-brand">{practice.result.community.threads.length}</span></a>
+          <a className={SECONDARY} href="#related-threads">Community threads <span className="text-brand">{practice.result.community.threads.length}</span></a>
           {!!practice.result.references.length && <a className={SECONDARY} href="#practice-references">Official references <span className="text-brand">{practice.result.references.length}</span></a>}
         </nav>
         <section aria-labelledby="bank-matches" className="rounded-xl border border-ring/30 bg-brand-soft/60 p-4">
@@ -300,8 +305,8 @@ export default function InterviewPreparation() {
         {practice.result.questions.slice(0, visibleBank).map((item) => <QuestionCard key={item.id} item={item} onAdapt={() => adaptQuestion(item)} busy={busy} />)}
         {visibleBank < practice.result.questions.length && <button type="button" className={SECONDARY} onClick={() => setVisibleBank((value) => value + 8)}>Show more bank questions</button>}
         <section aria-labelledby="related-threads" className={`${PANEL} p-4 sm:p-5`}>
-          <h3 id="related-threads" className="scroll-mt-24 text-base font-semibold text-foreground">Answered community questions</h3>
-          <p className="mt-1 text-sm text-subtle">From the Stack Exchange Network. Community threads are matched by topic, not interview level.</p>
+          <h3 id="related-threads" className="scroll-mt-24 text-base font-semibold text-foreground">Further reading from the community</h3>
+          <p className="mt-1 text-sm text-subtle">Links to accepted answers on the Stack Exchange Network. They open in a new tab.</p>
           {!!practice.result.community.threads.length && <ul className="mt-3 grid gap-2 lg:grid-cols-2">
             {practice.result.community.threads.map((thread) => <li key={thread.url} className="min-w-0 rounded-xl border border-border bg-inset/60 p-3 transition-colors hover:border-control-border">
               <a href={thread.url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-brand underline underline-offset-4"><span className="wrap-break-word">{thread.title}</span><ArrowUpRight aria-hidden="true" className="size-4 shrink-0" /><span className="sr-only"> (opens the accepted answer in a new tab)</span></a>
