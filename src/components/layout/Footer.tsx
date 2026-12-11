@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { EFFECT_GUIDE_PATH } from "@/features/coding-fixes/effectLoop";
 import Container from "@/components/common/Container";
 import { SITE_INFO_PAGES } from "@/components/site-info/siteInfo";
 
@@ -53,7 +52,6 @@ export default function Footer() {
                   Interview Practice
                 </Link>
               </li>
-              <li><Link href={EFFECT_GUIDE_PATH} className="hover:text-brand transition">React useEffect Loop Guide</Link></li>
               <li>
                 <Link href="/roadmaps" className="hover:text-brand transition">
                   Developer Career Roadmaps
