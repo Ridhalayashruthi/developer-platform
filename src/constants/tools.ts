@@ -111,6 +111,24 @@ export const tools: ToolItem[] = [
     featured: false,
   },
   {
+    title: "URL Encoder & Decoder",
+    description: "Encode URL parameters or decode percent escapes, including Unicode and form-style spaces.",
+    icon: "🔗",
+    href: "/tools/url-encoder-decoder",
+    category: "dev",
+    available: true,
+    featured: false,
+  },
+  {
+    title: "JSON to CSV Converter",
+    description: "Convert API records into spreadsheet rows, then preview, copy, or download the CSV.",
+    icon: "▤",
+    href: "/tools/json-to-csv",
+    category: "dev",
+    available: true,
+    featured: false,
+  },
+  {
     title: "CTC to In-Hand Calculator",
     description:
       "Estimate monthly take-home salary from annual CTC with New Tax Regime slabs, EPF deductions, and professional tax.",
