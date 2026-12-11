@@ -22,7 +22,9 @@ type PracticeState = { status: 'idle' } | { status: 'loading' } | { status: 'err
 const STORAGE_KEY = 'devtoolkit_interview_mastered_v1';
 const LIMIT = 320;
 const EXAMPLES = [
-  { label: 'React hooks', request: 'Practice React hooks with a scenario where an effect keeps re-running.' },
+  { label: 'CSS layout', request: 'Why can long text overflow a flex row even when the text item can shrink?' },
+  { label: 'CI/CD pipeline', request: 'What should a frontend CI/CD pipeline check before deploying a pull request?' },
+  { label: 'Kubernetes probes', request: 'What is the difference between readiness and liveness probes in Kubernetes?' },
   { label: 'Frontend system design', request: 'Design a frontend for a product catalog with fast search and accessible filters.' },
   { label: 'JavaScript fundamentals', request: 'Explain closures and async JavaScript with small examples I can talk through.' },
 ];
