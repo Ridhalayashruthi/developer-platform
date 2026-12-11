@@ -1,4 +1,4 @@
-import Container from "@/components/common/Container";
+import ToolPageShell from "@/components/tools/ToolPageShell";
 import JsonFormatter from "@/features/tools/json-formatter/JsonFormatter";
 import ToolGuide from "@/components/tools/ToolGuide";
 import { TOOL_GUIDES } from "@/constants/toolGuides";
@@ -11,9 +11,9 @@ export const metadata = {
 
 export default function JsonFormatterPage() {
   return (
-    <Container>
+    <ToolPageShell href="/tools/json-formatter" title="JSON Formatter & Validator" description="Format, validate, or minify a JSON payload directly in your browser.">
       <JsonFormatter />
       <ToolGuide {...TOOL_GUIDES["json-formatter"]} />
-    </Container>
+    </ToolPageShell>
   );
 }

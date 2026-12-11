@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Container from "@/components/common/Container";
+import ToolPageShell from "@/components/tools/ToolPageShell";
 import PdfSignerClientWrapper from "@/features/tools/pdf-signer/PdfSignerClientWrapper";
 
 export const metadata: Metadata = {
@@ -11,26 +10,8 @@ export const metadata: Metadata = {
 
 export default function PdfSignerPage() {
   return (
-    <div className="py-14">
-      <Container>
-        <div className="max-w-5xl mx-auto space-y-12">
-          <div className="space-y-3">
-            <div className="text-xs text-muted-foreground">
-              <Link href="/tools" className="hover:text-brand">
-                Tools
-              </Link>{" "}
-              / <span className="text-foreground">DevDocuSign (PDF Signer)</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Sign a PDF Online Without Uploading
-            </h1>
-            <p className="text-muted-foreground max-w-3xl leading-relaxed">
-              Draw or type a crisp signature, position and resize it across any
-              page of your PDF, add an optional date stamp, and export a clean,
-              watermark-free PDF—without ever uploading documents to a server.
-            </p>
-          </div>
-
+    <ToolPageShell href="/tools/pdf-signer" title="Sign a PDF Online Without Uploading"
+      description="Draw or type a signature, position it on your PDF, and download the signed file. Your document stays in your browser.">
           <PdfSignerClientWrapper />
           <section
             aria-labelledby="pdf-signer-guide"
@@ -63,8 +44,6 @@ export default function PdfSignerPage() {
               sending the document.
             </p>
           </section>
-        </div>
-      </Container>
-    </div>
+    </ToolPageShell>
   );
 }

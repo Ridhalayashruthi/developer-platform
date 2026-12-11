@@ -1,306 +1,36 @@
-'use client';
-import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Container from '@/components/common/Container';
-import { Copy, Check, Sparkles, ArrowUpRight, BookOpen } from 'lucide-react';
-const PROMPTS = [
-  {
-    title: 'Code Review & Security Audit',
-    category: 'Code Quality',
-    prompt:
-      'Review the following TypeScript/React code for race conditions, memory leaks, XSS/injection vulnerabilities, and unnecessary re-renders. Provide refactored code with concise explanations.',
-  },
-  {
-    title: 'System Design Architecture Breakdown',
-    category: 'System Design',
-    prompt:
-      'Design a scalable architecture for [System Name] handling 50k requests/sec. Cover API design, database partitioning, caching strategy, failure modes, and trade-offs.',
-  },
-  {
-    title: 'Unit & Integration Test Generator',
-    category: 'Testing',
-    prompt:
-      'Write comprehensive Vitest/Jest unit tests for this function covering happy paths, boundary values, null/undefined inputs, and async error handling.',
-  },
-  {
-    title: 'SQL Query Optimization',
-    category: 'Database',
-    prompt:
-      'Analyze this PostgreSQL query and table schema. Suggest composite indexes, explain the likely query execution plan bottlenecks, and rewrite the query for O(log n) index scans.',
-  },
-  {
-    title: 'Strict JSON Schema Output Enforcement',
-    category: 'LLM Engineering',
-    prompt:
-      'Extract structured entities from the following text and return ONLY valid RFC 8259 JSON matching this exact TypeScript interface: [Paste Interface]. Do not include markdown fences or commentary.',
-  },
-  {
-    title: 'API Error & Incident Root-Cause Analyzer',
-    category: 'Debugging',
-    prompt:
-      'Analyze these production stack traces and HTTP status logs. Identify the root cause, list reproduction steps, and propose both an immediate hotfix and a long-term safeguard.',
-  },
-  {
-    title: 'Legacy JavaScript to Strict TypeScript Migration',
-    category: 'Refactoring',
-    prompt:
-      "Convert this JavaScript module to strict TypeScript without using 'any'. Define discriminated unions for state transitions, add type guards for external inputs, and preserve runtime behavior.",
-  },
-  {
-    title: 'RAG Chunking & Retrieval Evaluator',
-    category: 'AI Architecture',
-    prompt:
-      'Evaluate this document chunking strategy for a Retrieval-Augmented Generation (RAG) pipeline. Recommend optimal chunk size, overlap percentage, metadata filters, and reranking steps.',
-  },
-];
+import AiWorkspace from '@/features/ai/AiWorkspace';
+import { Braces } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'AI Token & Context Budget Planner',
+  description: 'Estimate prompt tokens, plan room for instructions and output, and browse copyable developer prompts. Text stays in your browser.',
+};
+
 export default function AiHubPage() {
-  const [text, setText] = useState(
-    'Paste any prompt or code snippet here to estimate token count before sending to an LLM...'
-  );
-  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
-  const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const estimatedTokens = Math.ceil(text.length / 4);
-  const copyPrompt = (prompt: string, idx: number) => {
-    navigator.clipboard.writeText(prompt);
-    setCopiedIdx(idx);
-    setTimeout(() => setCopiedIdx(null), 1500);
-  };
   return (
-    <div className='py-16'>
-      {' '}
-      <Container>
-        {' '}
-        <div className='max-w-5xl mx-auto space-y-12'>
-          {' '}
-          <div>
-            {' '}
-            <div className='inline-flex items-center gap-2 rounded-full border border-ring/60 bg-brand-soft/50 px-3 py-1 text-xs text-brand mb-3'>
-              {' '}
-              <Sparkles className='w-3.5 h-3.5' /> AI Developer Toolkit &amp;
-              Prompt Engineering Guide{' '}
-            </div>{' '}
-            <h1 className='text-4xl font-bold text-foreground'>
-              {' '}
-              AI Prompt Library &amp; LLM Token Estimator{' '}
-            </h1>{' '}
-            <p className='mt-3 text-subtle leading-relaxed max-w-3xl'>
-              {' '}
-              Copy battle-tested engineering prompts for code reviews, automated
-              testing, SQL tuning, and structured JSON extraction—or calculate
-              approximate LLM token usage 100% locally in your browser before
-              calling OpenAI, Gemini, or Anthropic APIs.{' '}
-            </p>{' '}
-          </div>{' '}
-          <div className='rounded-2xl border border-border bg-card/70 p-6 space-y-4'>
-            {' '}
-            <div className='flex flex-wrap items-center justify-between gap-2'>
-              {' '}
-              <h2 className='text-lg font-semibold text-foreground'>
-                {' '}
-                Instant LLM Token &amp; Context Estimator{' '}
-              </h2>{' '}
-              <div className='flex gap-4 text-xs font-mono'>
-                {' '}
-                <span className='text-muted-foreground'>
-                  {' '}
-                  Words: <strong className='text-foreground'>
-                    {wordCount}
-                  </strong>{' '}
-                </span>{' '}
-                <span className='text-muted-foreground'>
-                  {' '}
-                  Characters:{' '}
-                  <strong className='text-foreground'>{text.length}</strong>{' '}
-                </span>{' '}
-                <span className='text-brand'>
-                  {' '}
-                  Est. Tokens: <strong>~{estimatedTokens}</strong>{' '}
-                </span>{' '}
-              </div>{' '}
-            </div>{' '}
-            <textarea
-              rows={5}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              className='w-full rounded-xl border border-control-border bg-inset p-3.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none'
-            />{' '}
-            <p className='text-xs text-muted-foreground'>
-              {' '}
-              Privacy note: Your prompt text never leaves your browser. Token
-              estimates use the standard ~4 characters per token heuristic for
-              English code and prose.{' '}
-            </p>{' '}
-          </div>{' '}
-          <div className='space-y-4'>
-            {' '}
-            <h2 className='text-2xl font-bold text-foreground'>
-              {' '}
-              Curated Software Engineering Prompts{' '}
-            </h2>{' '}
-            <div className='grid md:grid-cols-2 gap-6'>
-              {' '}
-              {PROMPTS.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className='rounded-2xl border border-border bg-card/60 p-6 flex flex-col justify-between space-y-4 hover:border-ring/50 transition'
-                >
-                  {' '}
-                  <div className='space-y-2'>
-                    {' '}
-                    <span className='text-xs font-medium text-info'>
-                      {' '}
-                      {item.category}{' '}
-                    </span>{' '}
-                    <h3 className='text-lg font-semibold text-foreground'>
-                      {' '}
-                      {item.title}{' '}
-                    </h3>{' '}
-                    <p className='text-sm text-subtle leading-relaxed'>
-                      {' '}
-                      {item.prompt}{' '}
-                    </p>{' '}
-                  </div>{' '}
-                  <button
-                    type='button'
-                    onClick={() => copyPrompt(item.prompt, idx)}
-                    className='self-start inline-flex items-center gap-1.5 rounded-lg border border-control-border hover:border-ring bg-inset px-3.5 py-2 text-xs font-medium text-foreground transition'
-                  >
-                    {' '}
-                    {copiedIdx === idx ? (
-                      <Check className='w-3.5 h-3.5 text-success' />
-                    ) : (
-                      <Copy className='w-3.5 h-3.5' />
-                    )}{' '}
-                    {copiedIdx === idx ? 'Copied Prompt' : 'Copy Prompt'}{' '}
-                  </button>{' '}
-                </div>
-              ))}{' '}
-            </div>{' '}
-          </div>{' '}
-          <article className='pt-10 border-t border-border space-y-8 text-subtle leading-relaxed'>
-            {' '}
-            <div className='space-y-3'>
-              {' '}
-              <div className='inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand'>
-                {' '}
-                <BookOpen className='w-4 h-4' /> Practical AI Engineering Guide{' '}
-              </div>{' '}
-              <h2 className='text-2xl font-bold text-foreground'>
-                {' '}
-                How LLM Tokenization, Context Windows &amp; Structured Outputs
-                Work{' '}
-              </h2>{' '}
-              <p>
-                {' '}
-                Large Language Models (LLMs) do not read raw characters or full
-                words—they break input text into subword units called{' '}
-                <strong>tokens</strong> using algorithms like Byte-Pair Encoding
-                (BPE). For English prose, one token averages roughly 4
-                characters or 0.75 words, while dense source code, minified
-                JSON, and punctuation often consume more tokens per line.
-                Estimating token counts before making API calls helps prevent
-                context-window truncation and keeps per-request inference costs
-                predictable.{' '}
-              </p>{' '}
-            </div>{' '}
-            <div className='grid md:grid-cols-2 gap-6 text-sm'>
-              {' '}
-              <div className='rounded-xl border border-border bg-card/50 p-5 space-y-2'>
-                {' '}
-                <h3 className='text-base font-semibold text-foreground'>
-                  {' '}
-                  1. Enforcing Valid JSON Responses in Production{' '}
-                </h3>{' '}
-                <p className='text-muted-foreground'>
-                  {' '}
-                  When integrating LLMs into backend pipelines, always pair
-                  explicit schema instructions with native structured-output
-                  modes (such as{' '}
-                  <code>responseMimeType: &quot;application/json&quot;</code>)
-                  and validate the returned payload before parsing. You can
-                  inspect and validate raw LLM JSON outputs immediately using
-                  our{' '}
-                  <Link
-                    href='/tools/json-formatter'
-                    className='text-brand underline underline-offset-4 hover:text-brand'
-                  >
-                    {' '}
-                    Online JSON Formatter &amp; Validator{' '}
-                  </Link>{' '}
-                  .{' '}
-                </p>{' '}
-              </div>{' '}
-              <div className='rounded-xl border border-border bg-card/50 p-5 space-y-2'>
-                {' '}
-                <h3 className='text-base font-semibold text-foreground'>
-                  {' '}
-                  2. Securing AI API Keys &amp; Authentication Tokens{' '}
-                </h3>{' '}
-                <p className='text-muted-foreground'>
-                  {' '}
-                  Never expose LLM provider keys inside client-side React
-                  bundles. Route inference requests through a server-side
-                  Next.js Route Handler or edge proxy protected by rate limiting
-                  and short-lived bearer tokens—and inspect auth claims safely
-                  with our{' '}
-                  <Link
-                    href='/tools/jwt-decoder'
-                    className='text-brand underline underline-offset-4 hover:text-brand'
-                  >
-                    {' '}
-                    Client-Side JWT Decoder{' '}
-                  </Link>{' '}
-                  .{' '}
-                </p>{' '}
-              </div>{' '}
-            </div>{' '}
-            <div className='space-y-3'>
-              {' '}
-              <h3 className='text-xl font-semibold text-foreground'>
-                {' '}
-                Best Practices for Retrieval-Augmented Generation (RAG){' '}
-              </h3>{' '}
-              <ul className='list-disc pl-6 space-y-2 text-sm text-subtle'>
-                {' '}
-                <li>
-                  {' '}
-                  <strong>Chunk by Semantic Boundaries:</strong> Split technical
-                  documentation by headings or paragraphs (400–800 tokens with
-                  10–15% overlap) rather than arbitrary character counts so code
-                  examples stay intact.{' '}
-                </li>{' '}
-                <li>
-                  {' '}
-                  <strong>
-                    Combine Dense Vectors with Keyword Search:
-                  </strong>{' '}
-                  Hybrid retrieval (vector embeddings + BM25 keyword matching)
-                  dramatically improves recall on exact function names, error
-                  codes, and SDK versions.{' '}
-                </li>{' '}
-                <li>
-                  {' '}
-                  <strong>Require Grounded Citations:</strong> Instruct the
-                  model to answer strictly from retrieved context snippets and
-                  return &ldquo;Insufficient context&rdquo; when documentation
-                  is missing to eliminate hallucinations.{' '}
-                </li>{' '}
-              </ul>{' '}
-              <div className='pt-2'>
-                {' '}
-                <Link
-                  href='/interview'
-                  className='inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand underline underline-offset-4'
-                >
-                  {' '}
-                  Explore System Design &amp; Full-Stack Interview Questions{' '}
-                  <ArrowUpRight className='w-4 h-4' />{' '}
-                </Link>{' '}
-              </div>{' '}
-            </div>{' '}
-          </article>{' '}
-        </div>{' '}
-      </Container>{' '}
-    </div>
+    <Container>
+      <div className="mx-auto max-w-5xl space-y-6 py-8 sm:py-12">
+        <header>
+          <div className="flex items-center gap-3">
+            <span className="rounded-lg bg-brand-soft p-2.5 text-brand"><Braces aria-hidden="true" className="size-5" /></span>
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">AI Token &amp; Context Planner</h1>
+          </div>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-subtle">Estimate how much room a prompt takes, reserve space for the answer, and find prompts you can adapt. Your text stays in this browser.</p>
+        </header>
+        <AiWorkspace />
+        <section className="rounded-2xl border border-border bg-card p-4 sm:p-6" aria-labelledby="planner-guide">
+          <h2 id="planner-guide" className="text-xl font-semibold">How to plan a prompt budget</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-subtle">
+            <li>Use the context limit published for the model you plan to call. The presets are window sizes, not model recommendations.</li>
+            <li>Reserve output tokens and use the extra context field for instructions, history, or tool definitions not in your pasted text.</li>
+            <li>Keep a margin. Exact token counts vary by tokenizer, language, and formatting; a model may also have a separate maximum output limit.</li>
+          </ol>
+          <Link href="/tools/json-formatter" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4">Inspect a structured response with JSON Formatter</Link>
+        </section>
+      </div>
+    </Container>
   );
 }

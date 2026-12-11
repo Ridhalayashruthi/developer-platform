@@ -1,158 +1,70 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Container from '@/components/common/Container';
-import { Copy, Check } from 'lucide-react';
-import ToolGuide from '@/components/tools/ToolGuide';
-import { TOOL_GUIDES } from '@/constants/toolGuides';
+import { useState } from "react";
+import ToolPageShell from "@/components/tools/ToolPageShell";
+import ToolGuide from "@/components/tools/ToolGuide";
+import { TOOL_GUIDES } from "@/constants/toolGuides";
+import { CopyOutput, editor, panel, secondaryAction } from "@/features/tools/data-conversion/ToolActions";
+import { contrastRatio, normalizeHex, rgbOf } from "@/features/tools/tool-utils/calculations";
 
-function hexToRgb(hex: string) {
-  const clean = hex.replace('#', '');
-  const num = parseInt(clean, 16);
-  return {
-    r: (num >> 16) & 255,
-    g: (num >> 8) & 255,
-    b: num & 255,
-  };
-}
-
-function rgbToHsl(r: number, g: number, b: number) {
-  r /= 255;
-  g /= 255;
-  b /= 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  let h = 0;
-  let s = 0;
-  const l = (max + min) / 2;
-
-  if (max !== min) {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r:
-        h = (g - b) / d + (g < b ? 6 : 0);
-        break;
-      case g:
-        h = (b - r) / d + 2;
-        break;
-      case b:
-        h = (r - g) / d + 4;
-        break;
-    }
-    h /= 6;
-  }
-
-  return {
-    h: Math.round(h * 360),
-    s: Math.round(s * 100),
-    l: Math.round(l * 100),
-  };
+function toHsl(r: number, g: number, b: number) {
+  const [x, y, z] = [r / 255, g / 255, b / 255];
+  const max = Math.max(x, y, z), min = Math.min(x, y, z), d = max - min, l = (max + min) / 2;
+  const h = !d ? 0 : max === x ? ((y - z) / d + 6) % 6 : max === y ? (z - x) / d + 2 : (x - y) / d + 4;
+  return `hsl(${Math.round(h * 60) % 360}, ${Math.round((d ? d / (1 - Math.abs(2 * l - 1)) : 0) * 100)}%, ${Math.round(l * 100)}%)`;
 }
 
 export default function ColorPickerPage() {
-  const [hex, setHex] = useState('#8b5cf6');
-  const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
-
-  const validHex = /^#[0-9A-Fa-f]{6}$/.test(hex) ? hex : '#8b5cf6';
-  const { r, g, b } = hexToRgb(validHex);
-  const { h, s, l } = rgbToHsl(r, g, b);
-
-  const formats = [
-    { label: 'HEX', value: validHex.toUpperCase() },
-    { label: 'RGB', value: `rgb(${r}, ${g}, ${b})` },
-    { label: 'HSL', value: `hsl(${h}, ${s}%, ${l}%)` },
-    { label: 'CSS Variable', value: `--color-primary: ${validHex};` },
-  ];
-
-  const copyValue = (label: string, val: string) => {
-    navigator.clipboard.writeText(val);
-    setCopiedFormat(label);
-    setTimeout(() => setCopiedFormat(null), 1500);
-  };
-
+  const [foreground, setForeground] = useState("#5639A8");
+  const [background, setBackground] = useState("#FFFFFF");
+  const fg = normalizeHex(foreground), bg = normalizeHex(background);
+  const rgb = fg && rgbOf(fg);
+  const ratio = fg && bg ? contrastRatio(fg, bg) : null;
+  const formats = fg && rgb ? [fg, `rgb(${rgb.join(", ")})`, toHsl(...rgb), `--color-primary: ${fg};`] : [];
   return (
-    <div className='py-12'>
-      <Container>
-        <div className='max-w-3xl mx-auto space-y-8'>
-          <div>
-            <h1 className='text-3xl font-bold tracking-tight'>
-              Color Picker &amp; Format Converter
-            </h1>
-            <p className='text-muted-foreground mt-2'>
-              Pick any color and convert between HEX, RGB, HSL, and CSS custom
-              properties instantly.
-            </p>
-          </div>
-
-          <div className='rounded-xl border border-border bg-card/60 p-6 grid sm:grid-cols-2 gap-6 items-center'>
-            <div className='space-y-4'>
-              <div
-                style={{ backgroundColor: validHex }}
-                className='h-44 w-full rounded-xl border border-control-border shadow-inner'
-              />
-              <div className='flex items-center gap-3'>
-                <input
-                  type='color'
-                  value={validHex}
-                  onChange={(e) => setHex(e.target.value)}
-                  className='h-10 w-14 cursor-pointer rounded bg-transparent'
-                />
-                <input
-                  type='text'
-                  value={hex}
-                  onChange={(e) => setHex(e.target.value)}
-                  placeholder='#8B5CF6'
-                  className='flex-1 rounded-lg border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground'
-                />
+    <ToolPageShell href="/tools/color-picker" title="Color Picker & Contrast Checker" description="Pick a color, copy HEX, RGB, HSL or CSS, and check how readable it is on a background color.">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className={panel} aria-label="Color inputs">
+          <h2 className="text-lg font-semibold">Choose text and background colors</h2>
+          {([
+            { id: "foreground", label: "Text color HEX", value: foreground, color: fg, set: setForeground },
+            { id: "background", label: "Background color HEX", value: background, color: bg, set: setBackground },
+          ]).map(({ id, label, value, color, set }) => (
+            <div className="mt-4" key={id}>
+              <label htmlFor={id} className="text-sm font-medium">{label}</label>
+              <div className="flex items-center gap-2">
+                <input id={id} value={value} spellCheck={false} onChange={(event) => set(event.target.value)}
+                  className={editor} aria-invalid={!color || undefined} />
+                <input type="color" aria-label={id === "foreground" ? "Pick text color" : "Pick background color"}
+                  value={color ?? "#000000"} className="mt-2 size-11 shrink-0" onChange={(event) => set(event.target.value)} />
               </div>
+              {!color && <p role="status" className="mt-1 text-sm text-danger">Enter a 3- or 6-digit HEX color, such as #1a2 or #112233.</p>}
             </div>
-
-            <div className='space-y-3'>
-              {formats.map((item) => (
-                <div
-                  key={item.label}
-                  className='flex items-center justify-between rounded-lg border border-border bg-inset px-4 py-3'
-                >
-                  <div>
-                    <div className='text-[11px] uppercase tracking-wider text-muted-foreground'>
-                      {item.label}
-                    </div>
-                    <div className='font-mono text-sm text-foreground'>
-                      {item.value}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => copyValue(item.label, item.value)}
-                    className='p-2 text-muted-foreground hover:text-foreground'
-                  >
-                    {copiedFormat === item.label ? (
-                      <Check className='w-4 h-4 text-success' />
-                    ) : (
-                      <Copy className='w-4 h-4' />
-                    )}
-                  </button>
-                </div>
-              ))}
-            </div>
+          ))}
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" className={secondaryAction} onClick={() => { setForeground(background); setBackground(foreground); }}>Swap colors</button>
+            <button type="button" className={secondaryAction} onClick={() => { setForeground("#5639A8"); setBackground("#FFFFFF"); }}>Reset</button>
           </div>
-
-          <section className='rounded-xl border border-border bg-card/40 p-6 space-y-3 text-sm text-muted-foreground leading-relaxed'>
-            <h2 className='text-lg font-semibold text-foreground'>
-              Understanding HEX, RGB, and HSL in Modern CSS
-            </h2>
-            <p>
-              HEX codes represent red, green, and blue channels in base-16
-              notation, while RGB defines exact 0–255 channel intensities. HSL
-              (Hue, Saturation, Lightness) is especially useful in design
-              systems and Tailwind CSS themes because adjusting lightness
-              creates consistent hover and dark-mode shades without shifting
-              hue.
+        </section>
+        <section className={panel} aria-label="Color results">
+          <h2 className="text-lg font-semibold">Contrast &amp; formats</h2>
+          {ratio !== null && fg && bg && <>
+            <div className="mt-3 rounded-lg border border-border p-4 text-lg font-semibold" style={{ color: fg, backgroundColor: bg }}>Sample text on your background</div>
+            <p className="mt-3 text-sm text-foreground" role="status">
+              <strong>{ratio.toFixed(2)}:1</strong> · {ratio >= 4.5 ? "Meets AA for normal and large text." : ratio >= 3 ? "Meets AA for large text only." : "Below AA for normal and large text."}
             </p>
-          </section>
-        </div>
-        <ToolGuide {...TOOL_GUIDES["json-formatter"]} />
-      </Container>
-    </div>
+          </>}
+          {!!formats.length && <ul className="mt-3 divide-y divide-border">
+            {formats.map((value, index) => (
+              <li key={index} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2">
+                <code className="wrap-break-word text-sm">{value}</code><CopyOutput key={value} value={value} className={secondaryAction + " w-28"} label={["Copy HEX", "Copy RGB", "Copy HSL", "Copy CSS"][index]} />
+              </li>
+            ))}
+          </ul>}
+          <p className="mt-3 text-sm text-muted-foreground">See <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" className="text-brand underline">WCAG contrast guidance</a>. The check applies to this pair of solid colors, not to an entire page.</p>
+        </section>
+      </div>
+      <ToolGuide {...TOOL_GUIDES["color-picker"]} />
+    </ToolPageShell>
   );
 }

@@ -1,60 +1,57 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ShieldCheck, WifiOff } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ShieldCheck } from "lucide-react";
 
-export default function OfflineTrustBadge() {
-  const [isOffline, setIsOffline] = useState(false);
+export default function BrowserProcessingNote() {
+  const id = useId();
+  const wrapper = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const open = hovered || focused || pinned;
 
   useEffect(() => {
-    const updateStatus = () => setIsOffline(!navigator.onLine);
-    updateStatus();
-    window.addEventListener("online", updateStatus);
-    window.addEventListener("offline", updateStatus);
+    if (!open) return;
+
+    function close() {
+      setHovered(false);
+      setFocused(false);
+      setPinned(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") close();
+    }
+    function onOutsidePress(event: PointerEvent) {
+      if (event.target instanceof Node && !wrapper.current?.contains(event.target)) close();
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onOutsidePress);
     return () => {
-      window.removeEventListener("online", updateStatus);
-      window.removeEventListener("offline", updateStatus);
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onOutsidePress);
     };
-  }, []);
+  }, [open]);
 
   return (
-    <div
-      className={`rounded-xl border px-4 py-3 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors ${
-        isOffline
-          ? "border-success/45 bg-success-soft/35 text-success"
-          : "border-ring/25 bg-card/80 text-subtle"
-      }`}
-    >
-      <div className="flex items-start sm:items-center gap-2.5">
-        {isOffline ? (
-          <WifiOff className="w-4 h-4 text-success shrink-0 mt-0.5 sm:mt-0" />
-        ) : (
-          <ShieldCheck className="w-4 h-4 text-brand shrink-0 mt-0.5 sm:mt-0" />
-        )}
-        <p className="leading-relaxed">
-          {isOffline ? (
-            <>
-              <strong className="text-success font-semibold">
-                Offline Mode Verified:
-              </strong>{" "}
-              Your Wi-Fi is off and this tool is running 100% locally in your
-              browser.
-            </>
-          ) : (
-            <>
-              <strong className="text-foreground font-semibold">
-                Zero-Upload Privacy Proof:
-              </strong>{" "}
-              Turn off your Wi-Fi or switch on Airplane Mode to test this tool
-              offline—nothing ever leaves your browser.
-            </>
-          )}
+    <div ref={wrapper} className="relative min-w-0 shrink-0"
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={(event) => { if (event.pointerType === "mouse") setHovered(false); }}>
+      <button type="button" aria-describedby={id}
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-xs text-muted-foreground underline decoration-dotted underline-offset-4 hover:text-brand"
+        onFocus={(event) => setFocused(event.currentTarget.matches(":focus-visible"))}
+        onBlur={() => { setFocused(false); setPinned(false); }}
+        onClick={() => setPinned((value) => !value)}>
+        <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-brand" />
+        Runs in your browser
+      </button>
+      <div id={id} role="tooltip" hidden={!open}
+        className="absolute top-full right-0 z-40 w-64 max-w-[calc(100vw-2rem)] pt-1">
+        <p className="rounded-xl border border-border bg-card p-3 text-xs leading-5 text-foreground shadow-lg">
+          The tool processes your inputs and results on your device. Files and text you enter are not uploaded to our server. Site analytics may still record page visits.
         </p>
       </div>
-
-      <span className="self-start sm:self-center shrink-0 whitespace-nowrap rounded-full border border-ring/30 bg-brand-soft/50 px-3 py-1 font-mono text-[11px] font-medium text-brand">
-        100% Client-Side
-      </span>
     </div>
   );
 }

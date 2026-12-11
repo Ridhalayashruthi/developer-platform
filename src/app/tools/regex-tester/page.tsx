@@ -1,133 +1,79 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import Container from "@/components/common/Container";
+import { useEffect, useState } from "react";
+import ToolPageShell from "@/components/tools/ToolPageShell";
 import ToolGuide from "@/components/tools/ToolGuide";
 import { TOOL_GUIDES } from "@/constants/toolGuides";
+import { CopyOutput, editor, panel, secondaryAction } from "@/features/tools/data-conversion/ToolActions";
+import { regexWorkerSource } from "@/features/tools/tool-utils/regex-source";
+
+const sample = { pattern: "(\\w+)@(example\\.com)", flags: "g", text: "Contact dev@example.com or support@example.com." };
+type Match = { text: string; index: number; groups: (string | undefined)[] };
+type Result = { matches?: Match[]; capped?: boolean; error?: string };
 
 export default function RegexTesterPage() {
-  const [pattern, setPattern] = useState("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}");
-  const [flags, setFlags] = useState("g");
-  const [testText, setTestText] = useState(
-    "Contact support@devplatform.io or hr@company.co.uk for interview details."
-  );
-
-  const { matches, error } = useMemo(() => {
-    if (!pattern) return { matches: [] as string[], error: null };
-    try {
-      const safeFlags = flags.includes("g") ? flags : `${flags}g`;
-      const regex = new RegExp(pattern, safeFlags);
-      const found = Array.from(testText.matchAll(regex), (m) => m);
-      return { matches: found, error: null };
-    } catch (err) {
-      return {
-        matches: [] as string[],
-        error: err instanceof Error ? err.message : "Invalid regular expression",
-      };
+  const [pattern, setPattern] = useState(sample.pattern);
+  const [flags, setFlags] = useState(sample.flags);
+  const [input, setInput] = useState(sample.text);
+  const [result, setResult] = useState<Result | null>(null);
+  useEffect(() => {
+    if (!pattern) return;
+    let worker: Worker | null = null;
+    let url: string | null = null;
+    let deadline: ReturnType<typeof setTimeout> | null = null;
+    function dispose() {
+      if (deadline !== null) clearTimeout(deadline);
+      worker?.terminate();
+      if (url) URL.revokeObjectURL(url);
     }
-  }, [pattern, flags, testText]);
-
+    const delay = setTimeout(() => {
+      if (pattern.length > 2500 || input.length > 40000 || flags.length > 8) {
+        setResult({ error: "Keep the pattern under 2,500 characters and the sample under 40,000." });
+        return;
+      }
+      try {
+        url = URL.createObjectURL(new Blob([regexWorkerSource], { type: "text/javascript" }));
+        worker = new Worker(url);
+        worker.onmessage = (event: MessageEvent<Result>) => { setResult(event.data); dispose(); };
+        worker.onerror = () => { setResult({ error: "Could not run the test in this browser." }); dispose(); };
+        deadline = setTimeout(() => { dispose(); setResult({ error: "This match took too long. Try a shorter sample or a simpler expression." }); }, 1400);
+        worker.postMessage({ pattern, flags, text: input });
+      } catch {
+        dispose();
+        setResult({ error: "Could not start the local test worker." });
+      }
+    }, 180);
+    return () => { clearTimeout(delay); dispose(); };
+  }, [pattern, flags, input]);
+  const matches = pattern ? result?.matches ?? [] : [];
   return (
-    <div className="py-12">
-      <Container>
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">
-              JavaScript Regex Tester
-            </h1>
-            <p className="text-muted-foreground mt-2">
-              Test and debug ECMAScript regular expressions in real time with
-              instant match extraction.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-card/60 p-6 space-y-5">
-            <div className="grid sm:grid-cols-4 gap-3">
-              <div className="sm:col-span-3">
-                <label className="block text-xs text-muted-foreground mb-1">
-                  Regular Expression Pattern
-                </label>
-                <input
-                  type="text"
-                  value={pattern}
-                  onChange={(e) => setPattern(e.target.value)}
-                  className="w-full rounded-lg border border-control-border bg-inset px-3 py-2 font-mono text-sm text-brand"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-muted-foreground mb-1">
-                  Flags (g, i, m)
-                </label>
-                <input
-                  type="text"
-                  value={flags}
-                  onChange={(e) => setFlags(e.target.value)}
-                  className="w-full rounded-lg border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground"
-                />
-              </div>
-            </div>
-
-            {error && (
-              <div className="rounded-lg border border-danger/45 bg-danger-soft/50 px-4 py-2 text-xs text-danger">
-                Syntax Error: {error}
-              </div>
-            )}
-
-            <div>
-              <label className="block text-xs text-muted-foreground mb-1">
-                Test String
-              </label>
-              <textarea
-                rows={4}
-                value={testText}
-                onChange={(e) => setTestText(e.target.value)}
-                className="w-full rounded-lg border border-control-border bg-inset p-3 font-mono text-sm text-foreground"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-xs font-medium text-subtle">
-                Matches Found:{" "}
-                <span className="text-success font-bold">
-                  {matches.length}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {matches.length > 0 ? (
-                  matches.map((m, idx) => (
-                    <span
-                      key={`${m}-${idx}`}
-                      className="rounded-md border border-ring/60 bg-brand-soft/60 px-2.5 py-1 font-mono text-xs text-brand"
-                    >
-                      {m}
-                    </span>
-                  ))
-                ) : (
-                  <span className="text-xs text-muted-foreground">
-                    No matches for current pattern.
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <section className="rounded-xl border border-border bg-card/40 p-6 space-y-3 text-sm text-muted-foreground leading-relaxed">
-            <h2 className="text-lg font-semibold text-foreground">
-              Common JavaScript Regex Flags Explained
-            </h2>
-            <p>
-              Use <code className="text-brand">g</code> (global) to find
-              all occurrences rather than stopping after the first match,{" "}
-              <code className="text-brand">i</code> for case-insensitive
-              matching, and <code className="text-brand">m</code> so{" "}
-              <code className="text-brand">^</code> and{" "}
-              <code className="text-brand">$</code> match the start and
-              end of each line.
-            </p>
-          </section>
+    <ToolPageShell href="/tools/regex-tester" title="JavaScript Regex Tester" description="Test a JavaScript regular expression locally. See the match text, offset, and capture groups without sending your sample anywhere.">
+      <section className={panel} aria-label="Regular expression inputs">
+        <h2 className="text-lg font-semibold">Pattern and test text</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
+          <div><label htmlFor="regex-pattern" className="text-sm font-medium">Regular expression pattern</label><input id="regex-pattern" value={pattern} spellCheck={false} className={editor} onChange={(event) => { setPattern(event.target.value); setResult(null); }} /></div>
+          <div><label htmlFor="regex-flags" className="text-sm font-medium">Flags (e.g. gi)</label><input id="regex-flags" value={flags} spellCheck={false} className={editor} onChange={(event) => { setFlags(event.target.value); setResult(null); }} /></div>
         </div>
-        <ToolGuide {...TOOL_GUIDES["json-formatter"]} />
-      </Container>
-    </div>
+        <label htmlFor="regex-input" className="mt-4 block text-sm font-medium">Test text</label>
+        <textarea id="regex-input" value={input} rows={4} spellCheck={false} className={editor} onChange={(event) => { setInput(event.target.value); setResult(null); }} />
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className={secondaryAction} onClick={() => { setPattern(sample.pattern); setFlags(sample.flags); setInput(sample.text); }}>Try example</button>
+          <button type="button" className={secondaryAction} onClick={() => { setPattern(""); setFlags(""); setInput(""); setResult(null); }}>Clear</button>
+        </div>
+      </section>
+      <section className={panel} aria-label="Regex results">
+        <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-semibold">Matches</h2><CopyOutput value={matches.map((match) => match.text).join("\n")} label="Copy matches" /></div>
+        <p role="status" className={`mt-2 text-sm ${result?.error ? "text-danger" : "text-subtle"}`}>
+          {!pattern ? "Enter a pattern to start." : !result ? "Checking the expression…" : result.error ? result.error : result.capped ? "Showing the first 200 matches." : `${matches.length} ${matches.length === 1 ? "match" : "matches"}${flags.includes("g") ? "" : " (first match only without g)"}.`}
+        </p>
+        {!!matches.length && <ol className="mt-3 grid gap-2">
+          {matches.map((match, index) => <li key={index} className="min-w-0 rounded-lg border border-border bg-inset p-3 text-sm">
+            <div className="flex flex-wrap items-center gap-2"><code className="whitespace-pre-wrap wrap-break-word text-brand">{match.text || "(empty match)"}</code><span className="text-xs text-subtle">Offset {match.index}</span></div>
+            {!!match.groups.length && <p className="mt-1 wrap-break-word text-xs text-subtle">Groups: {match.groups.map((group, i) => `${i + 1}: ${group ?? "(unmatched)"}`).join(" · ")}</p>}
+          </li>)}
+        </ol>}
+      </section>
+      <ToolGuide {...TOOL_GUIDES["regex-tester"]} />
+    </ToolPageShell>
   );
 }

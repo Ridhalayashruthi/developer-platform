@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/common/Container";
+import { SITE_INFO_PAGES } from "@/components/site-info/siteInfo";
 
 export default function Footer() {
   return (
@@ -9,8 +10,7 @@ export default function Footer() {
           <div className="space-y-3">
             <p className="text-base font-bold text-foreground">DevToolkit Hub</p>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Free, privacy-first browser utilities, senior engineering interview prep,
-              and interactive career roadmaps for modern developers.
+              Browser utilities, searchable interview practice, and developer roadmaps.
             </p>
           </div>
 
@@ -70,33 +70,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-2.5">
+          <nav className="space-y-2.5" aria-label="Company and Legal footer">
             <p className="text-xs font-semibold uppercase tracking-wider text-subtle">
               Company &amp; Legal
             </p>
             <ul className="space-y-2 text-xs">
-              <li>
-                <Link href="/about" className="hover:text-brand transition">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-brand transition">
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy-policy" className="hover:text-brand transition">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-brand transition">
-                  Terms of Service
-                </Link>
-              </li>
+              {SITE_INFO_PAGES.map(({ href, label }) => (
+                <li key={href}><Link href={href} className="hover:text-brand transition">{label}</Link></li>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">

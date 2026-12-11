@@ -15,7 +15,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       "JSON (JavaScript Object Notation) is the standard data-interchange format for modern REST APIs, webhooks, and configuration files. Minified single-line JSON payloads from network logs are nearly impossible to inspect manually. This browser-based JSON Formatter beautifies raw JSON with clean indentation, validates strict RFC 8259 syntax rules, and minifies payloads for production.",
     steps: [
       "Paste raw or minified JSON into the input editor.",
-      "Click Format to pretty-print with clean 2-space indentation, or Minify to strip whitespace.",
+      "Choose 2 or 4 spaces, then Format JSON; use Minify JSON to strip whitespace.",
       "Review any highlighted syntax error messages (such as trailing commas or unquoted keys).",
       "Copy the formatted output directly to your clipboard with one click.",
     ],
@@ -28,7 +28,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       {
         question: "Is my JSON data sent to any server?",
         answer:
-          "No. Parsing and formatting run 100% locally inside your browser using native JSON.parse() and JSON.stringify(), keeping sensitive API tokens and customer payloads completely private.",
+          "No. Parsing and formatting run locally. The formatter preserves numeric and string spellings rather than reserializing them as JavaScript values.",
       },
       {
         question: "Why does valid JavaScript object syntax fail JSON validation?",
@@ -40,22 +40,22 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
   "jwt-decoder": {
     title: "About the Client-Side JWT Decoder",
     overview:
-      "JSON Web Tokens (JWT) are compact, URL-safe tokens used for stateless authentication in OAuth 2.0 and OpenID Connect workflows. Each token consists of three Base64URL-encoded segments separated by dots: Header, Payload, and Signature. This tool decodes your token's header and payload claims locally so you can verify user roles, scopes, and expiration timestamps.",
+      "JSON Web Tokens (JWT) are compact, URL-safe tokens used for stateless authentication in OAuth 2.0 and OpenID Connect workflows. Each token consists of three Base64URL-encoded segments separated by dots: Header, Payload, and Signature. This tool decodes your token's header and payload claims locally so you can inspect claimed roles, scopes, and expiration timestamps. Treat claims as untrusted until verified by your application.",
     steps: [
       "Paste your three-part JWT string (eyJ...) into the token input field.",
-      "Inspect the decoded Header to verify the signing algorithm (such as HS256 or RS256).",
+      "Inspect the decoded header to see the claimed algorithm (such as HS256 or RS256).",
       "Check the decoded Payload claims including sub, iat, and exp expiration timestamps.",
     ],
     useCases: [
       "Troubleshooting expired access tokens and 401 Unauthorized API errors.",
-      "Verifying custom RBAC roles and tenant claims issued by Auth0, Clerk, Cognito, or Firebase.",
+      "Inspecting example role and tenant claims in development or test tokens.",
       "Inspecting OAuth ID tokens during single-sign-on integration.",
     ],
     faqs: [
       {
-        question: "Is it safe to paste production JWTs here?",
+        question: "Should I paste a production JWT?",
         answer:
-          "Yes. Decoding happens entirely in client-side JavaScript memory—your bearer tokens never leave your browser.",
+          "Use a test or redacted token when practical. Decoding on this page runs locally, but a production bearer token is still a credential. Do not share it in screenshots, logs, or messages.",
       },
       {
         question: "Does decoding a JWT verify its cryptographic signature?",
@@ -71,7 +71,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
     steps: [
       "Select how many UUIDs you need to generate in bulk.",
       "Toggle uppercase formatting or hyphen removal depending on your database schema.",
-      "Click Generate and copy individual IDs or the entire batch at once.",
+      "Click Generate UUIDs, then copy the batch as plain lines or a JSON array.",
     ],
     useCases: [
       "Seeding primary keys in PostgreSQL, MongoDB, and DynamoDB test datasets.",
@@ -101,8 +101,8 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       "Copy the converted output immediately.",
     ],
     useCases: [
-      "Encoding username:password credentials for HTTP Basic Authorization headers.",
-      "Decoding Base64-encoded environment secrets in Kubernetes and CI/CD pipelines.",
+      "Formatting non-sensitive test data for text-only protocols.",
+      "Decoding Base64 from an API fixture or configuration example.",
       "Embedding small SVG icons or metadata strings inside CSS and HTML data URLs.",
     ],
     faqs: [
@@ -123,8 +123,8 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
     overview:
       "Modern CSS workflows require converting brand colors seamlessly between hexadecimal codes, RGB channels, and HSL (Hue, Saturation, Lightness) values. HSL is especially useful in Tailwind CSS and design systems because adjusting lightness creates consistent hover and border shades.",
     steps: [
-      "Pick a shade visually using the interactive color swatch or paste an existing HEX code.",
-      "Inspect the synchronized HEX, RGB, and HSL values side by side.",
+      "Choose text and background colors with the swatches or paste a 3- or 6-digit HEX code.",
+      "Read the contrast ratio and check the example text on the chosen background.",
       "Copy the exact CSS color string you need for your stylesheet.",
     ],
     useCases: [
@@ -147,7 +147,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
     steps: [
       "Enter your regular expression pattern (without surrounding slashes) and toggle flags like g, i, or m.",
       "Paste multi-line sample text into the test string box.",
-      "Review real-time highlighted matches and capture groups.",
+      "Review match offsets and capture groups, or copy the match list.",
     ],
     useCases: [
       "Validating email formats, semantic version numbers, and URL slugs.",
@@ -158,7 +158,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       {
         question: "Which regex engine does this tester use?",
         answer:
-          "It runs directly on your browser's native ECMAScript RegExp engine, guaranteeing 100% behavioral parity with JavaScript and TypeScript applications.",
+          "It uses your browser’s JavaScript RegExp engine. Different runtimes may support different flags, and this tool stops tests that exceed its time or result limit.",
       },
     ],
   },
@@ -167,12 +167,12 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
     overview:
       "Weak or reused passwords remain the primary cause of credential-stuffing breaches. Strong passwords combine high character length (16+ characters) with unpredictable randomness across uppercase letters, lowercase letters, digits, and special symbols.",
     steps: [
-      "Adjust the slider to your desired password length (16 to 32+ characters recommended).",
+      "Enter a length from 8 to 128. Prefer a longer password when the site accepts it.",
       "Select the character sets required by your target service.",
-      "Click Regenerate to create a fresh password and copy it to your password manager.",
+      "Click Generate password. Copy it to your password manager without revealing it on screen.",
     ],
     useCases: [
-      "Creating high-entropy database passwords, API secrets, and JWT signing keys.",
+      "Creating unique passwords for accounts and services that accept password-based sign-in.",
       "Generating unique credentials for developer cloud accounts and staging environments.",
     ],
     faqs: [

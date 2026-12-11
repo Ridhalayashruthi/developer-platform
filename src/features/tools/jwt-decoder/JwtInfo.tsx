@@ -16,15 +16,15 @@ export default function JwtInfo({ info }: JwtInfoProps) {
       <div className="space-y-2 text-sm">
         <Row label="Algorithm" value={info.algorithm} />
         <Row label="Type" value={info.type} />
-        <Row label="Issued At" value={info.issuedAt ?? '-'} />
-        <Row label="Expires" value={info.expiresAt ?? '-'} />
+        <Row label="Issued (UTC)" value={info.issuedAt ?? '-'} />
+        <Row label="Expires (UTC)" value={info.expiresAt ?? '-'} />
 
         <div className="flex justify-between">
-          <span className="text-muted-foreground">Status</span>
+          <span className="text-muted-foreground">Expiration claim</span>
 
           <span
             className={
-              info.status === 'Valid'
+              info.status === 'Not expired'
                 ? 'text-success'
                 : info.status === 'Expired'
                 ? 'text-danger'

@@ -2,10 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-import { themeStorageKey } from "@/lib/theme";
+import { defaultTheme, themeStorageKey } from "@/lib/theme";
 
 const themeChange = "devtoolkit-theme-change";
-const isLight = () => document.documentElement.dataset.theme === "light";
+const isLight = () => (document.documentElement.dataset.theme || defaultTheme) === "light";
 
 function subscribe(callback: () => void) {
   window.addEventListener(themeChange, callback);
@@ -14,7 +14,7 @@ function subscribe(callback: () => void) {
     document.documentElement.dataset.theme =
       event.newValue === "light" || event.newValue === "dark"
         ? event.newValue
-        : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        : defaultTheme;
     callback();
   }
   window.addEventListener("storage", syncPreference);
@@ -25,7 +25,7 @@ function subscribe(callback: () => void) {
 }
 
 export default function ThemeToggle() {
-  const light = useSyncExternalStore(subscribe, isLight, () => false);
+  const light = useSyncExternalStore(subscribe, isLight, () => defaultTheme === "light");
   function toggle() {
     const next = isLight() ? "dark" : "light";
     document.documentElement.dataset.theme = next;

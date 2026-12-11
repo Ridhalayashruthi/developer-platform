@@ -1,69 +1,58 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import SiteInfoPage, { PolicySections, infoLink } from '@/components/site-info/SiteInfoPage';
+import { SUPPORT_EMAIL, supportMail } from '@/components/site-info/siteInfo';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How DevToolkit Hub handles browser tool inputs, interview practice requests, and site analytics.',
+  description: 'What stays on your device and what DevToolkit Hub receives when you search, visit, or email the site.',
 };
 
-const linkClass = 'text-brand underline underline-offset-4 hover:text-brand';
+const sections = [
+  {
+    id: 'on-your-device',
+    title: 'On your device',
+    content: <>
+      <p>Browser tools such as the PDF Signer, JSON Formatter, JWT Decoder, and Token &amp; Context Planner process files, text, and results on your device. The site doesn’t need an upload or an account to run those tools.</p>
+      <p>Theme preferences, roadmap progress, and interview question-bank progress are saved in this browser. Clearing the site’s browser data removes those settings and progress. Roadmap backups you export are saved wherever you choose to keep them.</p>
+    </>,
+  },
+  {
+    id: 'interview-search',
+    title: 'Interview search',
+    content: <>
+      <p>Using Search Q&amp;A sends your search text, selected difficulty, and result page number to the DevToolkit Hub server to find relevant questions. The server may look up community answers through the Stack Exchange API using predefined technical terms, such as <em>React</em> or <em>useEffect</em>. It doesn’t pass your full search text, difficulty, or browser identity to Stack Exchange.</p>
+      <p>Use general technical examples instead of sensitive or personal information. If you share a question-bank view, the link can contain your search text and filters. External results open on another site, where that site’s policies apply. See the <a href="https://stackoverflow.com/legal/privacy-policy" className={infoLink}>Stack Overflow privacy policy</a>.</p>
+    </>,
+  },
+  {
+    id: 'hosting-analytics',
+    title: 'Hosting and analytics',
+    content: <>
+      <p>Vercel hosts the site. To deliver pages and run features like interview search, the hosting service receives technical request information, such as the requested URL, IP address, and browser details. See <a href="https://vercel.com/legal/privacy-notice" className={infoLink}>Vercel’s privacy notice</a>.</p>
+      <p>The site uses Google Analytics 4 to understand visits and usage. Analytics may use cookies and collect page URLs, browser and device details, and approximate location. Browser-tool inputs and results are not sent to Analytics by those tools. See <a href="https://policies.google.com/technologies/partner-sites" className={infoLink}>how Google uses data from partner sites</a>.</p>
+      <p>You can manage cookies and site data in your browser or use the <a href="https://tools.google.com/dlpage/gaoptout" className={infoLink}>Google Analytics opt-out add-on</a> in supported browsers.</p>
+    </>,
+  },
+  {
+    id: 'advertising',
+    title: 'Advertising',
+    content: <p>DevToolkit Hub does not currently serve ads. If advertising is introduced, this policy will be updated to explain the providers involved, the data they handle, and the available choices.</p>,
+  },
+  {
+    id: 'contact-and-requests',
+    title: 'Contact and requests',
+    content: <>
+      <p>If you email the project, your email address and the information you choose to share are used to respond or investigate the issue. Please use example data in bug reports and remove private details from screenshots.</p>
+      <p>For privacy questions or requests about information you’ve shared, write to <a href={supportMail('Privacy request')} className={infoLink + ' wrap-break-word'}>{SUPPORT_EMAIL}</a> or see the <Link href="/contact" className={infoLink}>Contact page</Link>.</p>
+    </>,
+  },
+];
 
 export default function PrivacyPolicyPage() {
   return (
-    <article className="mx-auto max-w-3xl space-y-8 px-5 py-12 sm:py-16">
-      <header className="space-y-3 border-b border-border pb-6">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground">DevToolkit Hub · Updated December 10, 2026</p>
-        <p className="leading-relaxed text-subtle">
-          Most tools run in your browser. Interview search and site analytics work differently.
-          Here is what each feature sends and why.
-        </p>
-      </header>
-
-      <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-foreground">Browser tools and saved progress</h2>
-        <p className="leading-relaxed text-subtle">
-          The PDF Signer, JSON Formatter, JWT Decoder and similar browser utilities process
-          their tool inputs on your device. Those inputs are not sent to DevToolkit Hub for
-          processing. Interview progress you mark in the question bank is saved in browser
-          storage on this device; clearing that storage removes the saved progress.
-        </p>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-foreground">Interview search</h2>
-        <p className="leading-relaxed text-subtle">
-          Search submits your query and selected difficulty to our server to match the question
-          bank. To find related community threads, the server may send recognized technical
-          keywords, such as React or useEffect, to the Stack Exchange API. It does not send
-          your full prompt, selected difficulty, or browser identity to Stack Exchange. Opening a result takes you to the source site.
-        </p>
-        <a className={linkClass} href="https://stackoverflow.com/legal/privacy-policy">Stack Overflow privacy policy</a>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-foreground">Analytics and advertising</h2>
-        <p className="leading-relaxed text-subtle">
-          The live site uses Google Analytics 4 to understand which pages people use and how
-          they interact with the site. Google Analytics can use cookies and receive device,
-          browser, and approximate location information. See{' '}
-          <a className={linkClass} href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner sites</a>.
-          You can manage cookies in your browser and use{' '}
-          <a className={linkClass} href="https://tools.google.com/dlpage/gaoptout">Google’s Analytics opt-out add-on</a>.
-        </p>
-        <p className="leading-relaxed text-subtle">
-          DevToolkit Hub does not currently serve AdSense ads. If advertising is enabled in
-          the future, this policy will be updated to describe the advertising services and
-          available choices.
-        </p>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-foreground">Contact</h2>
-        <p className="leading-relaxed text-subtle">
-          For privacy questions or requests, email{' '}
-          <a className={linkClass} href="mailto:shruthilakshmanan21@gmail.com">shruthilakshmanan21@gmail.com</a>.
-        </p>
-      </section>
-    </article>
+    <SiteInfoPage current="/privacy-policy" title="Privacy Policy" updated="2026-12-11" intro="Your browser-tool inputs stay on your device. Interview search, hosting, analytics, and email work differently. Here’s what each sends and why.">
+      <PolicySections sections={sections} />
+    </SiteInfoPage>
   );
 }

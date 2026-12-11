@@ -15,6 +15,7 @@ import PdfWorkspace, { SignaturePlacement } from "./PdfWorkspace";
 
 export default function PdfSignerTool() {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
   const [showSignModal, setShowSignModal] = useState(false);
   const [signatureUrl, setSignatureUrl] = useState<string | null>(null);
@@ -29,10 +30,13 @@ export default function PdfSignerTool() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileSelect = (file: File) => {
-    if (file.type !== "application/pdf") {
-      alert("Please upload a valid PDF file.");
+    if (!file.size || (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf"))) {
+      setFileError("Choose a nonempty PDF file.");
       return;
     }
+    setFileError("");
+    setSignatureUrl(null);
+    setPlacement({ pageNumber: 1, xPercent: 0.35, yPercent: 0.25, widthPercent: 0.25, includeDate: false });
     setPdfFile(file);
   };
 
@@ -45,6 +49,7 @@ export default function PdfSignerTool() {
   };
 
   const handleRemoveFile = () => {
+    setFileError("");
     setPdfFile(null);
     setSignatureUrl(null);
     if (fileInputRef.current) {
@@ -55,6 +60,7 @@ export default function PdfSignerTool() {
   const handleDownloadSignedPdf = async () => {
     if (!pdfFile || !signatureUrl) return;
     try {
+      setFileError("");
       setIsExporting(true);
 
       const existingPdfBytes = await pdfFile.arrayBuffer();
@@ -112,10 +118,9 @@ export default function PdfSignerTool() {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(downloadUrl);
-    } catch (error) {
-      console.error("Failed to export signed PDF:", error);
-      alert("Something went wrong while exporting the signed PDF.");
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    } catch {
+      setFileError("Could not export this PDF. Check that the document is readable and not password-protected, then try again.");
     } finally {
       setIsExporting(false);
     }
@@ -128,6 +133,7 @@ export default function PdfSignerTool() {
         100% Client-Side &amp; Private — Your PDF Never Leaves Your Browser
       </div>
 
+      {fileError && <p role="alert" className="rounded-lg border border-danger/45 bg-danger-soft/50 p-3 text-sm text-danger">{fileError}</p>}
       {!pdfFile ? (
         <div
           onDragOver={(e) => {
@@ -136,8 +142,7 @@ export default function PdfSignerTool() {
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
-          className={`min-h-80 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-10 text-center cursor-pointer transition-all ${
+          className={`min-h-80 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-10 text-center transition-colors ${
             isDragging
               ? "border-ring bg-brand-soft/30"
               : "border-control-border bg-card/60 hover:border-ring hover:bg-card"
@@ -151,6 +156,7 @@ export default function PdfSignerTool() {
             onChange={(e) => {
               if (e.target.files && e.target.files[0]) {
                 handleFileSelect(e.target.files[0]);
+                e.target.value = "";
               }
             }}
           />
@@ -166,7 +172,8 @@ export default function PdfSignerTool() {
           </p>
           <button
             type="button"
-            className="bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium px-6 py-2.5 rounded-xl shadow-lg transition-colors"
+            onClick={() => fileInputRef.current?.click()}
+            className="min-h-11 rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Choose PDF File
           </button>
