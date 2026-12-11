@@ -102,6 +102,15 @@ export const tools: ToolItem[] = [
     featured: true,
   },
   {
+    title: "IPv4 Subnet Calculator",
+    description: "Find a subnet’s CIDR block, subnet mask, broadcast address, usable host range, and address count from an IPv4 address.",
+    icon: "🌐",
+    href: "/tools/subnet-calculator",
+    category: "dev",
+    available: true,
+    featured: false,
+  },
+  {
     title: "CTC to In-Hand Calculator",
     description:
       "Estimate monthly take-home salary from annual CTC with New Tax Regime slabs, EPF deductions, and professional tax.",

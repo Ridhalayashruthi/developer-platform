@@ -1,6 +1,6 @@
 import {
   ArrowLeftRight, Braces, BriefcaseBusiness, Calculator, Clock3, FilePenLine,
-  Fingerprint, KeyRound, LockKeyhole, Palette, Regex, TrendingUp, Wrench,
+  Fingerprint, KeyRound, LockKeyhole, Network, Palette, Regex, TrendingUp, Wrench,
 } from "lucide-react";
 
 const icons = {
@@ -13,6 +13,7 @@ const icons = {
   "/tools/regex-tester": Regex,
   "/tools/password-generator": LockKeyhole,
   "/tools/timestamp-converter": Clock3,
+  "/tools/subnet-calculator": Network,
   "/tools/ctc-calculator": Calculator,
   "/tools/freelance-rate-calculator": BriefcaseBusiness,
   "/tools/salary-hike-calculator": TrendingUp,
