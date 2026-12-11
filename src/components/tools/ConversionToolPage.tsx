@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import Container from '@/components/common/Container';
-import ToolIcon from '@/components/tools/ToolIcon';
+import ToolPageShell from '@/components/tools/ToolPageShell';
 
 type ToolPageProps = {
   title: string;
@@ -18,21 +17,11 @@ export function conversionMetadata(title: string, description: string, href: str
 
 export default function ConversionToolPage({ title, description, href, children, guide }: ToolPageProps) {
   return (
-    <Container>
-      <div className="mx-auto max-w-5xl space-y-6 py-8 sm:py-12">
-        <header>
-          <div className="flex items-center gap-3">
-            <ToolIcon href={href} />
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h1>
-          </div>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-subtle">{description}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Your input stays in your browser.</p>
-        </header>
+    <ToolPageShell href={href} title={title} description={description + ' Your input stays in your browser.'}>
         {children}
         <section className="rounded-2xl border border-border bg-card p-4 sm:p-6" aria-labelledby="conversion-guide">
           {guide}
         </section>
-      </div>
-    </Container>
+    </ToolPageShell>
   );
 }

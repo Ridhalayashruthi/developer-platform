@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type {
   PDFDocumentProxy,
+  PDFDocumentLoadingTask,
   RenderTask,
 } from 'pdfjs-dist/types/src/display/api';
 
@@ -37,6 +38,7 @@ export default function PdfWorkspace({
 }: PdfWorkspaceProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [loadError, setLoadError] = useState("");
   const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
   const [numPages, setNumPages] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
@@ -60,41 +62,46 @@ export default function PdfWorkspace({
 
   useEffect(() => {
     let isMounted = true;
+    let loadingTask: PDFDocumentLoadingTask | null = null;
     const loadPdf = async () => {
       try {
         const pdfjsLib = await import('pdfjs-dist/build/pdf.mjs');
         pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
         const arrayBuffer = await pdfFile.arrayBuffer();
-        const loadingTask = pdfjsLib.getDocument({
+        if (!isMounted) return;
+        const task: PDFDocumentLoadingTask = pdfjsLib.getDocument({
           data: new Uint8Array(arrayBuffer),
         });
-        const pdf = await loadingTask.promise;
+        loadingTask = task;
+        const pdf = await task.promise;
 
         if (isMounted) {
           setPdfDoc(pdf);
           setNumPages(pdf.numPages);
           setCurrentPage(1);
         }
-      } catch (err) {
-        console.error('Failed to render PDF:', err);
+      } catch {
+        if (isMounted) setLoadError('Could not open this PDF. Try another file or unlock it first.');
       }
     };
     loadPdf();
     return () => {
       isMounted = false;
+      void loadingTask?.destroy().catch(() => undefined);
     };
   }, [pdfFile]);
 
   useEffect(() => {
     if (!pdfDoc || !canvasRef.current) return;
     let renderTask: RenderTask | null = null;
+    let cancelled = false;
 
     const renderPage = async () => {
       const page = await pdfDoc.getPage(currentPage);
       const viewport = page.getViewport({ scale: 1.5 });
       const canvas = canvasRef.current;
-      if (!canvas) return;
+      if (cancelled || !canvas) return;
       const context = canvas.getContext('2d');
       if (!context) return;
 
@@ -109,18 +116,22 @@ export default function PdfWorkspace({
       await renderTask.promise;
     };
 
-    renderPage();
+    void renderPage().catch(() => {
+      if (!cancelled) setLoadError("Could not display this PDF page.");
+    });
     return () => {
+      cancelled = true;
       if (renderTask) renderTask.cancel();
     };
   }, [pdfDoc, currentPage]);
 
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.stopPropagation();
     setIsSelected(true);
     if ((e.target as HTMLElement).closest('button')) return;
     if (!containerRef.current) return;
     e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
     const rect = containerRef.current.getBoundingClientRect();
     const sigLeftPx = placement.xPercent * rect.width;
     const sigTopPx = placement.yPercent * rect.height;
@@ -132,7 +143,7 @@ export default function PdfWorkspace({
     setIsDraggingSig(true);
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingSig || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
 
@@ -150,7 +161,7 @@ export default function PdfWorkspace({
     });
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setIsDraggingSig(false);
   };
 
@@ -180,18 +191,20 @@ export default function PdfWorkspace({
         <div className='flex items-center gap-2'>
           <button
             type='button'
-            disabled={currentPage <= 1}
+            aria-label='Previous PDF page'
+            disabled={!pdfDoc || currentPage <= 1}
             onClick={() => changePage(-1)}
             className='p-1 rounded hover:bg-secondary disabled:opacity-40'
           >
             <ChevronLeft className='w-4 h-4' />
           </button>
-          <span className='font-medium'>
+          <span className='font-medium' aria-live='polite'>
             Page {currentPage} of {numPages}
           </span>
           <button
             type='button'
-            disabled={currentPage >= numPages}
+            aria-label='Next PDF page'
+            disabled={!pdfDoc || currentPage >= numPages}
             onClick={() => changePage(1)}
             className='p-1 rounded hover:bg-secondary disabled:opacity-40'
           >
@@ -212,13 +225,19 @@ export default function PdfWorkspace({
         )}
       </div>
 
+      {loadError && <p role="alert" className="p-4 text-sm text-danger">{loadError}</p>}
+      {!pdfDoc && !loadError && <p role="status" className="p-4 text-sm text-subtle">Opening PDF…</p>}
+      {signatureUrl && pdfDoc && <div className="flex flex-wrap items-center gap-2 border-b border-border bg-card px-4 py-3">
+        <span className="text-sm text-subtle">Move signature:</span>
+        {([["Left", -0.02, 0], ["Right", 0.02, 0], ["Up", 0, -0.02], ["Down", 0, 0.02]] as const).map(([label, x, y]) => (
+          <button key={label} type="button" className="min-h-11 rounded-lg border border-control-border px-3 text-sm hover:bg-secondary"
+            onClick={() => onPlacementChange({ ...placement, xPercent: Math.max(0, Math.min(1 - placement.widthPercent, placement.xPercent + x)), yPercent: Math.max(0, Math.min(0.92, placement.yPercent + y)) })}>{label}</button>
+        ))}
+      </div>}
       {/* Scrollable Page Canvas Stage */}
       <div
         className='flex-1 overflow-auto p-6 flex justify-center items-start min-h-130'
-        onMouseDown={() => setIsSelected(false)}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
+        onPointerDown={() => setIsSelected(false)}
       >
         <div
           ref={containerRef}
@@ -228,13 +247,17 @@ export default function PdfWorkspace({
 
           {signatureUrl && placement.pageNumber === currentPage && (
             <div
-              onMouseDown={handleMouseDown}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onLostPointerCapture={handlePointerUp}
               style={{
                 left: `${placement.xPercent * 100}%`,
                 top: `${placement.yPercent * 100}%`,
                 width: `${placement.widthPercent * 100}%`,
               }}
-              className={`absolute rounded-lg p-1.5 cursor-move transition-all ${
+              className={`absolute touch-none rounded-lg p-1.5 cursor-move transition-all ${
                 isSelected
                   ? isDraggingSig
                     ? 'border-2 border-paper-selection bg-paper-highlight/40 shadow-xl'

@@ -35,18 +35,16 @@ export default function OfflineTrustBadge() {
           {isOffline ? (
             <>
               <strong className="text-success font-semibold">
-                Offline Mode Verified:
+                You’re offline.
               </strong>{" "}
-              Your Wi-Fi is off and this tool is running 100% locally in your
-              browser.
+              You can still use the tools and resources already loaded.
             </>
           ) : (
             <>
               <strong className="text-foreground font-semibold">
-                Zero-Upload Privacy Proof:
+                Your inputs stay in your browser.
               </strong>{" "}
-              Turn off your Wi-Fi or switch on Airplane Mode to test this tool
-              offline—nothing ever leaves your browser.
+              Tool inputs and generated results are processed locally.
             </>
           )}
         </p>

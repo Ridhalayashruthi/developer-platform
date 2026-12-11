@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Container from '@/components/common/Container';
-import ToolIcon from '@/components/tools/ToolIcon';
+import ToolPageShell from '@/components/tools/ToolPageShell';
 import SubnetCalculator from '@/features/tools/subnet-calculator/SubnetCalculator';
 
 const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://devtoolkit-hub.vercel.app';
@@ -27,17 +26,8 @@ const reference = [
 
 export default function SubnetCalculatorPage() {
   return (
-    <Container>
-      <div className="mx-auto max-w-5xl space-y-6 py-8 sm:py-12">
-        <div>
-          <div className="flex items-center gap-3">
-            <ToolIcon href="/tools/subnet-calculator" />
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">IPv4 Subnet Calculator</h1>
-          </div>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-subtle">
-            Enter an IP address and CIDR prefix or subnet mask to find the network, broadcast address, and usable host range. Your inputs stay in your browser.
-          </p>
-        </div>
+    <ToolPageShell href="/tools/subnet-calculator" title="IPv4 Subnet Calculator"
+      description="Enter an IP address and CIDR prefix or subnet mask to find the network, broadcast address, and usable host range. Your inputs stay in your browser.">
         <SubnetCalculator />
         <section className="rounded-2xl border border-border bg-card p-4 sm:p-6" aria-labelledby="subnet-guide">
           <h2 id="subnet-guide" className="text-xl font-semibold">Worked example: 192.0.2.42/27</h2>
@@ -57,7 +47,6 @@ export default function SubnetCalculatorPage() {
             The usable counts exclude network and broadcast addresses for /0 through /30. <a className="text-brand underline" href="https://www.rfc-editor.org/rfc/rfc3021">RFC 3021</a> allows both /31 endpoints on point-to-point links. A /32 denotes one address.
           </p>
         </section>
-      </div>
-    </Container>
+    </ToolPageShell>
   );
 }

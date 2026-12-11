@@ -1,4 +1,4 @@
-import Container from "@/components/common/Container";
+import ToolPageShell from "@/components/tools/ToolPageShell";
 import JwtDecoder from "@/features/tools/jwt-decoder/JwtDecoder";
 import ToolGuide from "@/components/tools/ToolGuide";
 import { TOOL_GUIDES } from "@/constants/toolGuides";
@@ -11,9 +11,9 @@ export const metadata = {
 
 export default function JwtDecoderPage() {
   return (
-    <Container>
+    <ToolPageShell href="/tools/jwt-decoder" title="JWT Decoder" description="Inspect token headers and claims locally. Decoding does not verify the signature or prove that the token is trustworthy.">
       <JwtDecoder />
       <ToolGuide {...TOOL_GUIDES["jwt-decoder"]} />
-    </Container>
+    </ToolPageShell>
   );
 }

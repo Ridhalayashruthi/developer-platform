@@ -1,180 +1,61 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
-import Container from "@/components/common/Container";
-import { Copy, Check, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import ToolPageShell from "@/components/tools/ToolPageShell";
 import ToolGuide from "@/components/tools/ToolGuide";
 import { TOOL_GUIDES } from "@/constants/toolGuides";
-
-const emptySubscribe = () => () => {};
-
-function createUuidList(qty: number, isUpper: boolean, stripHyphens: boolean) {
-  return Array.from({ length: qty }, () => {
-    let id: string = crypto.randomUUID();
-    if (stripHyphens) id = id.replace(/-/g, "");
-    if (isUpper) id = id.toUpperCase();
-    return id;
-  });
-}
+import { CopyOutput, editor, panel, primaryAction, secondaryAction } from "@/features/tools/data-conversion/ToolActions";
 
 export default function UuidGeneratorPage() {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
-  const [count, setCount] = useState(5);
+  const [quantity, setQuantity] = useState("5");
+  const [values, setValues] = useState<string[]>([]);
   const [uppercase, setUppercase] = useState(false);
-  const [noHyphens, setNoHyphens] = useState(false);
-  const [customUuids, setCustomUuids] = useState<string[] | null>(null);
-  const [copiedIndex, setCopiedIndex] = useState<number | "all" | null>(null);
-
-  const uuids =
-    customUuids ??
-    (isClient ? createUuidList(count, uppercase, noHyphens) : []);
-
-  const generateUuids = (
-    qty = count,
-    isUpper = uppercase,
-    stripHyphens = noHyphens
-  ) => {
-    setCustomUuids(createUuidList(qty, isUpper, stripHyphens));
-  };
-
-  const copyText = (text: string, idx: number | "all") => {
-    navigator.clipboard.writeText(text);
-    setCopiedIndex(idx);
-    setTimeout(() => setCopiedIndex(null), 1500);
-  };
-
+  const [compact, setCompact] = useState(false);
+  const [format, setFormat] = useState<"lines" | "json">("lines");
+  const [error, setError] = useState("");
+  const amount = Number(quantity);
+  const valid = /^\d+$/.test(quantity) && amount >= 1 && amount <= 100;
+  const display = values.map((value) => {
+    const id = compact ? value.replaceAll("-", "") : value;
+    return uppercase ? id.toUpperCase() : id;
+  });
+  const output = !display.length ? "" : format === "json" ? JSON.stringify(display, null, 2) : display.join("\n");
   return (
-    <div className="py-12">
-      <Container>
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">
-              UUID v4 Generator
-            </h1>
-            <p className="text-muted-foreground mt-2">
-              Generate cryptographically secure version 4 Universally Unique
-              Identifiers (UUIDs) locally in your browser.
-            </p>
+    <ToolPageShell href="/tools/uuid-generator" title="UUID v4 Generator" description="Generate random UUIDs in your browser. Switch between plain lines and a JSON array without changing the generated IDs.">
+      <form className={panel} onSubmit={(event) => {
+        event.preventDefault();
+        if (!valid) { setError("Enter a whole number from 1 to 100."); return; }
+        try { setValues(Array.from({ length: amount }, () => crypto.randomUUID())); setError(""); }
+        catch { setError("Could not generate IDs. Open the tool in a secure browser tab."); }
+      }}>
+        <h2 className="text-lg font-semibold">Generation options</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div><label htmlFor="uuid-count" className="text-sm font-medium">Number of UUIDs</label>
+            <input id="uuid-count" type="text" inputMode="numeric" value={quantity} onChange={(event) => { setQuantity(event.target.value); setError(""); }} className={editor} />
           </div>
-
-          {/* Controls */}
-          <div className="rounded-xl border border-border bg-card/60 p-6 space-y-6">
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2">
-                <label className="text-sm text-subtle">Quantity:</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={50}
-                  value={count}
-                  onChange={(e) => {
-                    const val = Math.max(1, Math.min(50, Number(e.target.value) || 1));
-                    setCount(val);
-                    generateUuids(val, uppercase, noHyphens);
-                  }}
-                  className="w-20 rounded-lg border border-control-border bg-inset px-3 py-1.5 text-sm text-foreground"
-                />
-              </div>
-
-              <label className="flex items-center gap-2 text-sm text-subtle cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={uppercase}
-                  onChange={(e) => {
-                    setUppercase(e.target.checked);
-                    generateUuids(count, e.target.checked, noHyphens);
-                  }}
-                  className="accent-violet-500"
-                />
-                Uppercase
-              </label>
-
-              <label className="flex items-center gap-2 text-sm text-subtle cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={noHyphens}
-                  onChange={(e) => {
-                    setNoHyphens(e.target.checked);
-                    generateUuids(count, uppercase, e.target.checked);
-                  }}
-                  className="accent-violet-500"
-                />
-                Remove Hyphens
-              </label>
-
-              <div className="ml-auto flex items-center gap-2">
-                <button
-                  onClick={() => generateUuids()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary hover:bg-primary-hover px-4 py-2 text-sm font-medium text-primary-foreground transition"
-                >
-                  <RefreshCw className="w-4 h-4" />
-                  Regenerate
-                </button>
-                <button
-                  onClick={() => copyText(uuids.join("\n"), "all")}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-control-border hover:bg-secondary px-4 py-2 text-sm font-medium text-foreground transition"
-                >
-                  {copiedIndex === "all" ? (
-                    <Check className="w-4 h-4 text-success" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                  Copy All
-                </button>
-              </div>
-            </div>
-
-            {/* Generated List */}
-            <div className="space-y-2">
-              {uuids.map((id, idx) => (
-                <div
-                  key={`${id}-${idx}`}
-                  className="flex items-center justify-between rounded-lg border border-border bg-inset px-4 py-2.5 font-mono text-sm text-brand"
-                >
-                  <span>{id}</span>
-                  <button
-                    onClick={() => copyText(id, idx)}
-                    className="text-muted-foreground hover:text-foreground p-1"
-                    title="Copy UUID"
-                  >
-                    {copiedIndex === idx ? (
-                      <Check className="w-4 h-4 text-success" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-              ))}
-            </div>
+          <div><label htmlFor="uuid-format" className="text-sm font-medium">Output format</label>
+            <select id="uuid-format" value={format} onChange={(event) => setFormat(event.target.value as "lines" | "json")} className={editor}>
+              <option value="lines">One per line</option><option value="json">JSON array</option>
+            </select>
           </div>
-
-          {/* SEO Educational Guide */}
-          <section className="rounded-xl border border-border bg-card/40 p-6 space-y-3 text-sm text-muted-foreground leading-relaxed">
-            <h2 className="text-lg font-semibold text-foreground">
-              What is a UUID v4 and When Should You Use It?
-            </h2>
-            <p>
-              A Version 4 UUID (Universally Unique Identifier) is a 128-bit
-              random identifier formatted as 32 hexadecimal characters separated
-              by four hyphens. Unlike auto-incrementing database IDs, UUID v4
-              values can be generated independently across distributed
-              microservices and frontend clients with virtually zero collision
-              probability.
-            </p>
-            <p>
-              This generator uses the Web Crypto API (
-              <code className="text-brand">crypto.randomUUID()</code>) so
-              every identifier is generated locally in your browser without
-              network latency or logging.
-            </p>
-          </section>
         </div>
-        <ToolGuide {...TOOL_GUIDES["json-formatter"]} />
-      </Container>
-    </div>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm">
+          <label className="flex min-h-11 items-center gap-2"><input type="checkbox" className="accent-brand" checked={uppercase} onChange={(event) => setUppercase(event.target.checked)} /> Uppercase</label>
+          <label className="flex min-h-11 items-center gap-2"><input type="checkbox" className="accent-brand" checked={compact} onChange={(event) => setCompact(event.target.checked)} /> Remove hyphens</label>
+        </div>
+        <p role="status" className="mb-2 text-sm text-danger">{error}</p>
+        <button type="submit" className={primaryAction}>Generate UUIDs</button>
+      </form>
+      <section className={panel} aria-label="Generated UUIDs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label htmlFor="uuid-output" className="text-lg font-semibold">Generated UUIDs</label>
+          <div className="flex flex-wrap gap-2"><CopyOutput key={output} value={output} label="Copy UUIDs" />
+            {!!values.length && <button type="button" className={secondaryAction} onClick={() => setValues([])}>Clear</button>}
+          </div>
+        </div>
+        <textarea id="uuid-output" rows={6} readOnly value={output} placeholder="Generate UUIDs to see the result." className={editor} />
+      </section>
+      <ToolGuide {...TOOL_GUIDES["uuid-generator"]} />
+    </ToolPageShell>
   );
 }

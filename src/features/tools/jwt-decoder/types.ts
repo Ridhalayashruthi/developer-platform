@@ -3,7 +3,7 @@ export interface JwtInfo {
     type: string;
     issuedAt?: string;
     expiresAt?: string;
-    status: 'Valid' | 'Expired' | 'Unknown';
+    status: 'Not expired' | 'Expired' | 'Unknown';
   }
   
   export interface DecodedJwt {

@@ -1,16 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Container from "@/components/common/Container";
-import { Card } from "@/components/ui/card";
-
-function formatINR(amount: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(Math.round(amount));
-}
+import { useState } from "react";
+import ToolPageShell from "@/components/tools/ToolPageShell";
+import { action, NumberField, panel, Results } from "@/features/tools/finance/Controls";
+import { amount, MAX_AMOUNT, money } from "@/features/tools/finance/model";
 
 function calculateNewRegimeTax(taxableIncome: number): number {
   if (taxableIncome <= 1200000) return 0;
@@ -39,242 +32,53 @@ function calculateNewRegimeTax(taxableIncome: number): number {
   return tax * 1.04;
 }
 
+const example = {ctc: "1200000", basic: "50", bonus: "0", professionalTax: "200"};
+
 export default function CtcCalculatorPage() {
-  const [annualCtc, setAnnualCtc] = useState<number>(1200000);
-  const [basicPercent, setBasicPercent] = useState<number>(50);
+  const [form, setForm] = useState(example);
   const [pfMode, setPfMode] = useState<"capped" | "full">("capped");
-  const [profTaxMonthly, setProfTaxMonthly] = useState<number>(200);
-  const [bonusAnnual, setBonusAnnual] = useState<number>(0);
-
-  const breakdown = useMemo(() => {
-    const ctc = Math.max(0, annualCtc);
-    const fixedCtc = Math.max(0, ctc - bonusAnnual);
-    const basicAnnual = (fixedCtc * basicPercent) / 100;
-
-    const employerPfAnnual =
-      pfMode === "capped"
-        ? Math.min(21600, basicAnnual * 0.12)
-        : basicAnnual * 0.12;
-    const employeePfAnnual = employerPfAnnual;
-
-    const grossSalaryAnnual = Math.max(0, ctc - employerPfAnnual);
-    const standardDeduction = 75000;
-    const taxableIncome = Math.max(
-      0,
-      grossSalaryAnnual - standardDeduction
-    );
-
-    const annualTax = calculateNewRegimeTax(taxableIncome);
-    const annualProfTax = profTaxMonthly * 12;
-
-    const annualInHand = Math.max(
-      0,
-      grossSalaryAnnual - employeePfAnnual - annualTax - annualProfTax
-    );
-    const monthlyInHand = annualInHand / 12;
-
-    return {
-      basicAnnual,
-      employerPfAnnual,
-      employeePfAnnual,
-      grossSalaryAnnual,
-      taxableIncome,
-      annualTax,
-      annualProfTax,
-      annualInHand,
-      monthlyInHand,
-    };
-  }, [annualCtc, basicPercent, pfMode, profTaxMonthly, bonusAnnual]);
+  const edit = (key: keyof typeof form) => (value: string) => setForm(previous => ({...previous, [key]: value}));
+  const ctc = amount(form.ctc, 1, MAX_AMOUNT);
+  const basic = amount(form.basic, 0, 100);
+  const bonus = amount(form.bonus, 0, ctc ?? MAX_AMOUNT);
+  const professionalTax = amount(form.professionalTax, 0, 500);
+  const breakdown = ctc === null || basic === null || bonus === null || professionalTax === null ? null : (() => {
+    const annualBasic = (ctc - bonus) * basic / 100;
+    const employerPf = pfMode === "capped" ? Math.min(21600, annualBasic * .12) : annualBasic * .12;
+    const employeePf = employerPf;
+    const gross = ctc - employerPf;
+    const taxable = Math.max(0, gross - 75000);
+    const incomeTax = calculateNewRegimeTax(taxable);
+    const annualProfessionalTax = professionalTax * 12;
+    const inHand = Math.max(0, gross - employeePf - incomeTax - annualProfessionalTax);
+    return {gross, taxable, employerPf, employeePf, incomeTax, annualProfessionalTax, inHand, bonus};
+  })();
+  const fmt = (value: number) => money(value, "INR", 0);
 
   return (
-    <section className="py-14">
-      <Container>
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-3">
-            <span className="text-4xl">💰</span>
-            <div>
-              <h1 className="text-3xl font-bold text-foreground">
-                CTC to In-Hand Salary Calculator
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                Estimate monthly take-home pay under India&apos;s New Tax
-                Regime (with ₹75,000 standard deduction, EPF, and Professional
-                Tax).
-              </p>
-            </div>
+    <ToolPageShell href="/tools/ctc-calculator" title="CTC to In-Hand Salary Calculator" description="Estimate annual take-home and see which deductions are included in this India New Tax Regime model.">
+          <div className="grid gap-4 md:grid-cols-2">
+            <section aria-label="Compensation inputs" className={panel}>
+              <h2 className="mb-4 text-lg font-semibold">Enter your compensation</h2>
+              <div className="grid gap-4">
+                <NumberField id="ctc-annual" label="Annual CTC (₹)" value={form.ctc} onChange={edit("ctc")} min={1} max={MAX_AMOUNT} help="Include any annual bonus you expect to receive." />
+                <NumberField id="ctc-bonus" label="Annual variable pay / bonus (₹)" value={form.bonus} onChange={edit("bonus")} min={0} max={ctc ?? MAX_AMOUNT} help="This is the portion already included in CTC. Enter 0 if none." />
+                <NumberField id="ctc-basic" label="Basic salary (% of fixed CTC)" value={form.basic} onChange={edit("basic")} min={0} max={100} />
+                <fieldset>
+                  <legend className="mb-2 text-sm font-medium">EPF calculation assumption</legend>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" aria-pressed={pfMode === "capped"} className={action + (pfMode === "capped" ? " border-ring bg-brand-soft" : "")} onClick={() => setPfMode("capped")}>Capped at ₹1,800/month</button>
+                    <button type="button" aria-pressed={pfMode === "full"} className={action + (pfMode === "full" ? " border-ring bg-brand-soft" : "")} onClick={() => setPfMode("full")}>12% of basic salary</button>
+                  </div>
+                </fieldset>
+                <NumberField id="ctc-pt" label="Monthly professional tax (₹)" value={form.professionalTax} onChange={edit("professionalTax")} min={0} max={500} help="Use the amount your employer deducts; enter 0 if not applicable." />
+                <button type="button" className={action + " justify-self-start"} onClick={() => { setForm(example); setPfMode("capped"); }}>Load example</button>
+              </div>
+            </section>
+            <Results title="Average monthly take-home estimate" total={breakdown ? fmt(breakdown.inHand / 12) : "—"} rows={breakdown ? [
+              ["Annual take-home estimate", fmt(breakdown.inHand)], ["Annual gross (after employer EPF)", fmt(breakdown.gross)], ["Employer EPF (subtracted from CTC)", fmt(breakdown.employerPf)], ["Employee EPF (salary deduction)", fmt(breakdown.employeePf)], ["Taxable income in this model", fmt(breakdown.taxable)], ["Estimated income tax incl. cess", fmt(breakdown.incomeTax)], ["Annual professional tax", fmt(breakdown.annualProfessionalTax)], ["Bonus included in gross", fmt(breakdown.bonus)]
+            ] : []} note="The monthly result is the annual estimate divided by 12. It spreads any bonus across the year, so it is not a regular payslip prediction. This simplified model excludes other income and CTC items such as gratuity or insurance; verify the assumptions against your offer." />
           </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <Card className="rounded-2xl border border-control-border bg-card p-6 space-y-5">
-              <div>
-                <div className="flex justify-between text-xs mb-1.5">
-                  <span className="text-subtle font-medium">
-                    Annual CTC (₹)
-                  </span>
-                  <span className="font-mono text-brand font-semibold">
-                    {formatINR(annualCtc)}
-                  </span>
-                </div>
-                <input
-                  type="number"
-                  step={50000}
-                  min={0}
-                  value={annualCtc}
-                  onChange={(e) => setAnnualCtc(Number(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
-                />
-                <input
-                  type="range"
-                  min={300000}
-                  max={6000000}
-                  step={50000}
-                  value={Math.min(6000000, annualCtc)}
-                  onChange={(e) => setAnnualCtc(Number(e.target.value))}
-                  className="mt-2 w-full accent-violet-500"
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-1.5">
-                  <span className="text-subtle font-medium">
-                    Basic Salary (% of Fixed CTC)
-                  </span>
-                  <span className="font-mono text-brand">
-                    {basicPercent}%
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={30}
-                  max={60}
-                  value={basicPercent}
-                  onChange={(e) => setBasicPercent(Number(e.target.value))}
-                  className="w-full accent-violet-500"
-                />
-              </div>
-
-              <div>
-                <span className="text-xs text-subtle font-medium block mb-2">
-                  EPF Deduction Rule
-                </span>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setPfMode("capped")}
-                    className={`rounded-xl border px-3 py-2 font-medium transition ${
-                      pfMode === "capped"
-                        ? "border-ring bg-brand-soft/60 text-foreground"
-                        : "border-control-border bg-inset text-muted-foreground"
-                    }`}
-                  >
-                    Capped (₹1,800/mo)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPfMode("full")}
-                    className={`rounded-xl border px-3 py-2 font-medium transition ${
-                      pfMode === "full"
-                        ? "border-ring bg-brand-soft/60 text-foreground"
-                        : "border-control-border bg-inset text-muted-foreground"
-                    }`}
-                  >
-                    12% of Basic
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-subtle block mb-1">
-                    Annual Variable / Bonus (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    step={10000}
-                    value={bonusAnnual}
-                    onChange={(e) =>
-                      setBonusAnnual(Number(e.target.value) || 0)
-                    }
-                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-ring focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-subtle block mb-1">
-                    Monthly Prof. Tax (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={500}
-                    value={profTaxMonthly}
-                    onChange={(e) =>
-                      setProfTaxMonthly(Number(e.target.value) || 0)
-                    }
-                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-ring focus:outline-none"
-                  />
-                </div>
-              </div>
-            </Card>
-
-            <Card className="rounded-2xl border border-control-border bg-card p-6 flex flex-col justify-between">
-              <div>
-                <div className="rounded-2xl border border-ring/40 bg-brand-soft/20 p-5">
-                  <p className="text-xs uppercase tracking-wider text-brand">
-                    Estimated Monthly In-Hand
-                  </p>
-                  <p className="mt-1 text-3xl font-bold font-mono text-foreground">
-                    {formatINR(breakdown.monthlyInHand)}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Annual Net Take-Home: {formatINR(breakdown.annualInHand)}
-                  </p>
-                </div>
-
-                <div className="mt-5 space-y-2.5 text-xs">
-                  <div className="flex justify-between py-2 border-b border-border">
-                    <span className="text-muted-foreground">Gross Annual Salary</span>
-                    <span className="font-mono text-foreground">
-                      {formatINR(breakdown.grossSalaryAnnual)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-border">
-                    <span className="text-muted-foreground">
-                      Employer + Employee EPF
-                    </span>
-                    <span className="font-mono text-warning">
-                      -{" "}
-                      {formatINR(
-                        breakdown.employerPfAnnual + breakdown.employeePfAnnual
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-border">
-                    <span className="text-muted-foreground">
-                      Income Tax (New Regime + 4% Cess)
-                    </span>
-                    <span className="font-mono text-danger">
-                      - {formatINR(breakdown.annualTax)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-muted-foreground">Professional Tax</span>
-                    <span className="font-mono text-danger">
-                      - {formatINR(breakdown.annualProfTax)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <p className="mt-6 text-[11px] text-muted-foreground">
-                * Assumes New Tax Regime with ₹75,000 standard deduction and
-                Section 87A rebate up to ₹12L taxable income. Actual payslip
-                components may vary by employer.
-              </p>
-            </Card>
-          </div>
-        </div>
-      </Container>
-    </section>
+    </ToolPageShell>
   );
 }

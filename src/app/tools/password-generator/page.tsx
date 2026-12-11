@@ -1,199 +1,67 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
-import Container from "@/components/common/Container";
-import { Copy, Check, RefreshCw, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import ToolPageShell from "@/components/tools/ToolPageShell";
 import ToolGuide from "@/components/tools/ToolGuide";
 import { TOOL_GUIDES } from "@/constants/toolGuides";
+import { CopyOutput, editor, panel, primaryAction, secondaryAction } from "@/features/tools/data-conversion/ToolActions";
+import { makePassword } from "@/features/tools/tool-utils/calculations";
 
-const emptySubscribe = () => () => {};
-
-function buildPassword(
-  len: number,
-  upper: boolean,
-  lower: boolean,
-  nums: boolean,
-  syms: boolean
-) {
-  let charset = "";
-  if (upper) charset += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  if (lower) charset += "abcdefghijklmnopqrstuvwxyz";
-  if (nums) charset += "0123456789";
-  if (syms) charset += "!@#$%^&*()_+-=[]{}|;:,.<>?";
-  if (!charset) charset = "abcdefghijklmnopqrstuvwxyz0123456789";
-
-  const array = new Uint32Array(len);
-  crypto.getRandomValues(array);
-  return Array.from(array, (num) => charset[num % charset.length]).join("");
-}
+const groups = [
+  { label: "Uppercase letters", chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+  { label: "Lowercase letters", chars: "abcdefghijklmnopqrstuvwxyz" },
+  { label: "Numbers", chars: "0123456789" },
+  { label: "Symbols", chars: "!@#$%^&*()_+-=[]{}|;:,.<>?" },
+];
 
 export default function PasswordGeneratorPage() {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
-  const [length, setLength] = useState(16);
-  const [includeUpper, setIncludeUpper] = useState(true);
-  const [includeLower, setIncludeLower] = useState(true);
-  const [includeNumbers, setIncludeNumbers] = useState(true);
-  const [includeSymbols, setIncludeSymbols] = useState(true);
-  const [customPassword, setCustomPassword] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-
-  const password =
-    customPassword ??
-    (isClient
-      ? buildPassword(length, includeUpper, includeLower, includeNumbers, includeSymbols)
-      : "Generating...");
-
-  const generatePassword = (
-    len = length,
-    upper = includeUpper,
-    lower = includeLower,
-    nums = includeNumbers,
-    syms = includeSymbols
-  ) => {
-    setCustomPassword(buildPassword(len, upper, lower, nums, syms));
-  };
-
-  const copyPassword = () => {
-    navigator.clipboard.writeText(password);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
-  const strengthLabel =
-    length >= 16 && includeSymbols && includeNumbers
-      ? 'Very Strong'
-      : length >= 12
-      ? 'Strong'
-      : 'Moderate';
-
+  const [selection, setSelection] = useState([true, true, true, true]);
+  const [length, setLength] = useState("20");
+  const [excludeLookalikes, setExcludeLookalikes] = useState(false);
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState("");
+  function resetResult() { setPassword(""); setError(""); }
   return (
-    <div className='py-12'>
-      <Container>
-        <div className='max-w-3xl mx-auto space-y-8'>
-          <div>
-            <h1 className='text-3xl font-bold tracking-tight'>
-              Strong Password Generator
-            </h1>
-            <p className='text-muted-foreground mt-2'>
-              Generate high-entropy passwords using{' '}
-              <code className='text-brand'>crypto.getRandomValues()</code>{' '}
-              directly inside your browser.
-            </p>
-          </div>
-
-          <div className='rounded-xl border border-border bg-card/60 p-6 space-y-6'>
-            {/* Output Box */}
-            <div className='flex items-center justify-between gap-3 rounded-xl border border-control-border bg-inset p-4'>
-              <span className='font-mono text-lg text-success break-all'>
-                {password}
-              </span>
-              <div className='flex items-center gap-2 shrink-0'>
-                <button
-                  onClick={() => generatePassword}
-                  className='p-2 rounded-lg border border-control-border hover:bg-secondary text-subtle'
-                  title='Regenerate'
-                >
-                  <RefreshCw className='w-4 h-4' />
-                </button>
-                <button
-                  onClick={copyPassword}
-                  className='inline-flex items-center gap-1.5 rounded-lg bg-primary hover:bg-primary-hover px-3.5 py-2 text-sm font-medium text-primary-foreground'
-                >
-                  {copied ? (
-                    <Check className='w-4 h-4' />
-                  ) : (
-                    <Copy className='w-4 h-4' />
-                  )}
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
-              </div>
-            </div>
-
-            <div className='flex items-center gap-2 text-xs text-success'>
-              <ShieldCheck className='w-4 h-4' />
-              <span>Security Strength: {strengthLabel}</span>
-            </div>
-
-            {/* Length Slider */}
-            <div className='space-y-2'>
-              <div className='flex justify-between text-sm'>
-                <span className='text-subtle'>Password Length</span>
-                <span className='font-mono text-brand font-semibold'>
-                  {length} characters
-                </span>
-              </div>
-              <input
-                type='range'
-                min={8}
-                max={64}
-                value={length}
-                onChange={(e) => setLength(Number(e.target.value))}
-                className='w-full accent-violet-500'
-              />
-            </div>
-
-            {/* Character Options */}
-            <div className='grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm'>
-              {[
-                {
-                  label: 'Uppercase (A-Z)',
-                  state: includeUpper,
-                  setter: setIncludeUpper,
-                },
-                {
-                  label: 'Lowercase (a-z)',
-                  state: includeLower,
-                  setter: setIncludeLower,
-                },
-                {
-                  label: 'Numbers (0-9)',
-                  state: includeNumbers,
-                  setter: setIncludeNumbers,
-                },
-                {
-                  label: 'Symbols (!@#$)',
-                  state: includeSymbols,
-                  setter: setIncludeSymbols,
-                },
-              ].map((opt) => (
-                <label
-                  key={opt.label}
-                  className='flex items-center gap-2 rounded-lg border border-border bg-inset p-3 cursor-pointer'
-                >
-                  <input
-                    type='checkbox'
-                    checked={opt.state}
-                    onChange={(e) => opt.setter(e.target.checked)}
-                    className='accent-violet-500'
-                  />
-                  <span className='text-subtle text-xs'>{opt.label}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <section className='rounded-xl border border-border bg-card/40 p-6 space-y-3 text-sm text-muted-foreground leading-relaxed'>
-            <h2 className='text-lg font-semibold text-foreground'>
-              Why Cryptographic Randomness Matters for Passwords
-            </h2>
-            <p>
-              Standard <code className='text-brand'>Math.random()</code> is
-              pseudo-random and predictable. This tool uses the browser&apos;s
-              CSPRNG (
-              <code className='text-brand'>
-                window.crypto.getRandomValues
-              </code>
-              ) to generate unpredictable API secrets, database credentials, and
-              account passwords offline with zero network transmission.
-            </p>
-          </section>
+    <ToolPageShell href="/tools/password-generator" title="Password Generator" description="Generate a password with your browser’s secure random number generator. Choose the characters a site accepts and copy the password without displaying it.">
+      <form className={panel} onSubmit={(event) => {
+        event.preventDefault();
+        setError("");
+        try {
+          if (!/^\d+$/.test(length)) throw new Error("Enter a whole-number password length.");
+          const sets = groups.filter((_, index) => selection[index]).map(({ chars }) => excludeLookalikes ? chars.replace(/[0Oo1lI]/g, "") : chars);
+          setPassword(makePassword(Number(length), sets)); setShow(false);
+        } catch (problem) { setPassword(""); setError(problem instanceof Error ? problem.message : "Could not generate a password."); }
+      }}>
+        <h2 className="text-lg font-semibold">Password options</h2>
+        <label htmlFor="password-length" className="mt-3 block text-sm font-medium">Length (8–128 characters)</label>
+        <input id="password-length" inputMode="numeric" value={length} onChange={(event) => { setLength(event.target.value); resetResult(); }} className={editor + " max-w-xs"} />
+        <fieldset className="mt-4 grid gap-x-4 sm:grid-cols-2">
+          <legend className="text-sm font-semibold">Include at least one of each selected type</legend>
+          {groups.map(({ label }, index) => (
+            <label key={label} className="flex min-h-11 items-center gap-2 text-sm">
+              <input type="checkbox" className="accent-brand" checked={selection[index]}
+                onChange={(event) => { setSelection(selection.map((v, i) => i === index ? event.target.checked : v)); resetResult(); }} /> {label}
+            </label>
+          ))}
+          <label className="flex min-h-11 items-center gap-2 text-sm">
+            <input type="checkbox" className="accent-brand" checked={excludeLookalikes} onChange={(event) => { setExcludeLookalikes(event.target.checked); resetResult(); }} /> Exclude lookalikes (0, O, o, 1, l, I)
+          </label>
+        </fieldset>
+        <p role="status" className="my-2 text-sm text-danger">{error}</p>
+        <button type="submit" className={primaryAction}>Generate password</button>
+      </form>
+      <section className={panel} aria-label="Password result">
+        <label htmlFor="password-output" className="text-lg font-semibold">Generated password</label>
+        <input id="password-output" type={show ? "text" : "password"} readOnly value={password} className={editor}
+          placeholder="Generate a password to see the result." autoComplete="off" />
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className={secondaryAction} disabled={!password} onClick={() => setShow(!show)}>{show ? "Hide password" : "Show password"}</button>
+          <CopyOutput key={password} value={password} label="Copy password" />
         </div>
-        <ToolGuide {...TOOL_GUIDES["json-formatter"]} />
-      </Container>
-    </div>
+        <p className="mt-2 text-sm text-muted-foreground">Use a unique password for each account and save it in your password manager.</p>
+      </section>
+      <ToolGuide {...TOOL_GUIDES["password-generator"]} />
+    </ToolPageShell>
   );
 }

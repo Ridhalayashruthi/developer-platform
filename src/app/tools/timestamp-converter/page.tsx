@@ -1,268 +1,64 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Container from "@/components/common/Container";
-import { Card } from "@/components/ui/card";
-import { Copy, Check, Clock, RefreshCw } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import ToolPageShell from "@/components/tools/ToolPageShell";
+import { CopyOutput, editor, panel, secondaryAction } from "@/features/tools/data-conversion/ToolActions";
+import { epochToDate } from "@/features/tools/tool-utils/calculations";
 
+const subscribe = () => () => {};
+type Unit = "seconds" | "milliseconds";
 export default function TimestampConverterPage() {
-  const [nowSeconds, setNowSeconds] = useState<number>(() =>
-    Math.floor(Date.now() / 1000)
-  );
-  const [epochInput, setEpochInput] = useState<string>(() =>
-    String(Math.floor(Date.now() / 1000))
-  );
-  const [dateInput, setDateInput] = useState<string>(() => {
-    const d = new Date();
-    return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-      .toISOString()
-      .slice(0, 16);
-  });
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setNowSeconds(Math.floor(Date.now() / 1000));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleCopy = async (text: string, key: string) => {
-    await navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 1500);
-  };
-
-  const parsedEpochNum = Number(epochInput.trim());
-  const isValidEpoch = epochInput.trim() !== "" && !Number.isNaN(parsedEpochNum);
-  const isMillis = Math.abs(parsedEpochNum) >= 1e11;
-  const epochDate = isValidEpoch
-    ? new Date(isMillis ? parsedEpochNum : parsedEpochNum * 1000)
-    : null;
-
-  const parsedHumanDate = dateInput ? new Date(dateInput) : null;
-  const isValidHuman =
-    parsedHumanDate !== null && !Number.isNaN(parsedHumanDate.getTime());
-
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const [epoch, setEpoch] = useState("1767225600");
+  const [unit, setUnit] = useState<Unit>("seconds");
+  const [date, setDate] = useState("2026-01-01T00:00");
+  const [zone, setZone] = useState("UTC");
+  const converted = epochToDate(epoch, unit);
+  const parsed = !date || (zone === "local" && !ready) ? NaN : Date.parse(date + (zone === "UTC" ? "Z" : ""));
+  const outputs = Number.isFinite(parsed) ? [
+    ["Unix seconds", String(Math.floor(parsed / 1000))], ["Unix milliseconds", String(parsed)],
+  ] : [];
+  function useNow() {
+    const now = Date.now();
+    setEpoch(String(unit === "seconds" ? Math.floor(now / 1000) : now));
+  }
   return (
-    <section className="py-14">
-      <Container>
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-3">
-            <span className="text-4xl">⏱️</span>
-            <div>
-              <h1 className="text-3xl font-bold text-foreground">
-                Unix Timestamp Converter
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                Convert Unix epoch timestamps (seconds or milliseconds) to
-                readable UTC, ISO-8601, and local dates instantly.
-              </p>
+    <ToolPageShell href="/tools/timestamp-converter" title="Unix Timestamp Converter" description="Convert Unix seconds or milliseconds to a date, or turn a date into both timestamp formats. Choose UTC or local time explicitly.">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className={panel} aria-labelledby="to-date">
+          <h2 id="to-date" className="text-lg font-semibold">Timestamp to date</h2>
+          <label htmlFor="epoch-input" className="mt-4 block text-sm font-medium">Unix timestamp</label>
+          <input id="epoch-input" value={epoch} spellCheck={false} onChange={(event) => setEpoch(event.target.value)} className={editor} aria-invalid={!!epoch && !converted || undefined} />
+          <div className="mt-3 flex flex-wrap items-end gap-3">
+            <div><label htmlFor="epoch-unit" className="text-sm font-medium">Timestamp unit</label>
+              <select id="epoch-unit" value={unit} onChange={(event) => setUnit(event.target.value as Unit)} className={editor}>
+                <option value="seconds">Seconds</option><option value="milliseconds">Milliseconds</option>
+              </select>
             </div>
+            <button type="button" className={secondaryAction} onClick={useNow}>Use current time</button>
           </div>
-
-          <Card className="mt-8 rounded-2xl border border-control-border bg-card p-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Clock className="w-5 h-5 text-brand" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                  Current Unix Epoch (Seconds)
-                </p>
-                <p className="text-2xl font-mono font-bold text-foreground mt-0.5">
-                  {nowSeconds}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setEpochInput(String(nowSeconds))}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-secondary px-3 py-2 text-xs font-medium text-foreground hover:border-ring transition"
-              >
-                <RefreshCw className="w-3.5 h-3.5" /> Use Now
-              </button>
-              <button
-                onClick={() => handleCopy(String(nowSeconds), "live")}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:bg-primary-hover transition"
-              >
-                {copiedKey === "live" ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" /> Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" /> Copy Epoch
-                  </>
-                )}
-              </button>
-            </div>
-          </Card>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <Card className="rounded-2xl border border-control-border bg-card p-6">
-              <h2 className="text-lg font-semibold text-foreground">
-                Timestamp → Human Date
-              </h2>
-              <p className="text-xs text-muted-foreground mt-1">
-                Supports both 10-digit seconds and 13-digit milliseconds.
-              </p>
-
-              <input
-                type="text"
-                value={epochInput}
-                onChange={(e) => setEpochInput(e.target.value)}
-                placeholder="e.g. 1795377600"
-                className="mt-4 w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
-              />
-
-              {isValidEpoch && epochDate && !Number.isNaN(epochDate.getTime()) ? (
-                <div className="mt-5 space-y-3 text-xs">
-                  <div className="rounded-xl bg-inset p-3 border border-border">
-                    <span className="text-muted-foreground block">
-                      Detected Format
-                    </span>
-                    <span className="font-mono text-brand font-medium">
-                      {isMillis ? "Milliseconds (13-digit)" : "Seconds (10-digit)"}
-                    </span>
-                  </div>
-
-                  <div className="rounded-xl bg-inset p-3 border border-border flex items-center justify-between gap-2">
-                    <div>
-                      <span className="text-muted-foreground block">GMT / UTC</span>
-                      <span className="font-mono text-foreground">
-                        {epochDate.toUTCString()}
-                      </span>
-                    </div>
-                    <button
-                      onClick={() => handleCopy(epochDate.toUTCString(), "utc")}
-                      className="text-muted-foreground hover:text-foreground p-1"
-                    >
-                      {copiedKey === "utc" ? (
-                        <Check className="w-4 h-4 text-success" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="rounded-xl bg-inset p-3 border border-border flex items-center justify-between gap-2">
-                    <div>
-                      <span className="text-muted-foreground block">Local Time</span>
-                      <span className="font-mono text-foreground">
-                        {epochDate.toLocaleString()}
-                      </span>
-                    </div>
-                    <button
-                      onClick={() =>
-                        handleCopy(epochDate.toLocaleString(), "local")
-                      }
-                      className="text-muted-foreground hover:text-foreground p-1"
-                    >
-                      {copiedKey === "local" ? (
-                        <Check className="w-4 h-4 text-success" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="rounded-xl bg-inset p-3 border border-border flex items-center justify-between gap-2">
-                    <div>
-                      <span className="text-muted-foreground block">ISO-8601</span>
-                      <span className="font-mono text-foreground">
-                        {epochDate.toISOString()}
-                      </span>
-                    </div>
-                    <button
-                      onClick={() => handleCopy(epochDate.toISOString(), "iso")}
-                      className="text-muted-foreground hover:text-foreground p-1"
-                    >
-                      {copiedKey === "iso" ? (
-                        <Check className="w-4 h-4 text-success" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <p className="mt-4 text-xs text-danger">
-                  Enter a valid numeric Unix timestamp.
-                </p>
-              )}
-            </Card>
-
-            <Card className="rounded-2xl border border-control-border bg-card p-6">
-              <h2 className="text-lg font-semibold text-foreground">
-                Human Date → Timestamp
-              </h2>
-              <p className="text-xs text-muted-foreground mt-1">
-                Pick any date and local time to generate Unix epoch values.
-              </p>
-
-              <input
-                type="datetime-local"
-                value={dateInput}
-                onChange={(e) => setDateInput(e.target.value)}
-                className="mt-4 w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none"
-              />
-
-              {isValidHuman && parsedHumanDate && (
-                <div className="mt-5 space-y-3 text-xs">
-                  <div className="rounded-xl bg-inset p-3 border border-border flex items-center justify-between">
-                    <div>
-                      <span className="text-muted-foreground block">
-                        Unix Timestamp (Seconds)
-                      </span>
-                      <span className="font-mono text-base font-semibold text-foreground">
-                        {Math.floor(parsedHumanDate.getTime() / 1000)}
-                      </span>
-                    </div>
-                    <button
-                      onClick={() =>
-                        handleCopy(
-                          String(Math.floor(parsedHumanDate.getTime() / 1000)),
-                          "sec"
-                        )
-                      }
-                      className="text-muted-foreground hover:text-foreground p-1"
-                    >
-                      {copiedKey === "sec" ? (
-                        <Check className="w-4 h-4 text-success" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="rounded-xl bg-inset p-3 border border-border flex items-center justify-between">
-                    <div>
-                      <span className="text-muted-foreground block">
-                        Unix Timestamp (Milliseconds)
-                      </span>
-                      <span className="font-mono text-base font-semibold text-foreground">
-                        {parsedHumanDate.getTime()}
-                      </span>
-                    </div>
-                    <button
-                      onClick={() =>
-                        handleCopy(String(parsedHumanDate.getTime()), "ms")
-                      }
-                      className="text-muted-foreground hover:text-foreground p-1"
-                    >
-                      {copiedKey === "ms" ? (
-                        <Check className="w-4 h-4 text-success" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </Card>
-          </div>
-        </div>
-      </Container>
-    </section>
+          {!!epoch && !converted && <p role="status" className="mt-3 text-sm text-danger">Enter a whole Unix timestamp within the supported date range.</p>}
+          {converted && <dl className="mt-4 space-y-3">
+            <div className="rounded-lg bg-inset p-3"><dt className="text-sm font-medium">UTC / ISO 8601</dt><dd className="mt-1 wrap-break-word font-mono text-sm">{converted.toISOString()}</dd><div className="mt-2"><CopyOutput key={converted.toISOString()} value={converted.toISOString()} label="Copy ISO date" /></div></div>
+            {ready && <div className="rounded-lg bg-inset p-3"><dt className="text-sm font-medium">Local time</dt><dd className="mt-1 wrap-break-word font-mono text-sm">{converted.toLocaleString()}</dd></div>}
+          </dl>}
+        </section>
+        <section className={panel} aria-labelledby="to-timestamp">
+          <h2 id="to-timestamp" className="text-lg font-semibold">Date to timestamp</h2>
+          <label htmlFor="date-input" className="mt-4 block text-sm font-medium">Date and time</label>
+          <input id="date-input" type="datetime-local" step={1} value={date} onChange={(event) => setDate(event.target.value)} className={editor} />
+          <label htmlFor="date-zone" className="mt-4 block text-sm font-medium">Interpret date as</label>
+          <select id="date-zone" value={zone} onChange={(event) => setZone(event.target.value)} className={editor}>
+            <option value="UTC">UTC</option><option value="local">My device’s local time</option>
+          </select>
+          <dl className="mt-4 space-y-3">
+            {outputs.map(([label, value]) => <div key={label} className="rounded-lg bg-inset p-3"><dt className="text-sm font-medium">{label}</dt><dd className="mt-1 wrap-break-word font-mono text-sm">{value}</dd><div className="mt-2"><CopyOutput key={value} value={value} label={`Copy ${label.toLowerCase()}`} /></div></div>)}
+          </dl>
+        </section>
+      </div>
+      <section className={panel}><h2 className="text-lg font-semibold">Seconds or milliseconds?</h2>
+        <p className="mt-2 text-sm leading-6 text-subtle">Many APIs use seconds, while JavaScript Date uses milliseconds. Select the source unit rather than relying on the number of digits. Unix time starts at 1970-01-01 00:00:00 UTC; earlier dates have negative values.</p>
+      </section>
+    </ToolPageShell>
   );
 }
