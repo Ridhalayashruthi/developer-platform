@@ -1,9 +1,9 @@
 import InterviewPreparation from "@/features/interview/InterviewPreparation";
 
 export const metadata = {
-  title: "Developer Interview Preparation | React, TypeScript & System Design Q&A",
+  title: "Frontend Developer Interview Practice | HTML, CSS, React & CI/CD",
   description:
-    "Practice software engineering interviews with a searchable question bank, answered community threads, and official technical references.",
+    "Practice HTML, CSS, JavaScript, React, testing, CI/CD, Docker, and Kubernetes with sample answers and follow-up questions.",
 };
 
 export default function InterviewPage() {

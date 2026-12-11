@@ -1,12 +1,6 @@
 export interface QuestionItem {
   id: string;
-  topic:
-    | 'React'
-    | 'JavaScript'
-    | 'TypeScript'
-    | 'System Design'
-    | 'DSA'
-    | 'Performance & Security';
+  topic: Exclude<(typeof TOPICS)[number], 'All'>;
   difficulty: 'Beginner' | 'Intermediate' | 'Senior';
   question: string;
   answer: string;
@@ -17,9 +11,15 @@ export interface QuestionItem {
 
 export const TOPICS = [
   'All',
-  'React',
+  'HTML',
+  'CSS',
   'JavaScript',
   'TypeScript',
+  'React',
+  'Testing',
+  'CI/CD',
+  'Docker',
+  'Kubernetes',
   'System Design',
   'DSA',
   'Performance & Security',
@@ -672,5 +672,117 @@ type UserData = UnwrapPromise<Promise<{ id: string; name: string }>>;`,
     question: "How would you label the search and filter controls in a product catalog?",
     answer: "Give the search input a visible label and use labeled native checkboxes for filter choices. Group related choices under a heading or legend. A user should be able to find and operate the controls without a mouse.",
     followUp: "How would you check the order in which a keyboard user reaches the controls?",
+  },
+  {
+    id: "html-native-controls",
+    topic: "HTML",
+    difficulty: "Beginner",
+    question: "When should you use a button instead of a link or a clickable div?",
+    answer: "Use a link with an href to navigate and a button to perform an action. Native buttons already support focus, keyboard activation, and disabled semantics. Give icon-only buttons an accessible name, and specify type=\"button\" if the action shouldn’t submit a form.",
+    followUp: "How would you verify that an icon-only button works with a keyboard and has a useful accessible name?",
+  },
+  {
+    id: "html-form-errors",
+    topic: "HTML",
+    difficulty: "Intermediate",
+    question: "How would you make a checkout form’s validation errors accessible?",
+    answer: "Give inputs visible labels. Put specific error text next to each invalid field, associate it with aria-describedby, and set aria-invalid after validation fails. On submit, help users find the first error or provide a linked error summary. Don’t rely on red text alone.",
+    followUp: "What should happen to the error and the user’s focus after they correct a field?",
+  },
+  {
+    id: "html-responsive-images",
+    topic: "HTML",
+    difficulty: "Intermediate",
+    question: "How do srcset, sizes, and picture help with responsive images?",
+    answer: "Use srcset and sizes to give the browser candidates and describe the image’s layout width so it can choose a suitable resource. Use picture when the source itself should change, such as a different crop or format. Keep meaningful alt text on the img and specify dimensions to reserve space.",
+    followUp: "How would you test that a narrow mobile screen isn’t downloading a much larger image than needed?",
+  },
+  {
+    id: "css-flex-overflow",
+    topic: "CSS",
+    difficulty: "Intermediate",
+    question: "Why can long text overflow a flex row even when the text item can shrink?",
+    answer: "A flex item can have an automatic minimum size based on its content. Set min-width: 0 on the item you want to shrink, then deliberately choose wrapping or text ellipsis. Fix the item that limits the layout instead of hiding overflow on the entire page.",
+    followUp: "How would you handle an unbroken order ID that must still be fully readable or copyable?",
+  },
+  {
+    id: "css-sticky",
+    topic: "CSS",
+    difficulty: "Intermediate",
+    question: "How would you debug a sticky header that stops sticking inside a layout?",
+    answer: "Check that position: sticky has an inset such as top: 0. Find which ancestor owns the scrolling: overflow on a wrapper can make it the sticky reference instead of the viewport. Also check that the containing block gives the sticky element room to move.",
+    followUp: "How would you test the header on a short viewport and avoid covering focused controls?",
+  },
+  {
+    id: "css-grid-flex",
+    topic: "CSS",
+    difficulty: "Beginner",
+    question: "When would you choose CSS Grid over Flexbox?",
+    answer: "Use Grid when items should align across rows and columns, like a dashboard with repeated cards. Use Flexbox when items mostly flow along one axis, like a button row. Both can be combined in the same layout.",
+    followUp: "How would you make cards stack on narrow screens while keeping two columns when there’s room?",
+  },
+  {
+    id: "testing-interaction",
+    topic: "Testing",
+    difficulty: "Intermediate",
+    question: "How would you test a searchable product list without testing implementation details?",
+    answer: "Render the list with controlled data. Find controls by their accessible role or label, type a search term, and assert which results are visible. Include the empty and failed states. Assert what a user experiences instead of checking a component’s state variables.",
+    followUp: "Which behavior belongs in a component test, and which one would you leave to a browser end-to-end test?",
+  },
+  {
+    id: "testing-intermittent",
+    topic: "Testing",
+    difficulty: "Intermediate",
+    question: "How would you fix a flaky browser test that uses a fixed two-second wait?",
+    answer: "Find what the test is really waiting for, such as a completed request or an updated result. Wait for that observable condition using a retryable assertion. Make test data deterministic and check screenshots or traces before increasing timeouts.",
+    followUp: "When should you keep a test against a real backend rather than mock the request?",
+  },
+  {
+    id: "cicd-pr-checks",
+    topic: "CI/CD",
+    difficulty: "Intermediate",
+    question: "What should a frontend CI/CD pipeline check before deploying a pull request?",
+    answer: "Run lint, type checks, tests, and a production build on the exact commit. Use a preview to smoke-test a few critical user flows. Keep publishing to the production environment separate from pull request validation.",
+    followUp: "How would you prevent a preview build from using production credentials?",
+  },
+  {
+    id: "cicd-rollback",
+    topic: "CI/CD",
+    difficulty: "Senior",
+    question: "A deploy passed CI but the live checkout is broken. What do you do first?",
+    answer: "Confirm the impact and compare it with the release timeline. If your rollback process is safe, restore the last healthy deployment, then verify the user flow and monitor error rates. Investigate with the failing build in preview. Check API or migration compatibility before rolling back.",
+    followUp: "What’s different if the frontend release depends on an API change that can’t be rolled back?",
+  },
+  {
+    id: "docker-build-stages",
+    topic: "Docker",
+    difficulty: "Intermediate",
+    question: "Why use a multi-stage Docker build for a frontend app?",
+    answer: "Use one stage to install build dependencies and compile the app, then copy only the required output into a smaller runtime stage. That keeps compilers and unnecessary development dependencies out of the deployed image. A static frontend and a server-rendered app need different runtime files.",
+    followUp: "What would you copy into the last stage for a static build versus a server-rendered app?",
+  },
+  {
+    id: "docker-port",
+    topic: "Docker",
+    difficulty: "Beginner",
+    question: "A frontend works on your laptop but you can’t open it from outside its Docker container. What would you check?",
+    answer: "Check which address and port the app listens on inside the container. A service bound only to container loopback won’t be reachable through a published port. Verify the host-to-container port mapping and read the app logs to see whether startup succeeded.",
+    followUp: "Why doesn’t EXPOSE in a Dockerfile publish a port to the host on its own?",
+  },
+  {
+    id: "k8s-probes",
+    topic: "Kubernetes",
+    difficulty: "Intermediate",
+    question: "What is the difference between readiness and liveness probes in Kubernetes?",
+    answer: "Readiness answers whether the pod should receive traffic; a failing readiness probe removes it from service endpoints without restarting it. Liveness answers whether the container should be restarted. A startup probe can protect a slow-starting container from early liveness failures.",
+    followUp: "What could go wrong if the liveness probe fails whenever a shared upstream service is briefly unavailable?",
+  },
+  {
+    id: "k8s-rollout",
+    topic: "Kubernetes",
+    difficulty: "Senior",
+    question: "A Kubernetes frontend rollout is stuck. What would you investigate before retrying it?",
+    answer: "Check rollout status, pod events, and container logs to distinguish image-pull failures, startup crashes, and failed readiness checks. Compare the new image, configuration, and probe settings with the last healthy version. If users are affected and it’s safe, roll back and verify the service before retrying.",
+    followUp: "How would you tell whether the pods are healthy but the Service is still pointing at the wrong pods?",
   },
 ];

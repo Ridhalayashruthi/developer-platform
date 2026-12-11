@@ -48,6 +48,8 @@ function parseRequest(value: unknown): PracticeRequest | null {
 const ignored = new Set('a about adapt an and as ask at based be beginner by can coding compare could describe developer engineering engineer explain first for frontend give help how i in intermediate into interview interviewer is it job junior me mid mock my of on or overview please practical practice prepare prompt question questions role scenario scenarios senior software technology test the to use using vs want what when where which who why with would year years'.split(' '));
 function terms(value: string) {
   return value.toLowerCase()
+    .replace(/\bk8s\b/g, ' kubernetes ')
+    .replace(/\bci\s*\/\s*cd\b/g, ' ci cd ')
     .replace(/\bnext\.js\b/g, ' nextjs ')
     .replace(/\bnode\.js\b/g, ' nodejs ')
     .replace(/\breact\.js\b/g, ' react ')

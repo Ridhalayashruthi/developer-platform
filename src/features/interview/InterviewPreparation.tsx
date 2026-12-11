@@ -10,6 +10,11 @@ import type { RelatedThread } from './relatedThreads';
 
 type Difficulty = (typeof DIFFICULTIES)[number];
 type Topic = (typeof TOPICS)[number];
+const TOPIC_GROUPS: { label: string; topics: Exclude<Topic, 'All'>[] }[] = [
+  { label: 'Frontend', topics: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React'] },
+  { label: 'Testing and delivery', topics: ['Testing', 'CI/CD', 'Docker', 'Kubernetes'] },
+  { label: 'Engineering fundamentals', topics: ['System Design', 'DSA', 'Performance & Security'] },
+];
 type Mode = 'bank' | 'practice';
 type PracticeResult = { questions: QuestionItem[]; community: { threads: RelatedThread[]; hasMore: boolean; unavailable: boolean }; references: { title: string; href: string; source: string }[] };
 type PracticeState = { status: 'idle' } | { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; query: string; page: number; result: PracticeResult };
@@ -17,7 +22,9 @@ type PracticeState = { status: 'idle' } | { status: 'loading' } | { status: 'err
 const STORAGE_KEY = 'devtoolkit_interview_mastered_v1';
 const LIMIT = 320;
 const EXAMPLES = [
-  { label: 'React hooks', request: 'Practice React hooks with a scenario where an effect keeps re-running.' },
+  { label: 'CSS layout', request: 'Why can long text overflow a flex row even when the text item can shrink?' },
+  { label: 'CI/CD pipeline', request: 'What should a frontend CI/CD pipeline check before deploying a pull request?' },
+  { label: 'Kubernetes probes', request: 'What is the difference between readiness and liveness probes in Kubernetes?' },
   { label: 'Frontend system design', request: 'Design a frontend for a product catalog with fast search and accessible filters.' },
   { label: 'JavaScript fundamentals', request: 'Explain closures and async JavaScript with small examples I can talk through.' },
 ];
@@ -25,6 +32,7 @@ const PANEL = 'rounded-2xl border border-border bg-card/70';
 const FIELD = 'min-h-11 w-full rounded-xl border border-control-border bg-inset px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring';
 const SECONDARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-control-border bg-inset/60 px-3 py-2 text-sm font-medium text-foreground hover:border-control-border hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50';
 const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50';
+const TOPIC_BUTTON = 'inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl border border-control-border bg-card px-3 py-2 text-sm font-medium leading-5 text-foreground transition-colors hover:bg-secondary aria-pressed:border-ring aria-pressed:bg-brand-soft aria-pressed:text-brand';
 
 function DifficultySelect({ id, value, onChange, disabled }: { id: string; value: Difficulty; onChange: (difficulty: Difficulty) => void; disabled?: boolean }) {
   return <div className="space-y-1.5">
@@ -226,7 +234,7 @@ export default function InterviewPreparation() {
         <div>
           <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-ring/30 bg-brand-soft/60 px-3 py-1 text-xs font-semibold text-brand"><BookOpen aria-hidden="true" className="size-3.5" /> Interview studio</p>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">Practice your next interview</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-foreground sm:text-base">Find technical questions, reveal sample answers and follow-ups, or explore answered discussions from the developer community.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-foreground sm:text-base">Practise frontend fundamentals, frameworks, testing, and deployment. Try the question bank for sample answers and follow-ups, or search for a specific problem.</p>
         </div>
         <div className="rounded-2xl border border-border bg-inset/60 p-3 sm:min-w-44">
           <div className="flex items-baseline justify-between gap-2 text-xs"><span className="text-subtle">Bank progress</span><span className="font-semibold text-brand">{practicedCount} / {QUESTIONS.length}</span></div>
@@ -234,6 +242,26 @@ export default function InterviewPreparation() {
         </div>
       </div>
     </header>
+
+    <section aria-labelledby="browse-topics" className="mb-5 rounded-2xl border border-border bg-card p-4 sm:p-5">
+      <h2 id="browse-topics" className="text-base font-semibold text-foreground">Practice by topic</h2>
+      <p className="mt-1 text-sm text-subtle">Pick a topic to open its questions and sample answers.</p>
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
+        {TOPIC_GROUPS.map((group) => (
+          <fieldset key={group.label} className="min-w-0">
+            <legend className="mb-2 text-sm font-semibold text-foreground">{group.label}</legend>
+            <div className="flex flex-wrap gap-2">
+              {group.topics.map((item) => (
+                <button key={item} type="button" className={TOPIC_BUTTON} aria-pressed={mode === 'bank' && topic === item}
+                  onClick={() => { setBankSearch(''); setBankLevel('All'); setTopic(item); setMode('bank'); }}>
+                  {item}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
+    </section>
 
     <div role="group" aria-label="Practice mode" className="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-border bg-card/70 p-1.5 sm:max-w-md">
       <button type="button" aria-pressed={mode === 'practice'} onClick={() => setMode('practice')} className={mode === 'practice' ? PRIMARY : SECONDARY}><Search aria-hidden="true" className="size-4 shrink-0" /> Search Q&amp;A</button>
@@ -247,7 +275,7 @@ export default function InterviewPreparation() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
             <label htmlFor="interview-bank-search" className="block text-sm font-medium text-foreground">Search question bank</label>
-            <div className="relative"><Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" /><input id="interview-bank-search" type="search" value={bankSearch} maxLength={120} onChange={(event) => setBankSearch(event.target.value)} className={`${FIELD} pl-9`} placeholder="e.g., React effects" /></div>
+            <div className="relative"><Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" /><input id="interview-bank-search" type="search" value={bankSearch} maxLength={120} onChange={(event) => setBankSearch(event.target.value)} className={`${FIELD} pl-9`} placeholder="e.g., responsive images or readiness probes" /></div>
           </div>
           <div className="space-y-1.5"><label htmlFor="interview-topic" className="block text-sm font-medium text-foreground">Topic</label><select id="interview-topic" value={topic} onChange={(event) => setTopic(event.target.value as Topic)} className={FIELD}>{TOPICS.map((item) => <option key={item} value={item}>{item === 'All' ? 'All topics' : item}</option>)}</select></div>
           <DifficultySelect id="interview-bank-level" value={bankLevel} onChange={setBankLevel} />
