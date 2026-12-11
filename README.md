@@ -82,6 +82,10 @@ Use code with caution.
 
 Copy code text to clipboard.
 
+#### Interview question search
+
+Search matches the built-in bank and can find answered threads through the public Stack Exchange API. Only selected technical keywords are sent to the API. Answers are read on the original sites. Interview search does not use generative AI or require a Gemini key.
+
 #### 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).

@@ -3,7 +3,7 @@ import InterviewPreparation from "@/features/interview/InterviewPreparation";
 export const metadata = {
   title: "Developer Interview Preparation | React, TypeScript & System Design Q&A",
   description:
-    "Practice curated software engineering interview questions across React, JavaScript, TypeScript, System Design, and Data Structures.",
+    "Practice software engineering interviews with a searchable question bank, answered community threads, and official technical references.",
 };
 
 export default function InterviewPage() {

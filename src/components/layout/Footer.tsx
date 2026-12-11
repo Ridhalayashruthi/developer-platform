@@ -49,7 +49,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/interview" className="hover:text-violet-400 transition">
-                  Interview Q&amp;A Bank
+                  Interview Practice
                 </Link>
               </li>
               <li>
@@ -101,7 +101,7 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} DevToolkit Hub. All rights reserved.</p>
-          <p>100% Client-Side Processing • Built for Software Engineers</p>
+          <p>Browser utilities process tool inputs locally.</p>
         </div>
       </Container>
     </footer>
