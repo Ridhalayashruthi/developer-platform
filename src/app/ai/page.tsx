@@ -74,7 +74,7 @@ export default function AiHubPage() {
           {' '}
           <div>
             {' '}
-            <div className='inline-flex items-center gap-2 rounded-full border border-violet-700/60 bg-brand-soft/50 px-3 py-1 text-xs text-brand mb-3'>
+            <div className='inline-flex items-center gap-2 rounded-full border border-ring/60 bg-brand-soft/50 px-3 py-1 text-xs text-brand mb-3'>
               {' '}
               <Sparkles className='w-3.5 h-3.5' /> AI Developer Toolkit &amp;
               Prompt Engineering Guide{' '}
@@ -122,7 +122,7 @@ export default function AiHubPage() {
               rows={5}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className='w-full rounded-xl border border-control-border bg-inset p-3.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none'
+              className='w-full rounded-xl border border-control-border bg-inset p-3.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none'
             />{' '}
             <p className='text-xs text-muted-foreground'>
               {' '}
@@ -142,7 +142,7 @@ export default function AiHubPage() {
               {PROMPTS.map((item, idx) => (
                 <div
                   key={item.title}
-                  className='rounded-2xl border border-border bg-card/60 p-6 flex flex-col justify-between space-y-4 hover:border-violet-500/50 transition'
+                  className='rounded-2xl border border-border bg-card/60 p-6 flex flex-col justify-between space-y-4 hover:border-ring/50 transition'
                 >
                   {' '}
                   <div className='space-y-2'>
@@ -163,7 +163,7 @@ export default function AiHubPage() {
                   <button
                     type='button'
                     onClick={() => copyPrompt(item.prompt, idx)}
-                    className='self-start inline-flex items-center gap-1.5 rounded-lg border border-control-border hover:border-violet-500 bg-inset px-3.5 py-2 text-xs font-medium text-foreground transition'
+                    className='self-start inline-flex items-center gap-1.5 rounded-lg border border-control-border hover:border-ring bg-inset px-3.5 py-2 text-xs font-medium text-foreground transition'
                   >
                     {' '}
                     {copiedIdx === idx ? (

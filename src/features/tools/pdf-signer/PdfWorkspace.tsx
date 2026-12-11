@@ -222,7 +222,7 @@ export default function PdfWorkspace({
       >
         <div
           ref={containerRef}
-          className='relative shadow-2xl bg-white select-none'
+          className='relative shadow-2xl bg-paper select-none'
         >
           <canvas ref={canvasRef} className='max-w-full h-auto block' />
 
@@ -237,9 +237,9 @@ export default function PdfWorkspace({
               className={`absolute rounded-lg p-1.5 cursor-move transition-all ${
                 isSelected
                   ? isDraggingSig
-                    ? 'border-2 border-violet-600 bg-violet-50/40 shadow-xl'
-                    : 'border-2 border-violet-500 border-dashed bg-violet-50/20 hover:bg-violet-50/40'
-                  : 'border-2 border-transparent hover:border-violet-300/60'
+                    ? 'border-2 border-paper-selection bg-paper-highlight/40 shadow-xl'
+                    : 'border-2 border-paper-selection border-dashed bg-paper-highlight/20 hover:bg-paper-highlight/40'
+                  : 'border-2 border-transparent hover:border-paper-selection/60'
               }`}
             >
               {isSelected && (
@@ -290,7 +290,7 @@ export default function PdfWorkspace({
               />
 
               {placement.includeDate && (
-                <div className='text-[11px] font-mono text-slate-800 text-left pl-1 pt-1 mt-0.5 border-t border-slate-300/80 pointer-events-none'>
+                <div className='text-[11px] font-mono text-paper-ink text-left pl-1 pt-1 mt-0.5 border-t border-paper-line/80 pointer-events-none'>
                   Signed: {formattedDate}
                 </div>
               )}

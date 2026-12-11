@@ -42,7 +42,7 @@ export default function LatestResources() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {resources.map((item) => (
             <Link key={item.title} href={item.href} className="group block">
-              <Card className="h-full rounded-2xl border-border bg-card/85 p-6 flex flex-col justify-between hover:border-violet-500/70 transition">
+              <Card className="h-full rounded-2xl border-border bg-card/85 p-6 flex flex-col justify-between hover:border-ring/70 transition">
                 <div>
                   <div className="text-4xl">{item.icon}</div>
 

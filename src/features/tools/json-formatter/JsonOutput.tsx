@@ -19,14 +19,14 @@ export default function JsonOutput({ input, output, error }: JsonOutputProps) {
         <h3 className='text-sm font-medium text-subtle'>Formatted JSON</h3>
 
         {error && error ? (
-          <span className='rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-danger'>
+          <span className='rounded-full bg-danger-soft/70 px-3 py-1 text-xs font-medium text-danger'>
             ✕ Invalid JSON
           </span>
         ) : (
           input &&
           output && (
             <div className='flex items-center gap-2'>
-              <span className='rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-success'>
+              <span className='rounded-full bg-success-soft/70 px-3 py-1 text-xs font-medium text-success'>
                 ✓ Valid JSON
               </span>
 

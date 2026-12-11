@@ -105,7 +105,7 @@ export default function FreelanceRateCalculatorPage() {
                   onChange={(e) =>
                     setTargetIncome(Number(e.target.value) || 0)
                   }
-                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                 />
               </div>
 
@@ -121,7 +121,7 @@ export default function FreelanceRateCalculatorPage() {
                   onChange={(e) =>
                     setAnnualExpenses(Number(e.target.value) || 0)
                   }
-                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                 />
               </div>
 
@@ -155,7 +155,7 @@ export default function FreelanceRateCalculatorPage() {
                     onChange={(e) =>
                       setBillableHoursPerWeek(Number(e.target.value) || 1)
                     }
-                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                   />
                 </div>
                 <div>
@@ -170,7 +170,7 @@ export default function FreelanceRateCalculatorPage() {
                     onChange={(e) =>
                       setVacationWeeks(Number(e.target.value) || 0)
                     }
-                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                   />
                 </div>
               </div>
@@ -178,7 +178,7 @@ export default function FreelanceRateCalculatorPage() {
 
             <Card className="rounded-2xl border border-control-border bg-card p-6 flex flex-col justify-between">
               <div>
-                <div className="rounded-2xl border border-violet-500/40 bg-brand-soft/20 p-5">
+                <div className="rounded-2xl border border-ring/40 bg-brand-soft/20 p-5">
                   <p className="text-xs uppercase tracking-wider text-brand">
                     Recommended Minimum Hourly Rate
                   </p>

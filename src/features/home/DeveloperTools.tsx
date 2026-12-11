@@ -18,7 +18,7 @@ export default function DeveloperTools() {
         <div className='mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
           {featuredTools.map((tool) => {
             const card = (
-              <Card className='h-full flex flex-col justify-between rounded-2xl border-control-border bg-card p-6 transition hover:-translate-y-1 hover:border-violet-500'>
+              <Card className='h-full flex flex-col justify-between rounded-2xl border-control-border bg-card p-6 transition hover:-translate-y-1 hover:border-ring'>
                 <div>
                   <div className='text-4xl'>{tool.icon}</div>
 

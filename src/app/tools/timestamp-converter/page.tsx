@@ -77,7 +77,7 @@ export default function TimestampConverterPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setEpochInput(String(nowSeconds))}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-secondary px-3 py-2 text-xs font-medium text-foreground hover:border-violet-500 transition"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-secondary px-3 py-2 text-xs font-medium text-foreground hover:border-ring transition"
               >
                 <RefreshCw className="w-3.5 h-3.5" /> Use Now
               </button>
@@ -112,7 +112,7 @@ export default function TimestampConverterPage() {
                 value={epochInput}
                 onChange={(e) => setEpochInput(e.target.value)}
                 placeholder="e.g. 1795377600"
-                className="mt-4 w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                className="mt-4 w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
               />
 
               {isValidEpoch && epochDate && !Number.isNaN(epochDate.getTime()) ? (
@@ -204,7 +204,7 @@ export default function TimestampConverterPage() {
                 type="datetime-local"
                 value={dateInput}
                 onChange={(e) => setDateInput(e.target.value)}
-                className="mt-4 w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                className="mt-4 w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none"
               />
 
               {isValidHuman && parsedHumanDate && (

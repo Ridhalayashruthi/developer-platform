@@ -53,7 +53,7 @@ export default function JwtOutput({ decoded, error }: JwtOutputProps) {
 
         {hasResult && !error && (
           <div className='flex items-center gap-2'>
-            <span className='rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-success'>
+            <span className='rounded-full bg-success-soft/70 px-3 py-1 text-xs font-medium text-success'>
               ✓ {decoded.info.status}
             </span>
 
@@ -72,7 +72,7 @@ export default function JwtOutput({ decoded, error }: JwtOutputProps) {
       </div>
 
       {error ? (
-        <div className='mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-danger'>
+        <div className='mt-4 rounded-lg border border-danger/45 bg-danger-soft/70 p-3 text-danger'>
           {error}
         </div>
       ) : hasResult ? (

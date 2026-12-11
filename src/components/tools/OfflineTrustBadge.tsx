@@ -21,8 +21,8 @@ export default function OfflineTrustBadge() {
     <div
       className={`rounded-xl border px-4 py-3 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors ${
         isOffline
-          ? "border-emerald-500/50 bg-success-soft/35 text-success"
-          : "border-violet-500/25 bg-card/80 text-subtle"
+          ? "border-success/45 bg-success-soft/35 text-success"
+          : "border-ring/25 bg-card/80 text-subtle"
       }`}
     >
       <div className="flex items-start sm:items-center gap-2.5">
@@ -52,7 +52,7 @@ export default function OfflineTrustBadge() {
         </p>
       </div>
 
-      <span className="self-start sm:self-center shrink-0 whitespace-nowrap rounded-full border border-violet-500/30 bg-brand-soft/50 px-3 py-1 font-mono text-[11px] font-medium text-brand">
+      <span className="self-start sm:self-center shrink-0 whitespace-nowrap rounded-full border border-ring/30 bg-brand-soft/50 px-3 py-1 font-mono text-[11px] font-medium text-brand">
         100% Client-Side
       </span>
     </div>

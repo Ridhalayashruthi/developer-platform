@@ -344,7 +344,7 @@ export default function LearningPaths() {
         {/* Header + Login-Free Sync Toolbar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-700/50 bg-info-soft/40 px-3 py-1 text-xs text-info">
+            <div className="inline-flex items-center gap-2 rounded-full border border-info/45 bg-info-soft/40 px-3 py-1 text-xs text-info">
               <Sparkles className="w-3.5 h-3.5" />
               Zero-Login Local Progress + Portable JSON Sync
             </div>
@@ -367,7 +367,7 @@ export default function LearningPaths() {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-violet-500 px-3 py-2 text-xs font-medium text-foreground transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-ring px-3 py-2 text-xs font-medium text-foreground transition cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-brand" />
               Export Backup
@@ -376,7 +376,7 @@ export default function LearningPaths() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-violet-500 px-3 py-2 text-xs font-medium text-foreground transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-ring px-3 py-2 text-xs font-medium text-foreground transition cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5 text-info" />
               Import Backup
@@ -385,7 +385,7 @@ export default function LearningPaths() {
             <button
               type="button"
               onClick={handleResetProgress}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-inset hover:border-rose-500/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-danger transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-inset hover:border-danger/45 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-danger transition cursor-pointer"
               title="Reset all checkboxes"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export default function LearningPaths() {
 
         {/* Live Feedback Banner */}
         {statusNotice && (
-          <div className="mt-6 rounded-xl border border-emerald-700/60 bg-success-soft/40 px-4 py-3 text-xs font-medium text-success">
+          <div className="mt-6 rounded-xl border border-success/45 bg-success-soft/40 px-4 py-3 text-xs font-medium text-success">
             {statusNotice}
           </div>
         )}
@@ -439,7 +439,7 @@ export default function LearningPaths() {
                     <button
                       type="button"
                       onClick={() => handleShareProgress(path, doneCount, percent)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-violet-700/60 bg-brand-soft/40 hover:bg-primary-hover px-3 py-1.5 text-xs font-semibold text-brand hover:text-white transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-ring/60 bg-brand-soft/40 hover:bg-primary-hover px-3 py-1.5 text-xs font-semibold text-brand hover:text-primary-foreground transition cursor-pointer"
                     >
                       {isCopied ? (
                         <Check className="w-3.5 h-3.5 text-success" />
@@ -464,7 +464,7 @@ export default function LearningPaths() {
                     </div>
                     <div className="h-2 w-full rounded-full bg-secondary overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-violet-500 to-emerald-400 transition-all duration-300"
+                        className="h-full bg-gradient-to-r from-primary to-brand transition-all duration-300"
                         style={{ width: `${percent}%` }}
                       />
                     </div>
@@ -481,7 +481,7 @@ export default function LearningPaths() {
                           key={key}
                           className={`rounded-xl border p-3.5 transition ${
                             checked
-                              ? "border-emerald-800/60 bg-success-soft/15"
+                              ? "border-success/45 bg-success-soft/15"
                               : "border-border bg-inset/60 hover:border-control-border"
                           }`}
                         >

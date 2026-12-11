@@ -123,7 +123,7 @@ export default function PdfSignerTool() {
 
   return (
     <div className="space-y-6">
-      <div className="inline-flex items-center gap-2 text-xs font-medium text-success bg-success-soft/60 border border-emerald-700/60 px-3.5 py-1.5 rounded-full">
+      <div className="inline-flex items-center gap-2 text-xs font-medium text-success bg-success-soft/60 border border-success/45 px-3.5 py-1.5 rounded-full">
         <ShieldCheck className="w-4 h-4 text-success" />
         100% Client-Side &amp; Private — Your PDF Never Leaves Your Browser
       </div>
@@ -139,8 +139,8 @@ export default function PdfSignerTool() {
           onClick={() => fileInputRef.current?.click()}
           className={`min-h-80 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-10 text-center cursor-pointer transition-all ${
             isDragging
-              ? "border-violet-500 bg-brand-soft/30"
-              : "border-control-border bg-card/60 hover:border-violet-500 hover:bg-card"
+              ? "border-ring bg-brand-soft/30"
+              : "border-control-border bg-card/60 hover:border-ring hover:bg-card"
           }`}
         >
           <input
@@ -154,7 +154,7 @@ export default function PdfSignerTool() {
               }
             }}
           />
-          <div className="bg-brand-soft border border-violet-700/60 text-brand p-4 rounded-full mb-4">
+          <div className="bg-brand-soft border border-ring/60 text-brand p-4 rounded-full mb-4">
             <Upload className="w-8 h-8" />
           </div>
           <h2 className="text-xl font-semibold text-foreground mb-2">
@@ -199,7 +199,7 @@ export default function PdfSignerTool() {
                   type="button"
                   onClick={handleDownloadSignedPdf}
                   disabled={isExporting}
-                  className="flex items-center gap-1.5 text-xs font-medium bg-emerald-800 hover:bg-emerald-900 disabled:bg-muted disabled:text-muted-foreground text-white px-3.5 py-2 rounded-lg transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-medium bg-success-action hover:bg-success-action-hover disabled:bg-muted disabled:text-muted-foreground text-primary-foreground px-3.5 py-2 rounded-lg transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {isExporting ? "Exporting..." : "Download Signed PDF"}

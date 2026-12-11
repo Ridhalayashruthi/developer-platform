@@ -21,7 +21,7 @@ const EXAMPLES = [
   { label: 'JavaScript fundamentals', request: 'Explain closures and async JavaScript with small examples I can talk through.' },
 ];
 const PANEL = 'rounded-2xl border border-border bg-card/70';
-const FIELD = 'min-h-11 w-full rounded-xl border border-control-border bg-inset px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-violet-400';
+const FIELD = 'min-h-11 w-full rounded-xl border border-control-border bg-inset px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring';
 const SECONDARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-control-border bg-inset/60 px-3 py-2 text-sm font-medium text-foreground hover:border-control-border hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50';
 const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50';
 
@@ -46,7 +46,7 @@ function QuestionCard({ item, practiced, onPractice, onAdapt, busy }: { item: Qu
   const summaryClass = 'flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm font-medium text-brand [&::-webkit-details-marker]:hidden';
   return <article className={`${PANEL} min-w-0 p-4 sm:p-5`}>
     <div className="mb-2 flex flex-wrap gap-2 text-xs font-medium">
-      <span className="rounded-full bg-violet-500/15 px-2.5 py-1 text-brand">{item.topic}</span>
+      <span className="rounded-full bg-brand-soft/60 px-2.5 py-1 text-brand">{item.topic}</span>
       <span className="rounded-full bg-secondary px-2.5 py-1 text-foreground">{item.difficulty}</span>
     </div>
     <h3 className="wrap-break-word text-base leading-snug font-semibold text-foreground sm:text-lg">{item.question}</h3>
@@ -228,15 +228,15 @@ export default function InterviewPreparation() {
   }
 
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
-    <header className="relative mb-5 overflow-hidden rounded-3xl border border-violet-500/20 bg-linear-to-br from-brand-soft/60 via-card to-inset px-5 py-6 sm:px-9 sm:py-8">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 size-64 rounded-full bg-cyan-500/10 blur-3xl" />
+    <header className="relative mb-5 overflow-hidden rounded-3xl border border-ring/20 bg-linear-to-br from-brand-soft/60 via-card to-inset px-5 py-6 sm:px-9 sm:py-8">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 size-64 rounded-full bg-info-soft/70 blur-3xl" />
       <div className="relative grid items-end gap-5 sm:grid-cols-[1fr_auto]">
         <div>
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-1 text-xs font-semibold text-brand"><BookOpen aria-hidden="true" className="size-3.5" /> Interview studio</p>
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-ring/30 bg-brand-soft/60 px-3 py-1 text-xs font-semibold text-brand"><BookOpen aria-hidden="true" className="size-3.5" /> Interview studio</p>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">Practice your next interview</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-foreground sm:text-base">Find technical questions, reveal sample answers and follow-ups, or explore answered discussions from the developer community.</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-inset/60 p-3 sm:min-w-44">
+        <div className="rounded-2xl border border-border bg-inset/60 p-3 sm:min-w-44">
           <div className="flex items-baseline justify-between gap-2 text-xs"><span className="text-subtle">Bank progress</span><span className="font-semibold text-brand">{practicedCount} / {QUESTIONS.length}</span></div>
           <progress className="mt-2 block h-2 w-full accent-violet-400" value={practicedCount} max={QUESTIONS.length} aria-label="Question bank practice progress" />
         </div>
@@ -285,14 +285,14 @@ export default function InterviewPreparation() {
         </div>
       </form>
       <p role="status" className="mt-4 text-sm text-subtle">{practice.status === 'loading' ? 'Searching for questions…' : practice.status === 'ready' ? `${practice.result.questions.length} bank matches · ${practice.result.community.threads.length} community threads` : ''}</p>
-      {practice.status === 'error' && <p role="alert" className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-danger">{practice.message}</p>}
+      {practice.status === 'error' && <p role="alert" className="mt-3 rounded-xl border border-danger/45 bg-danger-soft/70 p-3 text-sm text-danger">{practice.message}</p>}
       {practice.status === 'ready' && <div className="mt-3 grid min-w-0 gap-3">
         <nav aria-label="Jump to result type" className="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-border bg-inset/60 p-2.5">
           <a className={SECONDARY} href="#bank-matches">Question bank <span className="text-brand">{practice.result.questions.length}</span></a>
           <a className={SECONDARY} href="#related-threads">Community answers <span className="text-brand">{practice.result.community.threads.length}</span></a>
           {!!practice.result.references.length && <a className={SECONDARY} href="#practice-references">Official references <span className="text-brand">{practice.result.references.length}</span></a>}
         </nav>
-        <section aria-labelledby="bank-matches" className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-4">
+        <section aria-labelledby="bank-matches" className="rounded-xl border border-ring/30 bg-brand-soft/60 p-4">
           <h3 id="bank-matches" className="scroll-mt-24 font-semibold text-foreground">Question bank matches</h3>
           <p className="mt-1 wrap-break-word text-sm text-foreground">{practice.query}</p>
           {!practice.result.questions.length && <p className="mt-2 text-sm text-subtle">No bank matches. Try Any level or search with a shorter topic.</p>}

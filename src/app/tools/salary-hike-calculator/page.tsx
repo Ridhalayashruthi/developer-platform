@@ -114,7 +114,7 @@ export default function SalaryHikeCalculatorPage() {
                   onChange={(e) =>
                     handleCurrentChange(Number(e.target.value) || 0)
                   }
-                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                 />
               </div>
 
@@ -127,7 +127,7 @@ export default function SalaryHikeCalculatorPage() {
                   step={0.5}
                   value={hikeInput}
                   onChange={(e) => handleHikePctChange(e.target.value)}
-                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                 />
                 <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
                   {[15, 25, 35, 50, 75, 100].map((preset) => (
@@ -135,7 +135,7 @@ export default function SalaryHikeCalculatorPage() {
                       key={preset}
                       type="button"
                       onClick={() => handleHikePctChange(String(preset))}
-                      className="rounded-lg border border-control-border bg-secondary px-2.5 py-1 font-mono text-subtle hover:border-violet-500 hover:text-foreground transition"
+                      className="rounded-lg border border-control-border bg-secondary px-2.5 py-1 font-mono text-subtle hover:border-ring hover:text-foreground transition"
                     >
                       +{preset}%
                     </button>
@@ -153,14 +153,14 @@ export default function SalaryHikeCalculatorPage() {
                   step={currency === "INR" ? 25000 : 1000}
                   value={newCtc}
                   onChange={(e) => handleNewChange(Number(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                 />
               </div>
             </Card>
 
             <Card className="rounded-2xl border border-control-border bg-card p-6 flex flex-col justify-between">
               <div>
-                <div className="rounded-2xl border border-violet-500/40 bg-brand-soft/20 p-5">
+                <div className="rounded-2xl border border-ring/40 bg-brand-soft/20 p-5">
                   <p className="text-xs uppercase tracking-wider text-brand">
                     Total Percentage Hike
                   </p>

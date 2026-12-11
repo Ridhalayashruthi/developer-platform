@@ -1,91 +1,5 @@
 @import "tailwindcss";
-
-:root {
-  color-scheme: dark;
-  --background: #101424;
-  --foreground: #f2f3fb;
-  --subtle: #c9cede;
-  --card: #191e31;
-  --inset: #111627;
-  --chrome: #121626;
-  --primary: #6944cf;
-  --primary-hover: #5934ba;
-  --primary-foreground: #fff;
-  --secondary: #252c43;
-  --muted: #313a55;
-  --muted-foreground: #a8b0c8;
-  --border: #2c344d;
-  --control-border: #606c8b;
-  --ring: #c4b5fd;
-  --brand: #c9baff;
-  --brand-soft: #30234f;
-  --success: #79dfb8;
-  --success-soft: #14372f;
-  --danger: #ffabb7;
-  --danger-soft: #492431;
-  --warning: #f5d286;
-  --info: #8edbed;
-  --info-soft: #183846;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --background: #f5f5fb;
-  --foreground: #1a2035;
-  --subtle: #3d4761;
-  --card: #fff;
-  --inset: #eeeff7;
-  --chrome: #fcfcff;
-  --primary: #633bd0;
-  --primary-hover: #522ab7;
-  --primary-foreground: #fff;
-  --secondary: #e9eaf5;
-  --muted: #dfe3f0;
-  --muted-foreground: #4f5b75;
-  --border: #dce0ee;
-  --control-border: #7885a1;
-  --ring: #6742cc;
-  --brand: #5730b4;
-  --brand-soft: #eae2ff;
-  --success: #0b6b54;
-  --success-soft: #d9f4e9;
-  --danger: #9f2444;
-  --danger-soft: #fde4ea;
-  --warning: #804c08;
-  --info: #075b77;
-  --info-soft: #dcf2f7;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-subtle: var(--subtle);
-  --color-card: var(--card);
-  --color-card-foreground: var(--foreground);
-  --color-inset: var(--inset);
-  --color-chrome: var(--chrome);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-control-border: var(--control-border);
-  --color-ring: var(--ring);
-  --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
-  --color-success: var(--success);
-  --color-success-soft: var(--success-soft);
-  --color-danger: var(--danger);
-  --color-danger-soft: var(--danger-soft);
-  --color-warning: var(--warning);
-  --color-info: var(--info);
-  --color-info-soft: var(--info-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@import "./theme.css";
 
 :where(a, button, input, textarea, select, summary):focus-visible {
   outline: 2px solid var(--ring);
@@ -104,14 +18,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-}
-
-.home-hero {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--brand-soft) 85%, transparent), transparent 68%),
-    radial-gradient(circle, color-mix(in srgb, var(--control-border) 27%, transparent) 1px, transparent 1.5px);
-  background-size: auto, 22px 22px;
 }
 
 .theme-icon-sun,

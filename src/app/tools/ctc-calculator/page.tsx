@@ -121,7 +121,7 @@ export default function CtcCalculatorPage() {
                   min={0}
                   value={annualCtc}
                   onChange={(e) => setAnnualCtc(Number(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none"
                 />
                 <input
                   type="range"
@@ -163,7 +163,7 @@ export default function CtcCalculatorPage() {
                     onClick={() => setPfMode("capped")}
                     className={`rounded-xl border px-3 py-2 font-medium transition ${
                       pfMode === "capped"
-                        ? "border-violet-500 bg-violet-600/20 text-foreground"
+                        ? "border-ring bg-brand-soft/60 text-foreground"
                         : "border-control-border bg-inset text-muted-foreground"
                     }`}
                   >
@@ -174,7 +174,7 @@ export default function CtcCalculatorPage() {
                     onClick={() => setPfMode("full")}
                     className={`rounded-xl border px-3 py-2 font-medium transition ${
                       pfMode === "full"
-                        ? "border-violet-500 bg-violet-600/20 text-foreground"
+                        ? "border-ring bg-brand-soft/60 text-foreground"
                         : "border-control-border bg-inset text-muted-foreground"
                     }`}
                   >
@@ -196,7 +196,7 @@ export default function CtcCalculatorPage() {
                     onChange={(e) =>
                       setBonusAnnual(Number(e.target.value) || 0)
                     }
-                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-ring focus:outline-none"
                   />
                 </div>
                 <div>
@@ -211,7 +211,7 @@ export default function CtcCalculatorPage() {
                     onChange={(e) =>
                       setProfTaxMonthly(Number(e.target.value) || 0)
                     }
-                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-ring focus:outline-none"
                   />
                 </div>
               </div>
@@ -219,7 +219,7 @@ export default function CtcCalculatorPage() {
 
             <Card className="rounded-2xl border border-control-border bg-card p-6 flex flex-col justify-between">
               <div>
-                <div className="rounded-2xl border border-violet-500/40 bg-brand-soft/20 p-5">
+                <div className="rounded-2xl border border-ring/40 bg-brand-soft/20 p-5">
                   <p className="text-xs uppercase tracking-wider text-brand">
                     Estimated Monthly In-Hand
                   </p>

@@ -49,7 +49,7 @@ export default function Navbar() {
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                       isActive(item.href)
-                        ? "bg-violet-500/15 text-brand"
+                        ? "bg-brand-soft/60 text-brand"
                         : "text-subtle hover:bg-card hover:text-foreground"
                     }`}
                   >
@@ -70,7 +70,7 @@ export default function Navbar() {
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-site-navigation"
-              className="md:hidden inline-flex items-center justify-center rounded-lg border border-border bg-card/80 min-h-11 min-w-11 p-2 text-subtle hover:border-violet-500 hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="md:hidden inline-flex items-center justify-center rounded-lg border border-border bg-card/80 min-h-11 min-w-11 p-2 text-subtle hover:border-ring hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {mobileOpen ? <X aria-hidden="true" className="w-5 h-5" /> : <Menu aria-hidden="true" className="w-5 h-5" />}
             </button>
@@ -92,7 +92,7 @@ export default function Navbar() {
               aria-current={isActive(item.href) ? "page" : undefined}
               className={`flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                 isActive(item.href)
-                  ? "bg-brand-soft/60 text-brand border border-violet-700/50"
+                  ? "bg-brand-soft/60 text-brand border border-ring/50"
                   : "text-subtle hover:bg-card hover:text-foreground"
               }`}
             >

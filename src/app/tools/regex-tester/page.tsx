@@ -68,7 +68,7 @@ export default function RegexTesterPage() {
             </div>
 
             {error && (
-              <div className="rounded-lg border border-red-800 bg-danger-soft/50 px-4 py-2 text-xs text-danger">
+              <div className="rounded-lg border border-danger/45 bg-danger-soft/50 px-4 py-2 text-xs text-danger">
                 Syntax Error: {error}
               </div>
             )}
@@ -97,7 +97,7 @@ export default function RegexTesterPage() {
                   matches.map((m, idx) => (
                     <span
                       key={`${m}-${idx}`}
-                      className="rounded-md border border-violet-700/60 bg-brand-soft/60 px-2.5 py-1 font-mono text-xs text-brand"
+                      className="rounded-md border border-ring/60 bg-brand-soft/60 px-2.5 py-1 font-mono text-xs text-brand"
                     >
                       {m}
                     </span>

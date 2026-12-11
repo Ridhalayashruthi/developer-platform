@@ -195,7 +195,7 @@ export default function SignaturePad({
                 onClick={() => setInkColor(c.value)}
                 style={{ backgroundColor: c.value }}
                 className={`w-5 h-5 rounded-full border-2 transition ${
-                  inkColor === c.value ? "border-violet-400 scale-110" : "border-control-border"
+                  inkColor === c.value ? "border-ring scale-110" : "border-control-border"
                 }`}
               />
             ))}
@@ -204,7 +204,7 @@ export default function SignaturePad({
 
         <div className="p-5">
           {mode === "draw" ? (
-            <div className="bg-white border-2 border-dashed border-slate-400 rounded-xl overflow-hidden relative">
+            <div className="bg-paper border-2 border-dashed border-paper-line rounded-xl overflow-hidden relative">
               <canvas
                 ref={canvasRef}
                 width={500}
@@ -233,7 +233,7 @@ export default function SignaturePad({
                 placeholder="Type your full name..."
                 className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground"
               />
-              <div className="bg-white rounded-xl h-36 flex items-center justify-center px-4 overflow-hidden">
+              <div className="bg-paper rounded-xl h-36 flex items-center justify-center px-4 overflow-hidden">
                 <span
                   style={{
                     color: inkColor,

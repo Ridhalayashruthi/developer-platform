@@ -89,3 +89,7 @@ Search matches the built-in bank and can find answered threads through the publi
 #### 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
+
+### Shared light and dark themes
+
+Edit the color values in [`src/app/theme.css`](src/app/theme.css) to update the site palette. Components use semantic Tailwind utilities such as `bg-card`, `text-foreground`, and `bg-primary`, instead of individual hex colors or palette shades. Add new color roles here rather than defining one-off page colors. PDF paper and ink, the sample color in the color picker, and the favicon are independent of the interface palette.

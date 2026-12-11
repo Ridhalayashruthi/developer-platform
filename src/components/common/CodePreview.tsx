@@ -61,9 +61,9 @@ export default function CodePreview() {
       {/* Window Header + Interactive Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-inset/70 px-4 py-3">
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-red-500/90" />
-          <div className="h-3 w-3 rounded-full bg-amber-400/90" />
-          <div className="h-3 w-3 rounded-full bg-emerald-500/90" />
+          <div className="h-3 w-3 rounded-full bg-danger" />
+          <div className="h-3 w-3 rounded-full bg-warning" />
+          <div className="h-3 w-3 rounded-full bg-success" />
         </div>
 
         <div className="flex items-center gap-1 rounded-lg bg-card p-1 text-xs">
@@ -156,7 +156,7 @@ export default function CodePreview() {
             <button
               type="button"
               onClick={() => handleCopy(sampleUuid)}
-              className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-control-border bg-card px-2.5 py-1.5 text-xs text-foreground hover:border-violet-500 transition"
+              className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-control-border bg-card px-2.5 py-1.5 text-xs text-foreground hover:border-ring transition"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5 text-success" />
@@ -192,7 +192,7 @@ export default function CodePreview() {
       {activeTab === "mindset" && (
         <div className="p-6 space-y-5">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-700/60 bg-brand-soft/50 px-3 py-1 text-xs text-brand">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-ring/60 bg-brand-soft/50 px-3 py-1 text-xs text-brand">
               <Sparkles className="w-3.5 h-3.5" />
               {currentMindset.focus}
             </span>
@@ -211,7 +211,7 @@ export default function CodePreview() {
               onClick={() =>
                 setMindsetIdx((prev) => (prev + 1) % DAILY_MINDSETS.length)
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-violet-500 px-3.5 py-2 text-xs font-medium text-foreground transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-ring px-3.5 py-2 text-xs font-medium text-foreground transition"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Next Developer Principle
