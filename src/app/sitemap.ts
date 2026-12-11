@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { EFFECT_GUIDE_PATH } from '@/features/coding-fixes/effectLoop';
 import fs from 'fs';
 import path from 'path';
 
@@ -62,5 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...mainPages, ...toolPages, ...interviewTopicPages];
+  const codingGuide = { url: BASE_URL + EFFECT_GUIDE_PATH, lastModified: '2026-12-11' };
+  return [...mainPages, codingGuide, ...toolPages, ...interviewTopicPages];
 }
