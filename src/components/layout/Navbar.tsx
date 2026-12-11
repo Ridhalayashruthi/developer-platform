@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Container from "@/components/common/Container";
 import Logo from "@/components/common/Logo";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -32,7 +33,7 @@ export default function Navbar() {
           mobileButton.current?.focus();
         }
       }}
-      className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090D16]/85 backdrop-blur-md"
+      className="sticky top-0 z-50 border-b border-border/80 bg-chrome/85 backdrop-blur-md"
     >
       <Container>
         <div className="flex h-16 items-center justify-between">
@@ -46,10 +47,10 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${
+                    className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                       isActive(item.href)
-                        ? "bg-violet-500/15 text-violet-200"
-                        : "text-slate-300 hover:bg-slate-900 hover:text-white"
+                        ? "bg-violet-500/15 text-brand"
+                        : "text-subtle hover:bg-card hover:text-foreground"
                     }`}
                   >
                     {item.name}
@@ -59,18 +60,21 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            ref={mobileButton}
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-site-navigation"
-            className="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 min-h-11 min-w-11 p-2 text-slate-300 hover:border-violet-500 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
-          >
-            {mobileOpen ? <X aria-hidden="true" className="w-5 h-5" /> : <Menu aria-hidden="true" className="w-5 h-5" />}
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              ref={mobileButton}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-site-navigation"
+              className="md:hidden inline-flex items-center justify-center rounded-lg border border-border bg-card/80 min-h-11 min-w-11 p-2 text-subtle hover:border-violet-500 hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {mobileOpen ? <X aria-hidden="true" className="w-5 h-5" /> : <Menu aria-hidden="true" className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer */}
@@ -78,7 +82,7 @@ export default function Navbar() {
           id="mobile-site-navigation"
           aria-label="Mobile Navigation"
           hidden={!mobileOpen}
-          className="md:hidden border-t border-slate-800 py-4 space-y-2"
+          className="md:hidden border-t border-border py-4 space-y-2"
         >
           {navItems.map((item) => (
             <Link
@@ -86,10 +90,10 @@ export default function Navbar() {
               href={item.href}
               onClick={() => setMobileOpen(false)}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${
+              className={`flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                 isActive(item.href)
-                  ? "bg-violet-950/60 text-violet-300 border border-violet-700/50"
-                  : "text-slate-300 hover:bg-slate-900 hover:text-white"
+                  ? "bg-brand-soft/60 text-brand border border-violet-700/50"
+                  : "text-subtle hover:bg-card hover:text-foreground"
               }`}
             >
               {item.name}

@@ -55,17 +55,17 @@ export default function UuidGeneratorPage() {
             <h1 className="text-3xl font-bold tracking-tight">
               UUID v4 Generator
             </h1>
-            <p className="text-slate-400 mt-2">
+            <p className="text-muted-foreground mt-2">
               Generate cryptographically secure version 4 Universally Unique
               Identifiers (UUIDs) locally in your browser.
             </p>
           </div>
 
           {/* Controls */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-6">
+          <div className="rounded-xl border border-border bg-card/60 p-6 space-y-6">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
-                <label className="text-sm text-slate-300">Quantity:</label>
+                <label className="text-sm text-subtle">Quantity:</label>
                 <input
                   type="number"
                   min={1}
@@ -76,11 +76,11 @@ export default function UuidGeneratorPage() {
                     setCount(val);
                     generateUuids(val, uppercase, noHyphens);
                   }}
-                  className="w-20 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                  className="w-20 rounded-lg border border-control-border bg-inset px-3 py-1.5 text-sm text-foreground"
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-sm text-subtle cursor-pointer">
                 <input
                   type="checkbox"
                   checked={uppercase}
@@ -93,7 +93,7 @@ export default function UuidGeneratorPage() {
                 Uppercase
               </label>
 
-              <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-sm text-subtle cursor-pointer">
                 <input
                   type="checkbox"
                   checked={noHyphens}
@@ -109,17 +109,17 @@ export default function UuidGeneratorPage() {
               <div className="ml-auto flex items-center gap-2">
                 <button
                   onClick={() => generateUuids()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 px-4 py-2 text-sm font-medium text-white transition"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary hover:bg-primary-hover px-4 py-2 text-sm font-medium text-primary-foreground transition"
                 >
                   <RefreshCw className="w-4 h-4" />
                   Regenerate
                 </button>
                 <button
                   onClick={() => copyText(uuids.join("\n"), "all")}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-control-border hover:bg-secondary px-4 py-2 text-sm font-medium text-foreground transition"
                 >
                   {copiedIndex === "all" ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
+                    <Check className="w-4 h-4 text-success" />
                   ) : (
                     <Copy className="w-4 h-4" />
                   )}
@@ -133,16 +133,16 @@ export default function UuidGeneratorPage() {
               {uuids.map((id, idx) => (
                 <div
                   key={`${id}-${idx}`}
-                  className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 px-4 py-2.5 font-mono text-sm text-violet-300"
+                  className="flex items-center justify-between rounded-lg border border-border bg-inset px-4 py-2.5 font-mono text-sm text-brand"
                 >
                   <span>{id}</span>
                   <button
                     onClick={() => copyText(id, idx)}
-                    className="text-slate-400 hover:text-white p-1"
+                    className="text-muted-foreground hover:text-foreground p-1"
                     title="Copy UUID"
                   >
                     {copiedIndex === idx ? (
-                      <Check className="w-4 h-4 text-emerald-400" />
+                      <Check className="w-4 h-4 text-success" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -153,8 +153,8 @@ export default function UuidGeneratorPage() {
           </div>
 
           {/* SEO Educational Guide */}
-          <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-6 space-y-3 text-sm text-slate-400 leading-relaxed">
-            <h2 className="text-lg font-semibold text-white">
+          <section className="rounded-xl border border-border bg-card/40 p-6 space-y-3 text-sm text-muted-foreground leading-relaxed">
+            <h2 className="text-lg font-semibold text-foreground">
               What is a UUID v4 and When Should You Use It?
             </h2>
             <p>
@@ -167,7 +167,7 @@ export default function UuidGeneratorPage() {
             </p>
             <p>
               This generator uses the Web Crypto API (
-              <code className="text-violet-300">crypto.randomUUID()</code>) so
+              <code className="text-brand">crypto.randomUUID()</code>) so
               every identifier is generated locally in your browser without
               network latency or logging.
             </p>

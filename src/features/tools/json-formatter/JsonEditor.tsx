@@ -14,7 +14,7 @@ export default function JsonEditor({
       value={input}
       onChange={(e) => setInput(e.target.value)}
       placeholder="Paste your JSON here..."
-      className="h-[500px] w-full rounded-xl border border-slate-700 bg-slate-900 p-5 font-mono text-sm outline-none"
+      className="h-[500px] w-full rounded-xl border border-control-border bg-card p-5 font-mono text-sm outline-none"
     />
   );
 }

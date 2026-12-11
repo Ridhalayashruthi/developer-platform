@@ -93,10 +93,10 @@ export default function CtcCalculatorPage() {
           <div className="flex items-center gap-3">
             <span className="text-4xl">💰</span>
             <div>
-              <h1 className="text-3xl font-bold text-white">
+              <h1 className="text-3xl font-bold text-foreground">
                 CTC to In-Hand Salary Calculator
               </h1>
-              <p className="text-sm text-slate-400 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 Estimate monthly take-home pay under India&apos;s New Tax
                 Regime (with ₹75,000 standard deduction, EPF, and Professional
                 Tax).
@@ -105,13 +105,13 @@ export default function CtcCalculatorPage() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <Card className="rounded-2xl border border-slate-700 bg-slate-900 p-6 space-y-5">
+            <Card className="rounded-2xl border border-control-border bg-card p-6 space-y-5">
               <div>
                 <div className="flex justify-between text-xs mb-1.5">
-                  <span className="text-slate-300 font-medium">
+                  <span className="text-subtle font-medium">
                     Annual CTC (₹)
                   </span>
-                  <span className="font-mono text-violet-400 font-semibold">
+                  <span className="font-mono text-brand font-semibold">
                     {formatINR(annualCtc)}
                   </span>
                 </div>
@@ -121,7 +121,7 @@ export default function CtcCalculatorPage() {
                   min={0}
                   value={annualCtc}
                   onChange={(e) => setAnnualCtc(Number(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-mono text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
                 />
                 <input
                   type="range"
@@ -136,10 +136,10 @@ export default function CtcCalculatorPage() {
 
               <div>
                 <div className="flex justify-between text-xs mb-1.5">
-                  <span className="text-slate-300 font-medium">
+                  <span className="text-subtle font-medium">
                     Basic Salary (% of Fixed CTC)
                   </span>
-                  <span className="font-mono text-violet-400">
+                  <span className="font-mono text-brand">
                     {basicPercent}%
                   </span>
                 </div>
@@ -154,7 +154,7 @@ export default function CtcCalculatorPage() {
               </div>
 
               <div>
-                <span className="text-xs text-slate-300 font-medium block mb-2">
+                <span className="text-xs text-subtle font-medium block mb-2">
                   EPF Deduction Rule
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -163,8 +163,8 @@ export default function CtcCalculatorPage() {
                     onClick={() => setPfMode("capped")}
                     className={`rounded-xl border px-3 py-2 font-medium transition ${
                       pfMode === "capped"
-                        ? "border-violet-500 bg-violet-600/20 text-white"
-                        : "border-slate-700 bg-slate-950 text-slate-400"
+                        ? "border-violet-500 bg-violet-600/20 text-foreground"
+                        : "border-control-border bg-inset text-muted-foreground"
                     }`}
                   >
                     Capped (₹1,800/mo)
@@ -174,8 +174,8 @@ export default function CtcCalculatorPage() {
                     onClick={() => setPfMode("full")}
                     className={`rounded-xl border px-3 py-2 font-medium transition ${
                       pfMode === "full"
-                        ? "border-violet-500 bg-violet-600/20 text-white"
-                        : "border-slate-700 bg-slate-950 text-slate-400"
+                        ? "border-violet-500 bg-violet-600/20 text-foreground"
+                        : "border-control-border bg-inset text-muted-foreground"
                     }`}
                   >
                     12% of Basic
@@ -185,7 +185,7 @@ export default function CtcCalculatorPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1">
+                  <label className="text-xs text-subtle block mb-1">
                     Annual Variable / Bonus (₹)
                   </label>
                   <input
@@ -196,11 +196,11 @@ export default function CtcCalculatorPage() {
                     onChange={(e) =>
                       setBonusAnnual(Number(e.target.value) || 0)
                     }
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-violet-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1">
+                  <label className="text-xs text-subtle block mb-1">
                     Monthly Prof. Tax (₹)
                   </label>
                   <input
@@ -211,62 +211,62 @@ export default function CtcCalculatorPage() {
                     onChange={(e) =>
                       setProfTaxMonthly(Number(e.target.value) || 0)
                     }
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-xs text-foreground focus:border-violet-500 focus:outline-none"
                   />
                 </div>
               </div>
             </Card>
 
-            <Card className="rounded-2xl border border-slate-700 bg-slate-900 p-6 flex flex-col justify-between">
+            <Card className="rounded-2xl border border-control-border bg-card p-6 flex flex-col justify-between">
               <div>
-                <div className="rounded-2xl border border-violet-500/40 bg-violet-950/20 p-5">
-                  <p className="text-xs uppercase tracking-wider text-violet-300">
+                <div className="rounded-2xl border border-violet-500/40 bg-brand-soft/20 p-5">
+                  <p className="text-xs uppercase tracking-wider text-brand">
                     Estimated Monthly In-Hand
                   </p>
-                  <p className="mt-1 text-3xl font-bold font-mono text-white">
+                  <p className="mt-1 text-3xl font-bold font-mono text-foreground">
                     {formatINR(breakdown.monthlyInHand)}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Annual Net Take-Home: {formatINR(breakdown.annualInHand)}
                   </p>
                 </div>
 
                 <div className="mt-5 space-y-2.5 text-xs">
-                  <div className="flex justify-between py-2 border-b border-slate-800">
-                    <span className="text-slate-400">Gross Annual Salary</span>
-                    <span className="font-mono text-slate-200">
+                  <div className="flex justify-between py-2 border-b border-border">
+                    <span className="text-muted-foreground">Gross Annual Salary</span>
+                    <span className="font-mono text-foreground">
                       {formatINR(breakdown.grossSalaryAnnual)}
                     </span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-slate-800">
-                    <span className="text-slate-400">
+                  <div className="flex justify-between py-2 border-b border-border">
+                    <span className="text-muted-foreground">
                       Employer + Employee EPF
                     </span>
-                    <span className="font-mono text-amber-400">
+                    <span className="font-mono text-warning">
                       -{" "}
                       {formatINR(
                         breakdown.employerPfAnnual + breakdown.employeePfAnnual
                       )}
                     </span>
                   </div>
-                  <div className="flex justify-between py-2 border-b border-slate-800">
-                    <span className="text-slate-400">
+                  <div className="flex justify-between py-2 border-b border-border">
+                    <span className="text-muted-foreground">
                       Income Tax (New Regime + 4% Cess)
                     </span>
-                    <span className="font-mono text-rose-400">
+                    <span className="font-mono text-danger">
                       - {formatINR(breakdown.annualTax)}
                     </span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-slate-400">Professional Tax</span>
-                    <span className="font-mono text-rose-400">
+                    <span className="text-muted-foreground">Professional Tax</span>
+                    <span className="font-mono text-danger">
                       - {formatINR(breakdown.annualProfTax)}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-6 text-[11px] text-slate-500">
+              <p className="mt-6 text-[11px] text-muted-foreground">
                 * Assumes New Tax Regime with ₹75,000 standard deduction and
                 Section 87A rebate up to ₹12L taxable income. Actual payslip
                 components may vary by employer.

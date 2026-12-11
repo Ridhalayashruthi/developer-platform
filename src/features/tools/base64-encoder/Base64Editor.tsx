@@ -12,7 +12,7 @@ interface Base64EditorProps {
         value={input}
         onChange={(e) => setInput(e.target.value)}
         placeholder="Enter text or Base64..."
-        className="h-[500px] w-full rounded-xl border border-slate-700 bg-slate-900 p-5 outline-none"
+        className="h-[500px] w-full rounded-xl border border-control-border bg-card p-5 outline-none"
       />
     );
   }

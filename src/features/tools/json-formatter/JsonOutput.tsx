@@ -14,19 +14,19 @@ export default function JsonOutput({ input, output, error }: JsonOutputProps) {
   const [copied, setCopied] = useState(false);
 
   return (
-    <div className='h-[500px] rounded-xl border border-slate-700 bg-slate-900 p-5 flex flex-col'>
+    <div className='h-[500px] rounded-xl border border-control-border bg-card p-5 flex flex-col'>
       <div className='mb-3 flex items-center justify-between'>
-        <h3 className='text-sm font-medium text-slate-300'>Formatted JSON</h3>
+        <h3 className='text-sm font-medium text-subtle'>Formatted JSON</h3>
 
         {error && error ? (
-          <span className='rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-red-400'>
+          <span className='rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-danger'>
             ✕ Invalid JSON
           </span>
         ) : (
           input &&
           output && (
             <div className='flex items-center gap-2'>
-              <span className='rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400'>
+              <span className='rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-success'>
                 ✓ Valid JSON
               </span>
 
@@ -40,12 +40,12 @@ export default function JsonOutput({ input, output, error }: JsonOutputProps) {
 
                   setTimeout(() => setCopied(false), 2000);
                 }}
-                className='rounded-md p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-50'
+                className='rounded-md p-2 text-muted-foreground transition hover:bg-secondary hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50'
                 aria-label='Copy formatted JSON'
                 title='Copy formatted JSON'
               >
                 {copied ? (
-                  <Check className='h-4 w-4 text-green-500' />
+                  <Check className='h-4 w-4 text-success' />
                 ) : (
                   <Copy className='h-4 w-4' />
                 )}
@@ -55,7 +55,7 @@ export default function JsonOutput({ input, output, error }: JsonOutputProps) {
         )}
       </div>
 
-      <div className='mb-3 border-b border-slate-700' />
+      <div className='mb-3 border-b border-control-border' />
       <div className='flex-1 overflow-auto'>
         <div className='flex'>
           {output && <LineNumbers text={output} />}
@@ -72,7 +72,7 @@ export default function JsonOutput({ input, output, error }: JsonOutputProps) {
 
       {/* FIXED */}
       {output && (
-        <div className='mt-4 border-t border-slate-700 pt-3'>
+        <div className='mt-4 border-t border-control-border pt-3'>
           <JsonStats json={output} />
         </div>
       )}

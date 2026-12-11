@@ -4,6 +4,7 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { themeInitScript } from '@/lib/theme';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -55,8 +56,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className='min-h-screen flex flex-col bg-background text-foreground'>
-        <a href='#main-content' className='sr-only z-[60] rounded-lg bg-slate-900 px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3'>
+        <a href='#main-content' className='sr-only z-[60] rounded-lg bg-card px-4 py-3 text-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3'>
           Skip to content
         </a>
         <Navbar />

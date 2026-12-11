@@ -31,35 +31,35 @@ const resources = [
 
 export default function LatestResources() {
   return (
-    <section className="py-24 border-t border-slate-800/70">
+    <section className="py-24 border-t border-border/70">
       <div className="mx-auto max-w-7xl px-6">
-        <h2 className="text-4xl font-bold text-white">Latest Resources</h2>
+        <h2 className="text-4xl font-bold text-foreground">Latest Resources</h2>
 
-        <p className="mt-4 text-slate-400">
+        <p className="mt-4 text-muted-foreground">
           Fresh guides, interactive tracks, and AI workflows to help developers ship faster.
         </p>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {resources.map((item) => (
             <Link key={item.title} href={item.href} className="group block">
-              <Card className="h-full rounded-2xl border-slate-800 bg-[#111827]/85 p-6 flex flex-col justify-between hover:border-violet-500/70 transition">
+              <Card className="h-full rounded-2xl border-border bg-card/85 p-6 flex flex-col justify-between hover:border-violet-500/70 transition">
                 <div>
                   <div className="text-4xl">{item.icon}</div>
 
-                  <p className="mt-5 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+                  <p className="mt-5 text-info text-xs font-semibold uppercase tracking-wider">
                     {item.category}
                   </p>
 
-                  <h3 className="mt-2 text-xl font-semibold text-white group-hover:text-violet-300 transition">
+                  <h3 className="mt-2 text-xl font-semibold text-foreground group-hover:text-brand transition">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-400 group-hover:text-violet-300">
+                <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-brand group-hover:text-brand">
                   Explore Guide
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </div>

@@ -15,16 +15,16 @@ export default function PdfSignerPage() {
       <Container>
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="space-y-3">
-            <div className="text-xs text-slate-400">
-              <Link href="/tools" className="hover:text-violet-400">
+            <div className="text-xs text-muted-foreground">
+              <Link href="/tools" className="hover:text-brand">
                 Tools
               </Link>{" "}
-              / <span className="text-slate-200">DevDocuSign (PDF Signer)</span>
+              / <span className="text-foreground">DevDocuSign (PDF Signer)</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white">
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
               DevDocuSign — Client-Side PDF Signer
             </h1>
-            <p className="text-slate-400 max-w-3xl leading-relaxed">
+            <p className="text-muted-foreground max-w-3xl leading-relaxed">
               Draw or type a crisp signature, position and resize it across any
               page of your PDF, add an optional date stamp, and export a clean,
               watermark-free PDF—without ever uploading documents to a server.

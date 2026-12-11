@@ -11,10 +11,10 @@ export default function Base64Output({
   mode,
 }: Base64OutputProps) {
   return (
-    <div className='h-[500px] rounded-xl border border-slate-700 bg-slate-900 p-5 flex flex-col'>
+    <div className='h-[500px] rounded-xl border border-control-border bg-card p-5 flex flex-col'>
       <div className='flex-1 overflow-auto'>
         {error ? (
-          <p className='text-red-400'>{error}</p>
+          <p className='text-danger'>{error}</p>
         ) : (
           <pre className='whitespace-pre-wrap break-words font-mono'>
             {output || 'Encoded / Decoded output will appear here...'}
@@ -23,7 +23,7 @@ export default function Base64Output({
       </div>
 
       {output && (
-        <div className='mt-4 border-t border-slate-700 pt-3'>
+        <div className='mt-4 border-t border-control-border pt-3'>
           <Base64Stats text={output} mode={mode} />
         </div>
       )}

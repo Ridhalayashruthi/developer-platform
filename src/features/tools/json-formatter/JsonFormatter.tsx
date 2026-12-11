@@ -17,7 +17,7 @@ export default function JsonFormatter() {
       <Container>
         <h1 className='text-4xl font-bold'>JSON Formatter</h1>
 
-        <p className='mt-3 text-slate-400'>
+        <p className='mt-3 text-muted-foreground'>
           Validate, beautify and format JSON instantly.
         </p>
         <JsonToolbar

@@ -174,15 +174,15 @@ export default function PdfWorkspace({
   };
 
   return (
-    <div className='flex-1 flex flex-col bg-slate-950/80'>
+    <div className='flex-1 flex flex-col bg-inset/80'>
       {/* Page Navigation Sub-bar */}
-      <div className='bg-slate-900 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300'>
+      <div className='bg-card border-b border-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-subtle'>
         <div className='flex items-center gap-2'>
           <button
             type='button'
             disabled={currentPage <= 1}
             onClick={() => changePage(-1)}
-            className='p-1 rounded hover:bg-slate-800 disabled:opacity-40'
+            className='p-1 rounded hover:bg-secondary disabled:opacity-40'
           >
             <ChevronLeft className='w-4 h-4' />
           </button>
@@ -193,20 +193,20 @@ export default function PdfWorkspace({
             type='button'
             disabled={currentPage >= numPages}
             onClick={() => changePage(1)}
-            className='p-1 rounded hover:bg-slate-800 disabled:opacity-40'
+            className='p-1 rounded hover:bg-secondary disabled:opacity-40'
           >
             <ChevronRight className='w-4 h-4' />
           </button>
         </div>
 
         {signatureUrl ? (
-          <span className='text-violet-300 font-medium'>
+          <span className='text-brand font-medium'>
             {isSelected
               ? 'Drag to move • Click outside signature to preview clean look'
               : 'Click signature anytime to resize or reposition'}
           </span>
         ) : (
-          <span className='text-slate-400'>
+          <span className='text-muted-foreground'>
             Click &ldquo;Create Signature&rdquo; above to place your stamp
           </span>
         )}
@@ -243,13 +243,13 @@ export default function PdfWorkspace({
               }`}
             >
               {isSelected && (
-                <div className='absolute -top-8 left-0 bg-slate-900 text-white text-[10px] font-medium px-2 py-1 rounded-md flex items-center gap-1.5 shadow-md whitespace-nowrap z-10 border border-slate-700'>
-                  <Move className='w-3 h-3 text-violet-400' />
+                <div className='absolute -top-8 left-0 bg-card text-foreground text-[10px] font-medium px-2 py-1 rounded-md flex items-center gap-1.5 shadow-md whitespace-nowrap z-10 border border-control-border'>
+                  <Move className='w-3 h-3 text-brand' />
                   <button
                     type='button'
                     onClick={() => adjustSize(-0.04)}
                     title='Shrink signature'
-                    className='hover:bg-slate-700 p-0.5 rounded'
+                    className='hover:bg-muted p-0.5 rounded'
                   >
                     <ZoomOut className='w-3.5 h-3.5' />
                   </button>
@@ -257,11 +257,11 @@ export default function PdfWorkspace({
                     type='button'
                     onClick={() => adjustSize(0.04)}
                     title='Enlarge signature'
-                    className='hover:bg-slate-700 p-0.5 rounded'
+                    className='hover:bg-muted p-0.5 rounded'
                   >
                     <ZoomIn className='w-3.5 h-3.5' />
                   </button>
-                  <span className='text-slate-600'>|</span>
+                  <span className='text-muted-foreground'>|</span>
                   <button
                     type='button'
                     onClick={() =>
@@ -272,8 +272,8 @@ export default function PdfWorkspace({
                     }
                     className={`flex items-center gap-1 px-1.5 py-0.5 rounded transition-colors ${
                       placement.includeDate
-                        ? 'bg-violet-600 text-white'
-                        : 'hover:bg-slate-700 text-slate-300'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'hover:bg-muted text-subtle'
                     }`}
                   >
                     <Calendar className='w-3 h-3' />

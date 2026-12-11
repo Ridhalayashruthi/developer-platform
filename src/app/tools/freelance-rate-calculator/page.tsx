@@ -55,17 +55,17 @@ export default function FreelanceRateCalculatorPage() {
             <div className="flex items-center gap-3">
               <span className="text-4xl">💼</span>
               <div>
-                <h1 className="text-3xl font-bold text-white">
+                <h1 className="text-3xl font-bold text-foreground">
                   Freelance Developer Rate Calculator
                 </h1>
-                <p className="text-sm text-slate-400 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   Calculate your minimum sustainable hourly, daily, and monthly
                   retainer rates after taxes, software expenses, and time off.
                 </p>
               </div>
             </div>
 
-            <div className="flex rounded-xl border border-slate-700 bg-slate-900 p-1 text-xs">
+            <div className="flex rounded-xl border border-control-border bg-card p-1 text-xs">
               {(["USD", "EUR", "INR"] as const).map((curr) => (
                 <button
                   key={curr}
@@ -81,8 +81,8 @@ export default function FreelanceRateCalculatorPage() {
                   }}
                   className={`rounded-lg px-3 py-1.5 font-medium transition ${
                     currency === curr
-                      ? "bg-violet-600 text-white"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {curr}
@@ -92,9 +92,9 @@ export default function FreelanceRateCalculatorPage() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <Card className="rounded-2xl border border-slate-700 bg-slate-900 p-6 space-y-4">
+            <Card className="rounded-2xl border border-control-border bg-card p-6 space-y-4">
               <div>
-                <label className="text-xs text-slate-300 font-medium block mb-1">
+                <label className="text-xs text-subtle font-medium block mb-1">
                   Desired Net Annual Take-Home ({currency})
                 </label>
                 <input
@@ -105,12 +105,12 @@ export default function FreelanceRateCalculatorPage() {
                   onChange={(e) =>
                     setTargetIncome(Number(e.target.value) || 0)
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-mono text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-slate-300 font-medium block mb-1">
+                <label className="text-xs text-subtle font-medium block mb-1">
                   Annual Business &amp; Hardware Expenses ({currency})
                 </label>
                 <input
@@ -121,16 +121,16 @@ export default function FreelanceRateCalculatorPage() {
                   onChange={(e) =>
                     setAnnualExpenses(Number(e.target.value) || 0)
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-mono text-sm text-white focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-300 font-medium">
+                  <span className="text-subtle font-medium">
                     Estimated Tax Buffer (%)
                   </span>
-                  <span className="font-mono text-violet-400">{taxRate}%</span>
+                  <span className="font-mono text-brand">{taxRate}%</span>
                 </div>
                 <input
                   type="range"
@@ -144,7 +144,7 @@ export default function FreelanceRateCalculatorPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1">
+                  <label className="text-xs text-subtle block mb-1">
                     Billable Hours / Week
                   </label>
                   <input
@@ -155,11 +155,11 @@ export default function FreelanceRateCalculatorPage() {
                     onChange={(e) =>
                       setBillableHoursPerWeek(Number(e.target.value) || 1)
                     }
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1">
+                  <label className="text-xs text-subtle block mb-1">
                     Time Off (Weeks / Year)
                   </label>
                   <input
@@ -170,64 +170,64 @@ export default function FreelanceRateCalculatorPage() {
                     onChange={(e) =>
                       setVacationWeeks(Number(e.target.value) || 0)
                     }
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-white focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-xl border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground focus:border-violet-500 focus:outline-none"
                   />
                 </div>
               </div>
             </Card>
 
-            <Card className="rounded-2xl border border-slate-700 bg-slate-900 p-6 flex flex-col justify-between">
+            <Card className="rounded-2xl border border-control-border bg-card p-6 flex flex-col justify-between">
               <div>
-                <div className="rounded-2xl border border-violet-500/40 bg-violet-950/20 p-5">
-                  <p className="text-xs uppercase tracking-wider text-violet-300">
+                <div className="rounded-2xl border border-violet-500/40 bg-brand-soft/20 p-5">
+                  <p className="text-xs uppercase tracking-wider text-brand">
                     Recommended Minimum Hourly Rate
                   </p>
-                  <p className="mt-1 text-3xl font-bold font-mono text-white">
+                  <p className="mt-1 text-3xl font-bold font-mono text-foreground">
                     {fmt(metrics.hourlyRate)}{" "}
-                    <span className="text-sm font-normal text-slate-400">
+                    <span className="text-sm font-normal text-muted-foreground">
                       / hr
                     </span>
                   </p>
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-                    <span className="text-slate-400 block">
+                  <div className="rounded-xl border border-border bg-inset p-3.5">
+                    <span className="text-muted-foreground block">
                       Day Rate (8 hrs)
                     </span>
-                    <span className="mt-1 block font-mono text-base font-semibold text-white">
+                    <span className="mt-1 block font-mono text-base font-semibold text-foreground">
                       {fmt(metrics.dailyRate)}
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-                    <span className="text-slate-400 block">Weekly Target</span>
-                    <span className="mt-1 block font-mono text-base font-semibold text-white">
+                  <div className="rounded-xl border border-border bg-inset p-3.5">
+                    <span className="text-muted-foreground block">Weekly Target</span>
+                    <span className="mt-1 block font-mono text-base font-semibold text-foreground">
                       {fmt(metrics.weeklyRate)}
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-                    <span className="text-slate-400 block">
+                  <div className="rounded-xl border border-border bg-inset p-3.5">
+                    <span className="text-muted-foreground block">
                       Monthly Retainer
                     </span>
-                    <span className="mt-1 block font-mono text-base font-semibold text-emerald-400">
+                    <span className="mt-1 block font-mono text-base font-semibold text-success">
                       {fmt(metrics.monthlyRetainer)}
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-                    <span className="text-slate-400 block">
+                  <div className="rounded-xl border border-border bg-inset p-3.5">
+                    <span className="text-muted-foreground block">
                       Gross Annual Target
                     </span>
-                    <span className="mt-1 block font-mono text-base font-semibold text-white">
+                    <span className="mt-1 block font-mono text-base font-semibold text-foreground">
                       {fmt(metrics.grossNeeded)}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-6 text-[11px] text-slate-500">
+              <p className="mt-6 text-[11px] text-muted-foreground">
                 Calculated across {metrics.workingWeeks} working weeks (
                 {metrics.totalBillableHours.toLocaleString()} billable hours/year).
               </p>
