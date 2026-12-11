@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Container from '@/components/common/Container';
 import ToolIcon from '@/components/tools/ToolIcon';
 
@@ -22,8 +21,7 @@ export default function ConversionToolPage({ title, description, href, children,
     <Container>
       <div className="mx-auto max-w-5xl space-y-6 py-8 sm:py-12">
         <header>
-          <Link href="/tools" className="text-sm font-medium text-brand underline-offset-4 hover:underline">All tools</Link>
-          <div className="mt-3 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <ToolIcon href={href} />
             <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h1>
           </div>

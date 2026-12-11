@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Container from "@/components/common/Container";
 import PdfSignerClientWrapper from "@/features/tools/pdf-signer/PdfSignerClientWrapper";
 
@@ -15,12 +14,6 @@ export default function PdfSignerPage() {
       <Container>
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="space-y-3">
-            <div className="text-xs text-muted-foreground">
-              <Link href="/tools" className="hover:text-brand">
-                Tools
-              </Link>{" "}
-              / <span className="text-foreground">DevDocuSign (PDF Signer)</span>
-            </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
               Sign a PDF Online Without Uploading
             </h1>

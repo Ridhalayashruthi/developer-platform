@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Container from '@/components/common/Container';
 import ToolIcon from '@/components/tools/ToolIcon';
 import SubnetCalculator from '@/features/tools/subnet-calculator/SubnetCalculator';
-import Link from 'next/link';
 
 const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://devtoolkit-hub.vercel.app';
 const url = site + '/tools/subnet-calculator';
@@ -31,8 +30,7 @@ export default function SubnetCalculatorPage() {
     <Container>
       <div className="mx-auto max-w-5xl space-y-6 py-8 sm:py-12">
         <div>
-          <Link href="/tools" className="text-sm font-medium text-brand underline-offset-4 hover:underline">All tools</Link>
-          <div className="mt-3 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <ToolIcon href="/tools/subnet-calculator" />
             <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">IPv4 Subnet Calculator</h1>
           </div>
