@@ -32,6 +32,7 @@ const PANEL = 'rounded-2xl border border-border bg-card/70';
 const FIELD = 'min-h-11 w-full rounded-xl border border-control-border bg-inset px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring';
 const SECONDARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-control-border bg-inset/60 px-3 py-2 text-sm font-medium text-foreground hover:border-control-border hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50';
 const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50';
+const TOPIC_BUTTON = 'inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl border border-control-border bg-card px-3 py-2 text-sm font-medium leading-5 text-foreground transition-colors hover:bg-secondary aria-pressed:border-ring aria-pressed:bg-brand-soft aria-pressed:text-brand';
 
 function DifficultySelect({ id, value, onChange, disabled }: { id: string; value: Difficulty; onChange: (difficulty: Difficulty) => void; disabled?: boolean }) {
   return <div className="space-y-1.5">
@@ -251,7 +252,7 @@ export default function InterviewPreparation() {
             <legend className="mb-2 text-sm font-semibold text-foreground">{group.label}</legend>
             <div className="flex flex-wrap gap-2">
               {group.topics.map((item) => (
-                <button key={item} type="button" className={mode === 'bank' && topic === item ? PRIMARY : SECONDARY} aria-pressed={mode === 'bank' && topic === item}
+                <button key={item} type="button" className={TOPIC_BUTTON} aria-pressed={mode === 'bank' && topic === item}
                   onClick={() => { setBankSearch(''); setBankLevel('All'); setTopic(item); setMode('bank'); }}>
                   {item}
                 </button>
