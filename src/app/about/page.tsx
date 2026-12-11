@@ -1,43 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Braces, Map, MessagesSquare } from 'lucide-react';
+import SiteInfoPage, { detailHeading, infoCard, infoLink } from '@/components/site-info/SiteInfoPage';
 
 export const metadata: Metadata = {
-  title: "About Us | DevToolkit Hub",
-  description: "Learn about DevToolkit Hub and our free client-side developer utilities.",
+  title: 'About Us',
+  description: 'Meet the developer behind DevToolkit Hub and see how its browser tools, interview practice, and learning roadmaps work.',
 };
+
+const entryPoints = [
+  { href: '/tools', title: 'Solve a quick task', link: 'Browse all tools', description: 'Format JSON, sign a PDF, or check an IPv4 subnet without sending your tool input to the server.', Icon: Braces },
+  { href: '/interview', title: 'Practise for an interview', link: 'Open Interview Practice', description: 'Explore the question bank, reveal worked answers, and find related community discussions by topic.', Icon: MessagesSquare },
+  { href: '/roadmaps', title: 'Plan what to learn next', link: 'Explore Roadmaps', description: 'Follow a track, mark milestones, and export a backup of your progress when you need it.', Icon: Map },
+];
 
 export default function AboutPage() {
   return (
-    <main className="max-w-3xl mx-auto px-4 py-12 space-y-6">
-      <h1 className="text-3xl font-bold">About DevToolkit Hub</h1>
-      <p>
-        <strong>DevToolkit Hub</strong> is a free, browser-based suite of fast, privacy-focused
-        utilities built specifically for software engineers, web developers, and computer science
-        students.
-      </p>
-
-      <h2 className="text-2xl font-semibold">Why We Built DevToolkit Hub</h2>
-      <p>
-        During everyday frontend and full-stack development, engineers constantly need quick
-        utilities to format JSON payloads, encode or decode Base64 and URL strings, test regular
-        expressions, and inspect tokens. DevToolkit Hub was created by{" "}
-        <strong>Ridhalayasruthi Lakshmanan</strong>, a Frontend &amp; Full-Stack Software Engineer
-        with over four years of enterprise experience building React and TypeScript applications.
-      </p>
-
-      <h2 className="text-2xl font-semibold">What Makes Our Tools Different</h2>
-      <ul className="list-disc pl-6 space-y-2">
-        <li>
-          <strong>Client-Side Speed &amp; Privacy:</strong> Tools run directly in your browser
-          without storing your input on backend databases.
-        </li>
-        <li>
-          <strong>Built for Modern Workflows:</strong> Clean, responsive interface designed for
-          both desktop and mobile checks.
-        </li>
-        <li>
-          <strong>Completely Free:</strong> Accessible worldwide without paywalls or sign-ups.
-        </li>
-      </ul>
-    </main>
+    <SiteInfoPage current="/about" title="About DevToolkit Hub" intro="An independent project for developers who want a quick tool, a useful interview question, or a clear place to start learning.">
+      <section className={infoCard} aria-labelledby="why-hub">
+        <h2 id="why-hub" className={detailHeading}>Why I built it</h2>
+        <p className="mt-2">I’m <strong className="text-foreground">Ridhalayasruthi Lakshmanan</strong>, a frontend engineer with over four years of experience building web applications. I started DevToolkit Hub for the small jobs that interrupt a workday: making a messy API response readable, checking a regex, or signing a PDF without uploading it.</p>
+        <p className="mt-3">You can use the tools and learning features without an account. Browser utilities handle inputs on your device. Interview search is different: it sends your query to the site to find matches. The <Link href="/privacy-policy" className={infoLink}>Privacy Policy</Link> explains the difference.</p>
+      </section>
+      <section aria-labelledby="start-here">
+        <h2 id="start-here" className={detailHeading + ' mb-3'}>Start with what you need</h2>
+        <div className="grid gap-3 md:grid-cols-3">
+          {entryPoints.map(({ href, title, link, description, Icon }) => (
+            <div key={href} className={infoCard + ' flex flex-col'}>
+              <Icon aria-hidden="true" className="size-5 text-brand" />
+              <h3 className="mt-3 font-semibold text-foreground">{title}</h3>
+              <p className="mt-1 mb-3 text-sm">{description}</p>
+              <Link href={href} className={infoLink + ' mt-auto inline-flex min-h-11 items-center'}>{link}</Link>
+            </div>
+          ))}
+        </div>
+      </section>
+      <p className="text-sm">Something not working the way you expected? <Link href="/contact" className={infoLink}>Tell me about it</Link>.</p>
+    </SiteInfoPage>
   );
 }
