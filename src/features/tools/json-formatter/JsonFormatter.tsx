@@ -73,7 +73,7 @@ export default function JsonFormatter() {
         <textarea id="formatter-output" rows={12} value={output} readOnly spellCheck={false} className={editor} placeholder="Your result will appear here." />
         <p role="status" className="mt-2 text-sm text-subtle">{status || 'Formatting preserves number spelling and field names.'}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <CopyOutput key={output} value={output} compactFeedback />
+          <CopyOutput key={output} value={output} />
           <button type="button" disabled={!output} className={secondaryAction} onClick={() => downloadJSON(output)}>Download JSON</button>
         </div>
       </div>

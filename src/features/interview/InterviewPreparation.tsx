@@ -2,7 +2,8 @@
 
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, Loader2, Search, Shuffle } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Check, ChevronDown, Loader2, Search, Shuffle } from 'lucide-react';
+import CopyButton from '@/components/common/CopyButton';
 import { DIFFICULTIES, QUESTIONS, TOPICS, type QuestionItem } from './questions';
 
 import type { RelatedThread } from './relatedThreads';
@@ -35,13 +36,7 @@ function DifficultySelect({ id, value, onChange, disabled }: { id: string; value
 }
 
 function QuestionCard({ item, practiced, onPractice, onAdapt, busy }: { item: QuestionItem; practiced?: boolean; onPractice?: () => void; onAdapt: () => void; busy: boolean }) {
-  const [copyStatus, setCopyStatus] = useState('');
   const relatedTool = item.relatedTool && /^\/tools\/[a-z0-9-]+$/.test(item.relatedTool.href) ? item.relatedTool : null;
-  async function copyExample() {
-    if (!item.code) return;
-    try { await navigator.clipboard.writeText(item.code); setCopyStatus('Copied'); }
-    catch { setCopyStatus('Could not copy. You can select the code manually.'); }
-  }
   const detailClass = 'group rounded-xl border border-border bg-inset/60';
   const summaryClass = 'flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm font-medium text-brand [&::-webkit-details-marker]:hidden';
   return <article className={`${PANEL} min-w-0 p-4 sm:p-5`}>
@@ -58,8 +53,7 @@ function QuestionCard({ item, practiced, onPractice, onAdapt, busy }: { item: Qu
           {item.code && <div className="min-w-0 rounded-lg border border-border bg-inset">
             <div className="flex flex-wrap items-center gap-2 px-3 py-2">
               <span className="mr-auto text-xs font-medium text-subtle">Code example</span>
-              <button type="button" className={SECONDARY} onClick={() => void copyExample()}><Copy aria-hidden="true" className="size-3.5" /> Copy</button>
-              <span className="text-xs text-subtle" role="status">{copyStatus}</span>
+              <CopyButton className={SECONDARY} value={item.code} label='Copy' accessibleLabel='Copy code example' />
             </div>
             <pre className="overflow-x-auto border-t border-border p-3 text-xs leading-5 text-foreground"><code>{item.code}</code></pre>
           </div>}
@@ -86,7 +80,6 @@ export default function InterviewPreparation() {
   const [order, setOrder] = useState(QUESTIONS);
   const [mastered, setMastered] = useState<Record<string, boolean>>({});
   const [progressLoaded, setProgressLoaded] = useState(false);
-  const [shareStatus, setShareStatus] = useState('');
   const [prompt, setPrompt] = useState('');
   const [practiceLevel, setPracticeLevel] = useState<Difficulty>('All');
   const [visibleBank, setVisibleBank] = useState(8);
@@ -142,14 +135,13 @@ export default function InterviewPreparation() {
   }, [order, bankSearch, bankLevel, topic]);
   const practicedCount = QUESTIONS.filter((item) => mastered[item.id]).length;
 
-  async function shareBank() {
+  function bankShareUrl() {
     const url = new URL('/interview', window.location.origin);
     url.searchParams.set('mode', 'bank');
     if (bankSearch.trim()) url.searchParams.set('q', bankSearch.trim());
     if (bankLevel !== 'All') url.searchParams.set('d', bankLevel);
     if (topic !== 'All') url.searchParams.set('topic', topic);
-    try { await navigator.clipboard.writeText(url.toString()); setShareStatus('Bank link copied'); }
-    catch { setShareStatus('Could not copy the link'); }
+    return url.toString();
   }
   function shuffleBank() {
     const shuffled = [...order];
@@ -265,9 +257,8 @@ export default function InterviewPreparation() {
         <p className="text-sm text-subtle" role="status">{filtered.length} {filtered.length === 1 ? 'question' : 'questions'}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={SECONDARY} onClick={shuffleBank}><Shuffle aria-hidden="true" className="size-4" /> Shuffle</button>
-          <button type="button" className={SECONDARY} onClick={() => void shareBank()}>Share bank view</button>
-          {(bankSearch || topic !== 'All' || bankLevel !== 'All') && <button type="button" className={SECONDARY} onClick={() => { setBankSearch(''); setTopic('All'); setBankLevel('All'); setShareStatus(''); }}>Clear filters</button>}
-          <span className="self-center text-xs text-subtle" role="status">{shareStatus}</span>
+          <CopyButton key={JSON.stringify([bankSearch, bankLevel, topic])} className={SECONDARY} value={bankShareUrl} label='Share bank view' />
+          {(bankSearch || topic !== 'All' || bankLevel !== 'All') && <button type="button" className={SECONDARY} onClick={() => { setBankSearch(''); setTopic('All'); setBankLevel('All'); }}>Clear filters</button>}
         </div>
       </div>
       {filtered.length ? <div className="grid min-w-0 gap-3">{filtered.map((item) => <QuestionCard key={item.id} item={item} practiced={mastered[item.id]} onPractice={() => setMastered((previous) => ({ ...previous, [item.id]: !previous[item.id] }))} onAdapt={() => adaptQuestion(item)} busy={busy} />)}</div> : <p className={`${PANEL} p-6 text-sm text-subtle`}>No questions match these filters. Try fewer terms or switch to Custom practice.</p>}

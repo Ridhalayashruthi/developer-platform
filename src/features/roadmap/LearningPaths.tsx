@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Braces, Check, Download, ExternalLink, Map, Network, Server, Share2, Sparkles, Upload } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Braces, Check, Download, ExternalLink, Map, Network, Server, Sparkles, Upload } from 'lucide-react';
+import CopyButton from '@/components/common/CopyButton';
 import Container from '@/components/common/Container';
 import { MAX_BACKUP_BYTES, PATHS, STORAGE_KEY, readBackup, readProgress, type Progress, type RoadmapTrack } from './roadmaps';
 
@@ -77,17 +78,11 @@ export default function LearningPaths() {
     window.history.replaceState(window.history.state, '', '#' + id);
   }
 
-  async function copyProgress() {
+  function progressSummary() {
     const names = track.milestones.filter((_, index) => completed[`${track.id}-${index}`]).map((item) => '• ' + item.label);
     const url = new URL('/roadmaps', window.location.origin);
     url.hash = track.id;
-    const summary = [`${track.title}: ${done}/${track.milestones.length} milestones complete (${percent}%)`, ...names, url.toString()].join('\n');
-    try {
-      await navigator.clipboard.writeText(summary);
-      setNotice({ text: 'Progress summary copied.' });
-    } catch {
-      setNotice({ text: 'Could not access your clipboard. You can still export a backup.', error: true });
-    }
+    return [`${track.title}: ${done}/${track.milestones.length} milestones complete (${percent}%)`, ...names, url.toString()].join('\n');
   }
 
   function exportProgress() {
@@ -233,9 +228,7 @@ export default function LearningPaths() {
           <h2 id="roadmap-progress-controls" className="text-lg font-semibold">Manage progress</h2>
           <p className="mt-1 text-sm leading-6 text-subtle">Download a backup to use on another device. Importing combines completed milestones without removing any.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className={button} disabled={!ready} onClick={() => void copyProgress()}>
-              <Share2 aria-hidden="true" className="size-4 text-brand" /> Copy track summary
-            </button>
+            <CopyButton key={track.id + ':' + done} className={button} disabled={!ready} value={progressSummary} label='Copy track summary' />
             <button type="button" className={button} disabled={!ready} onClick={exportProgress}>
               <Download aria-hidden="true" className="size-4 text-brand" /> Export backup
             </button>

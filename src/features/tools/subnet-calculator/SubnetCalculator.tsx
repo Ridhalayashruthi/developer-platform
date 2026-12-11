@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Copy } from 'lucide-react';
+import CopyButton from '@/components/common/CopyButton';
 import { calculateSubnet, isInSubnet, parseIpv4 } from './ipv4';
 
 const samples = [
@@ -18,7 +18,6 @@ export default function SubnetCalculator() {
   const [address, setAddress] = useState('192.0.2.42');
   const [mask, setMask] = useState('27');
   const [comparison, setComparison] = useState('');
-  const [copyStatus, setCopyStatus] = useState('');
   const inline = address.includes('/');
   const { result, error } = calculateSubnet(address, mask);
   const number = parseIpv4(comparison);
@@ -34,16 +33,6 @@ export default function SubnetCalculator() {
     [result.prefix === 31 ? 'Usable endpoints' : result.prefix === 32 ? 'Single host address' : 'Usable host addresses', count(result.usable)],
   ] : [];
 
-  async function copyResults() {
-    if (!result) return;
-    try {
-      await navigator.clipboard.writeText(['Network: ' + result.cidr, ...rows.map(([label, value]) => label + ': ' + value)].join('\n'));
-      setCopyStatus('Results copied.');
-    } catch {
-      setCopyStatus('Could not copy. You can select the results to copy them.');
-    }
-  }
-
   return (
     <div className="space-y-4">
       <section aria-labelledby="subnet-input-heading" className="rounded-2xl border border-border bg-card p-4 sm:p-6">
@@ -53,14 +42,14 @@ export default function SubnetCalculator() {
             <label htmlFor="subnet-address" className="block text-sm font-medium">IP address or CIDR</label>
             <input id="subnet-address" className={inputClass} autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={40}
               aria-invalid={error?.field === 'address' || undefined} aria-describedby="subnet-address-hint"
-              value={address} onChange={(event) => { setAddress(event.target.value); setCopyStatus(''); }} />
+              value={address} onChange={(event) => { setAddress(event.target.value); }} />
             <p id="subnet-address-hint" className="text-xs leading-5 text-muted-foreground">For example: 192.0.2.42 or 192.0.2.42/27.</p>
           </div>
           <div className="min-w-0 space-y-1.5">
             <label htmlFor="subnet-mask" className="block text-sm font-medium">CIDR prefix or subnet mask</label>
             <input id="subnet-mask" className={inputClass} autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={25} disabled={inline}
               aria-invalid={error?.field === 'mask' || undefined} aria-describedby="subnet-mask-hint"
-              value={inline ? address.split('/')[1] || '' : mask} onChange={(event) => { setMask(event.target.value); setCopyStatus(''); }} />
+              value={inline ? address.split('/')[1] || '' : mask} onChange={(event) => { setMask(event.target.value); }} />
             <p id="subnet-mask-hint" className="text-xs leading-5 text-muted-foreground">{inline ? 'Using the prefix from the address field.' : 'For example: 27, /27, or 255.255.255.224.'}</p>
           </div>
         </div>
@@ -68,7 +57,7 @@ export default function SubnetCalculator() {
           <span className="text-sm font-medium text-subtle">Try an example:</span>
           {samples.map((sample) => (
             <button key={sample.mask} type="button" className={buttonClass}
-              onClick={() => { setAddress(sample.address); setMask(sample.mask); setComparison(''); setCopyStatus(''); }}>
+              onClick={() => { setAddress(sample.address); setMask(sample.mask); setComparison(''); }}>
               {sample.label}
             </button>
           ))}
@@ -82,7 +71,7 @@ export default function SubnetCalculator() {
               <h2 id="subnet-result-heading" className="text-sm font-semibold text-subtle">Resulting network</h2>
               <p className="mt-1 font-mono text-2xl font-semibold text-brand sm:text-3xl" data-testid="subnet-cidr">{result.cidr}</p>
             </div>
-            <button type="button" className={buttonClass} onClick={() => void copyResults()}><Copy aria-hidden="true" className="size-4" /> Copy results</button>
+            <CopyButton key={result.cidr} className={buttonClass} label='Copy results' value={['Network: ' + result.cidr, ...rows.map(([label, value]) => label + ': ' + value)].join('\n')} />
           </div>
           <dl className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {rows.map(([label, value]) => (
@@ -115,7 +104,6 @@ export default function SubnetCalculator() {
               {comparison.trim() && (number === null ? 'Enter a valid IPv4 address to check membership.' : isInSubnet(number, result) ? `Yes. ${comparison.trim()} is in ${result.cidr}.` : `No. ${comparison.trim()} is outside ${result.cidr}.`)}
             </p>
           </div>
-          <p role="status" className="mt-1 text-sm text-subtle">{copyStatus}</p>
         </section>
       )}
     </div>

@@ -1,7 +1,8 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
-import { Check, Clipboard, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
+import CopyButton from '@/components/common/CopyButton';
 import { MAX_PROMPT, PROFILES, estimateContext, parseBudget, type Profile } from './budget';
 import { PROMPTS } from './prompts';
 
@@ -34,7 +35,6 @@ export default function AiWorkspace() {
   const [extra, setExtra] = useState('0');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
-  const [copied, setCopied] = useState('');
   const [status, setStatus] = useState('');
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const limit = parseBudget(context, 1);
@@ -52,17 +52,6 @@ export default function AiWorkspace() {
     setText(next);
     setStatus('Template added to the planner.');
     promptRef.current?.focus();
-  }
-
-  async function copyPrompt(title: string, prompt: string) {
-    setCopied('');
-    try {
-      await navigator.clipboard.writeText(prompt);
-      setCopied(title);
-      setStatus(title + ' copied.');
-    } catch {
-      setStatus('Could not access the clipboard. Select the template text to copy it.');
-    }
   }
 
   return (
@@ -123,7 +112,7 @@ export default function AiWorkspace() {
             <div><p className="text-xs font-semibold text-brand">{item.category}</p><h3 className="mt-1 font-semibold text-foreground">{item.title}</h3></div>
             <p className="text-sm leading-6 text-subtle">{item.prompt}</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={button} aria-label={'Copy ' + item.title} onClick={() => void copyPrompt(item.title, item.prompt)}>{copied === item.title ? <Check aria-hidden="true" className="size-4" /> : <Clipboard aria-hidden="true" className="size-4" />}{copied === item.title ? 'Copied' : 'Copy'}</button>
+              <CopyButton className={button} accessibleLabel={'Copy ' + item.title} value={item.prompt} label='Copy' />
               <button type="button" className={button} aria-label={'Add ' + item.title + ' to planner'} onClick={() => addPrompt(item.prompt)}><Plus aria-hidden="true" className="size-4" /> Add to planner</button>
             </div>
           </li>)}

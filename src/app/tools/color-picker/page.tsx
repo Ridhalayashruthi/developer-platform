@@ -56,8 +56,8 @@ export default function ColorPickerPage() {
           </>}
           {!!formats.length && <ul className="mt-3 divide-y divide-border">
             {formats.map((value, index) => (
-              <li key={index} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <code className="wrap-break-word text-sm">{value}</code><CopyOutput key={value} value={value} label={["Copy HEX", "Copy RGB", "Copy HSL", "Copy CSS"][index]} />
+              <li key={index} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2">
+                <code className="wrap-break-word text-sm">{value}</code><CopyOutput key={value} value={value} className={secondaryAction + " w-28"} label={["Copy HEX", "Copy RGB", "Copy HSL", "Copy CSS"][index]} />
               </li>
             ))}
           </ul>}

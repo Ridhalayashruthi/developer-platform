@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Copy, Check, RefreshCw, Sparkles, Terminal, ArrowUpRight } from "lucide-react";
+import { RefreshCw, Sparkles, Terminal, ArrowUpRight } from "lucide-react";
+import CopyButton from '@/components/common/CopyButton';
 
 const DAILY_MINDSETS = [
   {
@@ -45,14 +46,7 @@ function createUuidV4(): string {
 export default function CodePreview() {
   const [activeTab, setActiveTab] = useState<"mission" | "playground" | "mindset">("mission");
   const [sampleUuid, setSampleUuid] = useState("550e8400-e29b-41d4-a716-446655440000");
-  const [copied, setCopied] = useState(false);
   const [mindsetIdx, setMindsetIdx] = useState(0);
-
-  const handleCopy = (value: string) => {
-    navigator.clipboard.writeText(value);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
 
   const currentMindset = DAILY_MINDSETS[mindsetIdx];
 
@@ -153,18 +147,7 @@ export default function CodePreview() {
 
           <div className="rounded-xl border border-border bg-inset p-3.5 font-mono text-sm text-success flex items-center justify-between gap-2">
             <span className="truncate">{sampleUuid}</span>
-            <button
-              type="button"
-              onClick={() => handleCopy(sampleUuid)}
-              className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-control-border bg-card px-2.5 py-1.5 text-xs text-foreground hover:border-ring transition"
-            >
-              {copied ? (
-                <Check className="w-3.5 h-3.5 text-success" />
-              ) : (
-                <Copy className="w-3.5 h-3.5" />
-              )}
-              {copied ? "Copied" : "Copy"}
-            </button>
+            <CopyButton key={sampleUuid} value={sampleUuid} label='Copy' accessibleLabel='Copy sample UUID' className='inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-control-border bg-card px-2.5 text-xs text-foreground hover:border-ring' />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
