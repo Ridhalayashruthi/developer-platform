@@ -8,16 +8,16 @@ export default function Base64Stats({ text, mode }: Base64StatsProps) {
   const lines = text ? text.split('\n').length : 0;
 
   return (
-    <div className='flex flex-wrap items-center gap-3 text-sm text-slate-400'>
+    <div className='flex flex-wrap items-center gap-3 text-sm text-muted-foreground'>
       <span>
         Characters{' '}
-        <span className='font-semibold text-white'>{characters}</span>
+        <span className='font-semibold text-foreground'>{characters}</span>
       </span>
 
       <span>•</span>
 
       <span>
-        Lines <span className='font-semibold text-white'>{lines}</span>
+        Lines <span className='font-semibold text-foreground'>{lines}</span>
       </span>
 
       {text && (
@@ -26,7 +26,7 @@ export default function Base64Stats({ text, mode }: Base64StatsProps) {
 
           <span>
             Mode{' '}
-            <span className='font-semibold text-white capitalize'>{mode}</span>
+            <span className='font-semibold text-foreground capitalize'>{mode}</span>
           </span>
         </>
       )}

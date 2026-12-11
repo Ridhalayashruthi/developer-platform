@@ -344,14 +344,14 @@ export default function LearningPaths() {
         {/* Header + Login-Free Sync Toolbar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-700/50 bg-cyan-950/40 px-3 py-1 text-xs text-cyan-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-info/45 bg-info-soft/40 px-3 py-1 text-xs text-info">
               <Sparkles className="w-3.5 h-3.5" />
               Zero-Login Local Progress + Portable JSON Sync
             </div>
-            <h1 className="text-4xl font-bold text-white">
+            <h1 className="text-4xl font-bold text-foreground">
               Developer Career Roadmaps
             </h1>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-subtle leading-relaxed">
               Follow structured engineering milestones with curated official documentation,
               built-in practice tools, and portfolio capstone projects. Your progress saves
               automatically in your browser—and you can export or share a progress card anytime.
@@ -360,32 +360,32 @@ export default function LearningPaths() {
 
           {/* Portable Backup & Share Controls */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-mono text-slate-300">
-              Overall: <strong className="text-emerald-400">{totalCompleted}/{totalMilestones}</strong>
+            <span className="rounded-lg border border-border bg-card px-3 py-2 text-xs font-mono text-subtle">
+              Overall: <strong className="text-success">{totalCompleted}/{totalMilestones}</strong>
             </span>
 
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-violet-500 px-3 py-2 text-xs font-medium text-slate-200 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-ring px-3 py-2 text-xs font-medium text-foreground transition cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-violet-400" />
+              <Download className="w-3.5 h-3.5 text-brand" />
               Export Backup
             </button>
 
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-violet-500 px-3 py-2 text-xs font-medium text-slate-200 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-control-border bg-card hover:border-ring px-3 py-2 text-xs font-medium text-foreground transition cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-cyan-400" />
+              <Upload className="w-3.5 h-3.5 text-info" />
               Import Backup
             </button>
 
             <button
               type="button"
               onClick={handleResetProgress}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 hover:border-rose-500/60 px-3 py-2 text-xs font-medium text-slate-400 hover:text-rose-300 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-inset hover:border-danger/45 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-danger transition cursor-pointer"
               title="Reset all checkboxes"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export default function LearningPaths() {
 
         {/* Live Feedback Banner */}
         {statusNotice && (
-          <div className="mt-6 rounded-xl border border-emerald-700/60 bg-emerald-950/40 px-4 py-3 text-xs font-medium text-emerald-300">
+          <div className="mt-6 rounded-xl border border-success/45 bg-success-soft/40 px-4 py-3 text-xs font-medium text-success">
             {statusNotice}
           </div>
         )}
@@ -421,7 +421,7 @@ export default function LearningPaths() {
             return (
               <Card
                 key={path.id}
-                className="rounded-2xl border-slate-800 bg-[#111827]/85 p-6 flex flex-col justify-between space-y-6"
+                className="rounded-2xl border-border bg-card/85 p-6 flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
                   {/* Track Header */}
@@ -429,8 +429,8 @@ export default function LearningPaths() {
                     <div className="flex items-center gap-3">
                       <span className="text-3xl">{path.icon}</span>
                       <div>
-                        <h2 className="text-xl font-bold text-white">{path.title}</h2>
-                        <span className="text-xs font-mono text-cyan-400">
+                        <h2 className="text-xl font-bold text-foreground">{path.title}</h2>
+                        <span className="text-xs font-mono text-info">
                           Est. {path.duration}
                         </span>
                       </div>
@@ -439,10 +439,10 @@ export default function LearningPaths() {
                     <button
                       type="button"
                       onClick={() => handleShareProgress(path, doneCount, percent)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-violet-700/60 bg-violet-950/40 hover:bg-violet-600 px-3 py-1.5 text-xs font-semibold text-violet-200 hover:text-white transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-ring/60 bg-brand-soft/40 hover:bg-primary-hover px-3 py-1.5 text-xs font-semibold text-brand hover:text-primary-foreground transition cursor-pointer"
                     >
                       {isCopied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-300" />
+                        <Check className="w-3.5 h-3.5 text-success" />
                       ) : (
                         <Share2 className="w-3.5 h-3.5" />
                       )}
@@ -450,21 +450,21 @@ export default function LearningPaths() {
                     </button>
                   </div>
 
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {path.description}
                   </p>
 
                   {/* Progress Bar */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs text-slate-400">
+                    <div className="flex justify-between text-xs text-muted-foreground">
                       <span>
                         Progress: {doneCount}/{path.milestones.length} milestones
                       </span>
-                      <span className="font-mono text-emerald-400">{percent}%</span>
+                      <span className="font-mono text-success">{percent}%</span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-2 w-full rounded-full bg-secondary overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-violet-500 to-emerald-400 transition-all duration-300"
+                        className="h-full bg-gradient-to-r from-primary to-brand transition-all duration-300"
                         style={{ width: `${percent}%` }}
                       />
                     </div>
@@ -481,8 +481,8 @@ export default function LearningPaths() {
                           key={key}
                           className={`rounded-xl border p-3.5 transition ${
                             checked
-                              ? "border-emerald-800/60 bg-emerald-950/15"
-                              : "border-slate-800 bg-slate-950/60 hover:border-slate-700"
+                              ? "border-success/45 bg-success-soft/15"
+                              : "border-border bg-inset/60 hover:border-control-border"
                           }`}
                         >
                           <button
@@ -491,13 +491,13 @@ export default function LearningPaths() {
                             className="w-full flex items-start gap-2.5 text-left cursor-pointer"
                           >
                             {checked ? (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
                             ) : (
-                              <Circle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                              <Circle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                             )}
                             <span
                               className={`text-sm font-medium leading-snug ${
-                                checked ? "line-through text-slate-500" : "text-slate-200"
+                                checked ? "line-through text-muted-foreground" : "text-foreground"
                               }`}
                             >
                               {step.label}
@@ -506,7 +506,7 @@ export default function LearningPaths() {
 
                           {/* Resource & Internal Practice Links */}
                           <div className="mt-2.5 pl-6 flex flex-wrap items-center gap-3 text-[11px]">
-                            <span className="font-mono text-slate-500">
+                            <span className="font-mono text-muted-foreground">
                               ~{step.hours}
                             </span>
 
@@ -514,7 +514,7 @@ export default function LearningPaths() {
                               href={step.docUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+                              className="inline-flex items-center gap-1 text-info hover:text-info underline underline-offset-4"
                             >
                               Docs: {step.docLabel}
                               <ExternalLink className="w-3 h-3" />
@@ -523,7 +523,7 @@ export default function LearningPaths() {
                             {step.practiceHref && step.practiceLabel && (
                               <Link
                                 href={step.practiceHref}
-                                className="inline-flex items-center gap-1 text-violet-400 hover:text-violet-300 underline underline-offset-4"
+                                className="inline-flex items-center gap-1 text-brand hover:text-brand underline underline-offset-4"
                               >
                                 Practice: {step.practiceLabel}
                                 <ArrowUpRight className="w-3 h-3" />
@@ -537,11 +537,11 @@ export default function LearningPaths() {
                 </div>
 
                 {/* Capstone Project Box */}
-                <div className="rounded-xl border border-slate-800 bg-slate-950/85 p-4 text-xs space-y-1">
-                  <div className="font-semibold text-violet-300">
+                <div className="rounded-xl border border-border bg-inset/85 p-4 text-xs space-y-1">
+                  <div className="font-semibold text-brand">
                     Portfolio Capstone Deliverable
                   </div>
-                  <p className="text-slate-400 leading-relaxed">{path.capstone}</p>
+                  <p className="text-muted-foreground leading-relaxed">{path.capstone}</p>
                 </div>
               </Card>
             );
@@ -549,8 +549,8 @@ export default function LearningPaths() {
         </div>
 
         {/* High-Value Editorial Guide for AdSense & Organic Search */}
-        <article className="mt-16 pt-10 border-t border-slate-800 space-y-6 text-slate-300 leading-relaxed">
-          <h2 className="text-2xl font-bold text-white">
+        <article className="mt-16 pt-10 border-t border-border space-y-6 text-subtle leading-relaxed">
+          <h2 className="text-2xl font-bold text-foreground">
             How to Use These Roadmaps Without Tutorial Burnout
           </h2>
           <p>
@@ -560,25 +560,25 @@ export default function LearningPaths() {
             your understanding with interview questions.
           </p>
           <div className="grid sm:grid-cols-3 gap-4 text-sm">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-1.5">
-              <h3 className="font-semibold text-white">1. Build After Every 2 Milestones</h3>
-              <p className="text-slate-400">
+            <div className="rounded-xl border border-border bg-card/50 p-4 space-y-1.5">
+              <h3 className="font-semibold text-foreground">1. Build After Every 2 Milestones</h3>
+              <p className="text-muted-foreground">
                 Create a small working feature—like a JWT auth middleware or schema validator—before
                 moving to the next module.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-1.5">
-              <h3 className="font-semibold text-white">2. Back Up &amp; Share Your Progress</h3>
-              <p className="text-slate-400">
+            <div className="rounded-xl border border-border bg-card/50 p-4 space-y-1.5">
+              <h3 className="font-semibold text-foreground">2. Back Up &amp; Share Your Progress</h3>
+              <p className="text-muted-foreground">
                 Use the Export Backup button to move your progress between devices, and share
                 milestone updates publicly to stay accountable.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-1.5">
-              <h3 className="font-semibold text-white">3. Validate With Interview Prep</h3>
-              <p className="text-slate-400">
+            <div className="rounded-xl border border-border bg-card/50 p-4 space-y-1.5">
+              <h3 className="font-semibold text-foreground">3. Validate With Interview Prep</h3>
+              <p className="text-muted-foreground">
                 Once you finish a track, test your trade-off explanations in our{" "}
-                <Link href="/interview" className="text-violet-400 underline underline-offset-4">
+                <Link href="/interview" className="text-brand underline underline-offset-4">
                   Interview Q&amp;A Bank
                 </Link>{" "}
                 before applying to roles.

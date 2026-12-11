@@ -20,12 +20,12 @@ export default function ContactPage() {
           Email us anytime at:{" "}
           <a
             href="mailto:shruthilakshmanan21@gmail.com"
-            className="text-blue-600 underline font-medium"
+            className="text-info underline font-medium"
           >
             shruthilakshmanan21@gmail.com
           </a>
         </p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           We typically respond within 24–48 business hours.
         </p>
       </div>

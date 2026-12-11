@@ -141,16 +141,16 @@ export default function SignaturePad({
   const canSave = mode === "type" ? typedName.trim().length > 0 : hasInk;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 max-w-lg w-full overflow-hidden text-white">
-        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-inset/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-card rounded-2xl shadow-2xl border border-control-border max-w-lg w-full overflow-hidden text-foreground">
+        <div className="px-5 py-4 border-b border-border flex items-center justify-between">
           <h2 className="font-semibold text-lg">
             {initialSignature ? "Edit or Redraw Signature" : "Create Your Signature"}
           </h2>
           <button
             type="button"
             onClick={onCancel}
-            className="text-slate-400 hover:text-white p-1 rounded-lg"
+            className="text-muted-foreground hover:text-foreground p-1 rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
@@ -158,14 +158,14 @@ export default function SignaturePad({
 
         {/* Mode Switcher + Ink Color */}
         <div className="px-5 pt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-lg border border-slate-700 bg-slate-950 p-1 text-xs">
+          <div className="inline-flex rounded-lg border border-control-border bg-inset p-1 text-xs">
             <button
               type="button"
               onClick={() => setMode("draw")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
                 mode === "draw"
-                  ? "bg-violet-600 text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <PenTool className="w-3.5 h-3.5" />
@@ -176,8 +176,8 @@ export default function SignaturePad({
               onClick={() => setMode("type")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
                 mode === "type"
-                  ? "bg-violet-600 text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Type className="w-3.5 h-3.5" />
@@ -186,7 +186,7 @@ export default function SignaturePad({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-400">Ink:</span>
+            <span className="text-xs text-muted-foreground">Ink:</span>
             {INK_COLORS.map((c) => (
               <button
                 key={c.value}
@@ -195,7 +195,7 @@ export default function SignaturePad({
                 onClick={() => setInkColor(c.value)}
                 style={{ backgroundColor: c.value }}
                 className={`w-5 h-5 rounded-full border-2 transition ${
-                  inkColor === c.value ? "border-violet-400 scale-110" : "border-slate-500"
+                  inkColor === c.value ? "border-ring scale-110" : "border-control-border"
                 }`}
               />
             ))}
@@ -204,7 +204,7 @@ export default function SignaturePad({
 
         <div className="p-5">
           {mode === "draw" ? (
-            <div className="bg-white border-2 border-dashed border-slate-400 rounded-xl overflow-hidden relative">
+            <div className="bg-paper border-2 border-dashed border-paper-line rounded-xl overflow-hidden relative">
               <canvas
                 ref={canvasRef}
                 width={500}
@@ -219,7 +219,7 @@ export default function SignaturePad({
                 className="w-full h-48 cursor-crosshair touch-none block"
               />
               {!hasInk && (
-                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-slate-400">
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
                   Sign above using your trackpad, mouse, or touchscreen
                 </span>
               )}
@@ -231,9 +231,9 @@ export default function SignaturePad({
                 value={typedName}
                 onChange={(e) => setTypedName(e.target.value)}
                 placeholder="Type your full name..."
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder:text-slate-500"
+                className="w-full rounded-xl border border-control-border bg-inset px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground"
               />
-              <div className="bg-white rounded-xl h-36 flex items-center justify-center px-4 overflow-hidden">
+              <div className="bg-paper rounded-xl h-36 flex items-center justify-center px-4 overflow-hidden">
                 <span
                   style={{
                     color: inkColor,
@@ -248,11 +248,11 @@ export default function SignaturePad({
           )}
         </div>
 
-        <div className="px-5 py-4 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between">
+        <div className="px-5 py-4 bg-inset/60 border-t border-border flex items-center justify-between">
           <button
             type="button"
             onClick={clearCanvas}
-            className="flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800 transition-colors"
+            className="flex items-center gap-1.5 text-sm font-medium text-subtle hover:text-foreground px-3 py-2 rounded-lg hover:bg-secondary transition-colors"
           >
             <Eraser className="w-4 h-4" />
             Clear
@@ -261,7 +261,7 @@ export default function SignaturePad({
             <button
               type="button"
               onClick={onCancel}
-              className="text-sm font-medium text-slate-300 hover:bg-slate-800 px-4 py-2 rounded-lg transition-colors"
+              className="text-sm font-medium text-subtle hover:bg-secondary px-4 py-2 rounded-lg transition-colors"
             >
               Cancel
             </button>
@@ -269,7 +269,7 @@ export default function SignaturePad({
               type="button"
               disabled={!canSave}
               onClick={handleSave}
-              className="flex items-center gap-1.5 text-sm font-medium bg-violet-600 hover:bg-violet-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg transition-colors"
+              className="flex items-center gap-1.5 text-sm font-medium bg-primary hover:bg-primary-hover disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed text-primary-foreground px-4 py-2 rounded-lg transition-colors"
             >
               <Check className="w-4 h-4" />
               Save Signature

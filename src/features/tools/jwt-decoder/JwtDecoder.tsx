@@ -34,7 +34,7 @@ export default function JwtDecoder() {
           JWT Decoder
         </h1>
 
-        <p className="mt-3 text-slate-400">
+        <p className="mt-3 text-muted-foreground">
           Decode and inspect JWT tokens instantly. No data leaves your browser.
         </p>
 

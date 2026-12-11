@@ -74,16 +74,16 @@ export default function AiHubPage() {
           {' '}
           <div>
             {' '}
-            <div className='inline-flex items-center gap-2 rounded-full border border-violet-700/60 bg-violet-950/50 px-3 py-1 text-xs text-violet-300 mb-3'>
+            <div className='inline-flex items-center gap-2 rounded-full border border-ring/60 bg-brand-soft/50 px-3 py-1 text-xs text-brand mb-3'>
               {' '}
               <Sparkles className='w-3.5 h-3.5' /> AI Developer Toolkit &amp;
               Prompt Engineering Guide{' '}
             </div>{' '}
-            <h1 className='text-4xl font-bold text-white'>
+            <h1 className='text-4xl font-bold text-foreground'>
               {' '}
               AI Prompt Library &amp; LLM Token Estimator{' '}
             </h1>{' '}
-            <p className='mt-3 text-slate-300 leading-relaxed max-w-3xl'>
+            <p className='mt-3 text-subtle leading-relaxed max-w-3xl'>
               {' '}
               Copy battle-tested engineering prompts for code reviews, automated
               testing, SQL tuning, and structured JSON extraction—or calculate
@@ -91,28 +91,28 @@ export default function AiHubPage() {
               calling OpenAI, Gemini, or Anthropic APIs.{' '}
             </p>{' '}
           </div>{' '}
-          <div className='rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-4'>
+          <div className='rounded-2xl border border-border bg-card/70 p-6 space-y-4'>
             {' '}
             <div className='flex flex-wrap items-center justify-between gap-2'>
               {' '}
-              <h2 className='text-lg font-semibold text-white'>
+              <h2 className='text-lg font-semibold text-foreground'>
                 {' '}
                 Instant LLM Token &amp; Context Estimator{' '}
               </h2>{' '}
               <div className='flex gap-4 text-xs font-mono'>
                 {' '}
-                <span className='text-slate-400'>
+                <span className='text-muted-foreground'>
                   {' '}
-                  Words: <strong className='text-white'>
+                  Words: <strong className='text-foreground'>
                     {wordCount}
                   </strong>{' '}
                 </span>{' '}
-                <span className='text-slate-400'>
+                <span className='text-muted-foreground'>
                   {' '}
                   Characters:{' '}
-                  <strong className='text-white'>{text.length}</strong>{' '}
+                  <strong className='text-foreground'>{text.length}</strong>{' '}
                 </span>{' '}
-                <span className='text-violet-400'>
+                <span className='text-brand'>
                   {' '}
                   Est. Tokens: <strong>~{estimatedTokens}</strong>{' '}
                 </span>{' '}
@@ -122,9 +122,9 @@ export default function AiHubPage() {
               rows={5}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className='w-full rounded-xl border border-slate-700 bg-slate-950 p-3.5 font-mono text-sm text-slate-200 focus:border-violet-500 focus:outline-none'
+              className='w-full rounded-xl border border-control-border bg-inset p-3.5 font-mono text-sm text-foreground focus:border-ring focus:outline-none'
             />{' '}
-            <p className='text-xs text-slate-400'>
+            <p className='text-xs text-muted-foreground'>
               {' '}
               Privacy note: Your prompt text never leaves your browser. Token
               estimates use the standard ~4 characters per token heuristic for
@@ -133,7 +133,7 @@ export default function AiHubPage() {
           </div>{' '}
           <div className='space-y-4'>
             {' '}
-            <h2 className='text-2xl font-bold text-white'>
+            <h2 className='text-2xl font-bold text-foreground'>
               {' '}
               Curated Software Engineering Prompts{' '}
             </h2>{' '}
@@ -142,20 +142,20 @@ export default function AiHubPage() {
               {PROMPTS.map((item, idx) => (
                 <div
                   key={item.title}
-                  className='rounded-2xl border border-slate-800 bg-slate-900/60 p-6 flex flex-col justify-between space-y-4 hover:border-violet-500/50 transition'
+                  className='rounded-2xl border border-border bg-card/60 p-6 flex flex-col justify-between space-y-4 hover:border-ring/50 transition'
                 >
                   {' '}
                   <div className='space-y-2'>
                     {' '}
-                    <span className='text-xs font-medium text-cyan-400'>
+                    <span className='text-xs font-medium text-info'>
                       {' '}
                       {item.category}{' '}
                     </span>{' '}
-                    <h3 className='text-lg font-semibold text-white'>
+                    <h3 className='text-lg font-semibold text-foreground'>
                       {' '}
                       {item.title}{' '}
                     </h3>{' '}
-                    <p className='text-sm text-slate-300 leading-relaxed'>
+                    <p className='text-sm text-subtle leading-relaxed'>
                       {' '}
                       {item.prompt}{' '}
                     </p>{' '}
@@ -163,11 +163,11 @@ export default function AiHubPage() {
                   <button
                     type='button'
                     onClick={() => copyPrompt(item.prompt, idx)}
-                    className='self-start inline-flex items-center gap-1.5 rounded-lg border border-slate-700 hover:border-violet-500 bg-slate-950 px-3.5 py-2 text-xs font-medium text-slate-200 transition'
+                    className='self-start inline-flex items-center gap-1.5 rounded-lg border border-control-border hover:border-ring bg-inset px-3.5 py-2 text-xs font-medium text-foreground transition'
                   >
                     {' '}
                     {copiedIdx === idx ? (
-                      <Check className='w-3.5 h-3.5 text-emerald-400' />
+                      <Check className='w-3.5 h-3.5 text-success' />
                     ) : (
                       <Copy className='w-3.5 h-3.5' />
                     )}{' '}
@@ -177,15 +177,15 @@ export default function AiHubPage() {
               ))}{' '}
             </div>{' '}
           </div>{' '}
-          <article className='pt-10 border-t border-slate-800 space-y-8 text-slate-300 leading-relaxed'>
+          <article className='pt-10 border-t border-border space-y-8 text-subtle leading-relaxed'>
             {' '}
             <div className='space-y-3'>
               {' '}
-              <div className='inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-violet-400'>
+              <div className='inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand'>
                 {' '}
                 <BookOpen className='w-4 h-4' /> Practical AI Engineering Guide{' '}
               </div>{' '}
-              <h2 className='text-2xl font-bold text-white'>
+              <h2 className='text-2xl font-bold text-foreground'>
                 {' '}
                 How LLM Tokenization, Context Windows &amp; Structured Outputs
                 Work{' '}
@@ -205,13 +205,13 @@ export default function AiHubPage() {
             </div>{' '}
             <div className='grid md:grid-cols-2 gap-6 text-sm'>
               {' '}
-              <div className='rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-2'>
+              <div className='rounded-xl border border-border bg-card/50 p-5 space-y-2'>
                 {' '}
-                <h3 className='text-base font-semibold text-white'>
+                <h3 className='text-base font-semibold text-foreground'>
                   {' '}
                   1. Enforcing Valid JSON Responses in Production{' '}
                 </h3>{' '}
-                <p className='text-slate-400'>
+                <p className='text-muted-foreground'>
                   {' '}
                   When integrating LLMs into backend pipelines, always pair
                   explicit schema instructions with native structured-output
@@ -222,7 +222,7 @@ export default function AiHubPage() {
                   our{' '}
                   <Link
                     href='/tools/json-formatter'
-                    className='text-violet-400 underline underline-offset-4 hover:text-violet-300'
+                    className='text-brand underline underline-offset-4 hover:text-brand'
                   >
                     {' '}
                     Online JSON Formatter &amp; Validator{' '}
@@ -230,13 +230,13 @@ export default function AiHubPage() {
                   .{' '}
                 </p>{' '}
               </div>{' '}
-              <div className='rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-2'>
+              <div className='rounded-xl border border-border bg-card/50 p-5 space-y-2'>
                 {' '}
-                <h3 className='text-base font-semibold text-white'>
+                <h3 className='text-base font-semibold text-foreground'>
                   {' '}
                   2. Securing AI API Keys &amp; Authentication Tokens{' '}
                 </h3>{' '}
-                <p className='text-slate-400'>
+                <p className='text-muted-foreground'>
                   {' '}
                   Never expose LLM provider keys inside client-side React
                   bundles. Route inference requests through a server-side
@@ -245,7 +245,7 @@ export default function AiHubPage() {
                   with our{' '}
                   <Link
                     href='/tools/jwt-decoder'
-                    className='text-violet-400 underline underline-offset-4 hover:text-violet-300'
+                    className='text-brand underline underline-offset-4 hover:text-brand'
                   >
                     {' '}
                     Client-Side JWT Decoder{' '}
@@ -256,11 +256,11 @@ export default function AiHubPage() {
             </div>{' '}
             <div className='space-y-3'>
               {' '}
-              <h3 className='text-xl font-semibold text-white'>
+              <h3 className='text-xl font-semibold text-foreground'>
                 {' '}
                 Best Practices for Retrieval-Augmented Generation (RAG){' '}
               </h3>{' '}
-              <ul className='list-disc pl-6 space-y-2 text-sm text-slate-300'>
+              <ul className='list-disc pl-6 space-y-2 text-sm text-subtle'>
                 {' '}
                 <li>
                   {' '}
@@ -290,7 +290,7 @@ export default function AiHubPage() {
                 {' '}
                 <Link
                   href='/interview'
-                  className='inline-flex items-center gap-1 text-sm font-medium text-violet-400 hover:text-violet-300 underline underline-offset-4'
+                  className='inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand underline underline-offset-4'
                 >
                   {' '}
                   Explore System Design &amp; Full-Stack Interview Questions{' '}

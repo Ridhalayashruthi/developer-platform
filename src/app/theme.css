@@ -1,0 +1,107 @@
+/* Change the interface palette here. Components use semantic color roles,
+   so both modes can be updated without changing individual pages. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: dark;
+  --background: #101424;
+  --foreground: #f2f3fb;
+  --subtle: #c9cede;
+  --card: #191e31;
+  --inset: #111627;
+  --chrome: #121626;
+  --primary: #6a50c1;
+  --primary-hover: #5940ae;
+  --primary-foreground: #fff;
+  --secondary: #252c43;
+  --muted: #313a55;
+  --muted-foreground: #a8b0c8;
+  --border: #2c344d;
+  --control-border: #606c8b;
+  --ring: #c4b5fd;
+  --brand: #c9baff;
+  --brand-soft: #30234f;
+  --success: #79dfb8;
+  --success-soft: #14372f;
+  --success-action: #19674f;
+  --success-action-hover: #135541;
+  --danger: #ffabb7;
+  --danger-soft: #492431;
+  --warning: #f5d286;
+  --info: #8edbed;
+  --info-soft: #183846;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f5f5fb;
+  --foreground: #1a2035;
+  --subtle: #3d4761;
+  --card: #fff;
+  --inset: #eeeff7;
+  --chrome: #fcfcff;
+  --primary: #5639a8;
+  --primary-hover: #47308a;
+  --primary-foreground: #fff;
+  --secondary: #e9eaf5;
+  --muted: #dfe3f0;
+  --muted-foreground: #4f5b75;
+  --border: #dce0ee;
+  --control-border: #7885a1;
+  --ring: #6742cc;
+  --brand: #5730b4;
+  --brand-soft: #eae2ff;
+  --success: #0b6b54;
+  --success-soft: #d9f4e9;
+  --success-action: #17634c;
+  --success-action-hover: #104f3b;
+  --danger: #9f2444;
+  --danger-soft: #fde4ea;
+  --warning: #804c08;
+  --info: #075b77;
+  --info-soft: #dcf2f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-subtle: var(--subtle);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-inset: var(--inset);
+  --color-chrome: var(--chrome);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  --color-ring: var(--ring);
+  --color-input: var(--control-border);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-destructive: var(--danger);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-action: var(--success-action);
+  --color-success-action-hover: var(--success-action-hover);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* The paper and ink preview stay consistent in both interface themes. */
+  --color-paper: #fff;
+  --color-paper-ink: #1e293b;
+  --color-paper-line: #94a3b8;
+  --color-paper-highlight: #ede9fe;
+  --color-paper-selection: #6d28d9;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}

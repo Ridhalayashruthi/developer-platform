@@ -79,17 +79,17 @@ export default function ColorPickerPage() {
             <h1 className='text-3xl font-bold tracking-tight'>
               Color Picker &amp; Format Converter
             </h1>
-            <p className='text-slate-400 mt-2'>
+            <p className='text-muted-foreground mt-2'>
               Pick any color and convert between HEX, RGB, HSL, and CSS custom
               properties instantly.
             </p>
           </div>
 
-          <div className='rounded-xl border border-slate-800 bg-slate-900/60 p-6 grid sm:grid-cols-2 gap-6 items-center'>
+          <div className='rounded-xl border border-border bg-card/60 p-6 grid sm:grid-cols-2 gap-6 items-center'>
             <div className='space-y-4'>
               <div
                 style={{ backgroundColor: validHex }}
-                className='h-44 w-full rounded-xl border border-slate-700 shadow-inner'
+                className='h-44 w-full rounded-xl border border-control-border shadow-inner'
               />
               <div className='flex items-center gap-3'>
                 <input
@@ -103,7 +103,7 @@ export default function ColorPickerPage() {
                   value={hex}
                   onChange={(e) => setHex(e.target.value)}
                   placeholder='#8B5CF6'
-                  className='flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-white'
+                  className='flex-1 rounded-lg border border-control-border bg-inset px-3 py-2 font-mono text-sm text-foreground'
                 />
               </div>
             </div>
@@ -112,22 +112,22 @@ export default function ColorPickerPage() {
               {formats.map((item) => (
                 <div
                   key={item.label}
-                  className='flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 px-4 py-3'
+                  className='flex items-center justify-between rounded-lg border border-border bg-inset px-4 py-3'
                 >
                   <div>
-                    <div className='text-[11px] uppercase tracking-wider text-slate-500'>
+                    <div className='text-[11px] uppercase tracking-wider text-muted-foreground'>
                       {item.label}
                     </div>
-                    <div className='font-mono text-sm text-slate-200'>
+                    <div className='font-mono text-sm text-foreground'>
                       {item.value}
                     </div>
                   </div>
                   <button
                     onClick={() => copyValue(item.label, item.value)}
-                    className='p-2 text-slate-400 hover:text-white'
+                    className='p-2 text-muted-foreground hover:text-foreground'
                   >
                     {copiedFormat === item.label ? (
-                      <Check className='w-4 h-4 text-emerald-400' />
+                      <Check className='w-4 h-4 text-success' />
                     ) : (
                       <Copy className='w-4 h-4' />
                     )}
@@ -137,8 +137,8 @@ export default function ColorPickerPage() {
             </div>
           </div>
 
-          <section className='rounded-xl border border-slate-800 bg-slate-900/40 p-6 space-y-3 text-sm text-slate-400 leading-relaxed'>
-            <h2 className='text-lg font-semibold text-white'>
+          <section className='rounded-xl border border-border bg-card/40 p-6 space-y-3 text-sm text-muted-foreground leading-relaxed'>
+            <h2 className='text-lg font-semibold text-foreground'>
               Understanding HEX, RGB, and HSL in Modern CSS
             </h2>
             <p>

@@ -21,20 +21,20 @@ export default function OfflineTrustBadge() {
     <div
       className={`rounded-xl border px-4 py-3 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors ${
         isOffline
-          ? "border-emerald-500/50 bg-emerald-950/35 text-emerald-200"
-          : "border-violet-500/25 bg-slate-900/80 text-slate-300"
+          ? "border-success/45 bg-success-soft/35 text-success"
+          : "border-ring/25 bg-card/80 text-subtle"
       }`}
     >
       <div className="flex items-start sm:items-center gap-2.5">
         {isOffline ? (
-          <WifiOff className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
+          <WifiOff className="w-4 h-4 text-success shrink-0 mt-0.5 sm:mt-0" />
         ) : (
-          <ShieldCheck className="w-4 h-4 text-violet-400 shrink-0 mt-0.5 sm:mt-0" />
+          <ShieldCheck className="w-4 h-4 text-brand shrink-0 mt-0.5 sm:mt-0" />
         )}
         <p className="leading-relaxed">
           {isOffline ? (
             <>
-              <strong className="text-emerald-300 font-semibold">
+              <strong className="text-success font-semibold">
                 Offline Mode Verified:
               </strong>{" "}
               Your Wi-Fi is off and this tool is running 100% locally in your
@@ -42,7 +42,7 @@ export default function OfflineTrustBadge() {
             </>
           ) : (
             <>
-              <strong className="text-white font-semibold">
+              <strong className="text-foreground font-semibold">
                 Zero-Upload Privacy Proof:
               </strong>{" "}
               Turn off your Wi-Fi or switch on Airplane Mode to test this tool
@@ -52,7 +52,7 @@ export default function OfflineTrustBadge() {
         </p>
       </div>
 
-      <span className="self-start sm:self-center shrink-0 whitespace-nowrap rounded-full border border-violet-500/30 bg-violet-950/50 px-3 py-1 font-mono text-[11px] font-medium text-violet-300">
+      <span className="self-start sm:self-center shrink-0 whitespace-nowrap rounded-full border border-ring/30 bg-brand-soft/50 px-3 py-1 font-mono text-[11px] font-medium text-brand">
         100% Client-Side
       </span>
     </div>

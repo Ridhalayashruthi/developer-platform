@@ -8,8 +8,8 @@ export default function JwtInfo({ info }: JwtInfoProps) {
   if (!info.algorithm) return null;
 
   return (
-    <div className="mb-5 rounded-lg border border-slate-700 bg-slate-800/40 p-4">
-      <h3 className="mb-3 text-sm font-semibold text-slate-300">
+    <div className="mb-5 rounded-lg border border-control-border bg-secondary/40 p-4">
+      <h3 className="mb-3 text-sm font-semibold text-subtle">
         JWT Information
       </h3>
 
@@ -20,15 +20,15 @@ export default function JwtInfo({ info }: JwtInfoProps) {
         <Row label="Expires" value={info.expiresAt ?? '-'} />
 
         <div className="flex justify-between">
-          <span className="text-slate-400">Status</span>
+          <span className="text-muted-foreground">Status</span>
 
           <span
             className={
               info.status === 'Valid'
-                ? 'text-green-400'
+                ? 'text-success'
                 : info.status === 'Expired'
-                ? 'text-red-400'
-                : 'text-yellow-400'
+                ? 'text-danger'
+                : 'text-warning'
             }
           >
             {info.status}
@@ -48,7 +48,7 @@ function Row({
 }) {
   return (
     <div className="flex justify-between">
-      <span className="text-slate-400">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
 
       <span>{value}</span>
     </div>

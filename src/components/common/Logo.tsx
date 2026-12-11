@@ -4,9 +4,9 @@ export default function Logo() {
   return (
     <Link
       href="/"
-      className="text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-violet-300 transition"
+      className="text-xl sm:text-2xl font-bold tracking-tight text-foreground hover:text-brand transition"
     >
-      DevToolkit <span className="text-violet-400">Hub</span>
+      DevToolkit <span className="text-brand">Hub</span>
     </Link>
   );
 }

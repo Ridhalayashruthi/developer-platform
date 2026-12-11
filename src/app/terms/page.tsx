@@ -10,7 +10,7 @@ export default function TermsPage() {
   return (
     <main className='max-w-3xl mx-auto px-4 py-12 space-y-6'>
       <h1 className='text-3xl font-bold'>Terms of Service</h1>
-      <p className='text-sm text-gray-500'>Last Updated: November 22, 2026</p>
+      <p className='text-sm text-muted-foreground'>Last Updated: November 22, 2026</p>
 
       <p>
         Welcome to <strong>DevToolkit Hub</strong> (
@@ -70,7 +70,7 @@ export default function TermsPage() {
           For questions regarding these Terms of Service, contact{' '}
           <a
             href='mailto:shruthilakshmanan21@gmail.com'
-            className='text-blue-600 underline'
+            className='text-info underline'
           >
             shruthilakshmanan21@gmail.com
           </a>

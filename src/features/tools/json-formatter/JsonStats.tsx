@@ -35,18 +35,18 @@ export default function JsonStats({ json }: JsonStatsProps) {
   }
 
   return (
-    <div className='flex flex-wrap items-center text-sm text-slate-400'>
+    <div className='flex flex-wrap items-center text-sm text-muted-foreground'>
       <Stat title='Characters' value={characters} />
-      <span className='mx-3 text-slate-600'>•</span>
+      <span className='mx-3 text-muted-foreground'>•</span>
 
       <Stat title='Lines' value={lines} />
-      <span className='mx-3 text-slate-600'>•</span>
+      <span className='mx-3 text-muted-foreground'>•</span>
 
       <Stat title='Objects' value={objects} />
-      <span className='mx-3 text-slate-600'>•</span>
+      <span className='mx-3 text-muted-foreground'>•</span>
 
       <Stat title='Arrays' value={arrays} />
-      <span className='mx-3 text-slate-600'>•</span>
+      <span className='mx-3 text-muted-foreground'>•</span>
 
       <Stat title='Keys' value={keys} />
     </div>
@@ -56,7 +56,7 @@ function Stat({ title, value }: { title: string; value: number }) {
   return (
     <div className='flex items-center gap-1'>
       <span>{title}</span>
-      <span className='font-semibold text-white'>{value}</span>
+      <span className='font-semibold text-foreground'>{value}</span>
     </div>
   );
 }

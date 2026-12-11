@@ -123,8 +123,8 @@ export default function PdfSignerTool() {
 
   return (
     <div className="space-y-6">
-      <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-300 bg-emerald-950/60 border border-emerald-700/60 px-3.5 py-1.5 rounded-full">
-        <ShieldCheck className="w-4 h-4 text-emerald-400" />
+      <div className="inline-flex items-center gap-2 text-xs font-medium text-success bg-success-soft/60 border border-success/45 px-3.5 py-1.5 rounded-full">
+        <ShieldCheck className="w-4 h-4 text-success" />
         100% Client-Side &amp; Private — Your PDF Never Leaves Your Browser
       </div>
 
@@ -139,8 +139,8 @@ export default function PdfSignerTool() {
           onClick={() => fileInputRef.current?.click()}
           className={`min-h-80 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-10 text-center cursor-pointer transition-all ${
             isDragging
-              ? "border-violet-500 bg-violet-950/30"
-              : "border-slate-700 bg-slate-900/60 hover:border-violet-500 hover:bg-slate-900"
+              ? "border-ring bg-brand-soft/30"
+              : "border-control-border bg-card/60 hover:border-ring hover:bg-card"
           }`}
         >
           <input
@@ -154,32 +154,32 @@ export default function PdfSignerTool() {
               }
             }}
           />
-          <div className="bg-violet-950 border border-violet-700/60 text-violet-400 p-4 rounded-full mb-4">
+          <div className="bg-brand-soft border border-ring/60 text-brand p-4 rounded-full mb-4">
             <Upload className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-semibold text-white mb-2">
+          <h2 className="text-xl font-semibold text-foreground mb-2">
             Drop your PDF here to start signing
           </h2>
-          <p className="text-slate-400 max-w-md mb-6 text-sm">
+          <p className="text-muted-foreground max-w-md mb-6 text-sm">
             Select or drag and drop any PDF contract, offer letter, or invoice.
             Everything renders and embeds locally in browser memory.
           </p>
           <button
             type="button"
-            className="bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium px-6 py-2.5 rounded-xl shadow-lg transition-colors"
+            className="bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium px-6 py-2.5 rounded-xl shadow-lg transition-colors"
           >
             Choose PDF File
           </button>
         </div>
       ) : (
-        <div className="flex flex-col bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
-          <div className="px-5 py-3.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col bg-card border border-border rounded-2xl shadow-xl overflow-hidden">
+          <div className="px-5 py-3.5 bg-card border-b border-border flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 truncate">
-              <FileText className="w-4 h-4 text-violet-400 shrink-0" />
-              <span className="font-medium text-sm text-white truncate">
+              <FileText className="w-4 h-4 text-brand shrink-0" />
+              <span className="font-medium text-sm text-foreground truncate">
                 {pdfFile.name}
               </span>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-muted-foreground">
                 ({(pdfFile.size / 1024).toFixed(1)} KB)
               </span>
             </div>
@@ -188,7 +188,7 @@ export default function PdfSignerTool() {
               <button
                 type="button"
                 onClick={() => setShowSignModal(true)}
-                className="flex items-center gap-1.5 text-xs font-medium bg-violet-600 hover:bg-violet-500 text-white px-3.5 py-2 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 text-xs font-medium bg-primary hover:bg-primary-hover text-primary-foreground px-3.5 py-2 rounded-lg transition-colors"
               >
                 <PenTool className="w-3.5 h-3.5" />
                 {signatureUrl ? "Edit / Redraw Signature" : "Create Signature"}
@@ -199,7 +199,7 @@ export default function PdfSignerTool() {
                   type="button"
                   onClick={handleDownloadSignedPdf}
                   disabled={isExporting}
-                  className="flex items-center gap-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 disabled:bg-emerald-800 text-white px-3.5 py-2 rounded-lg transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-medium bg-success-action hover:bg-success-action-hover disabled:bg-muted disabled:text-muted-foreground text-primary-foreground px-3.5 py-2 rounded-lg transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {isExporting ? "Exporting..." : "Download Signed PDF"}
@@ -209,7 +209,7 @@ export default function PdfSignerTool() {
               <button
                 type="button"
                 onClick={handleRemoveFile}
-                className="flex items-center gap-1.5 text-xs font-medium text-red-400 hover:bg-red-950/60 px-3 py-2 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 text-xs font-medium text-danger hover:bg-danger-soft/60 px-3 py-2 rounded-lg transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Remove

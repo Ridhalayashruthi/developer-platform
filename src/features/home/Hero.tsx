@@ -10,7 +10,7 @@ export default function Hero() {
         <div className='grid items-center gap-16 lg:grid-cols-2'>
           {/* Left Side */}
           <div>
-            <span className='inline-flex rounded-full border border-slate-700 px-4 py-2 text-sm font-medium'>
+            <span className='inline-flex rounded-full border border-control-border px-4 py-2 text-sm font-medium'>
               🚀 Modern DevToolkit Hub
             </span>
 
@@ -32,7 +32,7 @@ export default function Hero() {
               <Link href='/tools'>
                 <Button
                   size='lg'
-                  className='bg-violet-600 hover:bg-violet-500 px-8 shadow-lg cursor-pointer'
+                  className='bg-primary hover:bg-primary-hover px-8 shadow-lg cursor-pointer'
                 >
                   🚀 Explore Tools
                 </Button>
@@ -47,18 +47,18 @@ export default function Hero() {
 
             <div className='mt-12 flex flex-wrap gap-8'>
               <div>
-                <h3 className='text-3xl font-bold text-violet-400'>7+</h3>
-                <p className='text-sm text-slate-400'>Client-Side Tools</p>
+                <h3 className='text-3xl font-bold text-brand'>7+</h3>
+                <p className='text-sm text-muted-foreground'>Client-Side Tools</p>
               </div>
 
               <div>
-                <h3 className='text-3xl font-bold text-cyan-400'>Curated</h3>
-                <p className='text-sm text-slate-400'>Interview Q&amp;A Bank</p>
+                <h3 className='text-3xl font-bold text-info'>Curated</h3>
+                <p className='text-sm text-muted-foreground'>Interview Q&amp;A Bank</p>
               </div>
 
               <div>
-                <h3 className='text-3xl font-bold text-green-400'>4 Paths</h3>
-                <p className='text-sm text-slate-400'>Interactive Roadmaps</p>
+                <h3 className='text-3xl font-bold text-success'>4 Paths</h3>
+                <p className='text-sm text-muted-foreground'>Interactive Roadmaps</p>
               </div>
             </div>
           </div>

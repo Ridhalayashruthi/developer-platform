@@ -18,7 +18,7 @@ export default function Base64Encoder() {
       <Container>
         <h1 className='text-4xl font-bold'>Base64 Encoder / Decoder</h1>
 
-        <p className='mt-3 text-slate-400'>
+        <p className='mt-3 text-muted-foreground'>
           Encode and decode Base64 instantly in your browser.
         </p>
 

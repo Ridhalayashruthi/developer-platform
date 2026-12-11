@@ -46,23 +46,23 @@ export default function JwtOutput({ decoded, error }: JwtOutputProps) {
   };
 
   return (
-    <div className='h-[500px] rounded-xl border border-slate-700 bg-slate-900 p-5 flex flex-col'>
+    <div className='h-[500px] rounded-xl border border-control-border bg-card p-5 flex flex-col'>
       {/* Header */}
       <div className='flex items-center justify-between'>
-        <h3 className='text-sm font-medium text-slate-300'>Decoded Token</h3>
+        <h3 className='text-sm font-medium text-subtle'>Decoded Token</h3>
 
         {hasResult && !error && (
           <div className='flex items-center gap-2'>
-            <span className='rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400'>
+            <span className='rounded-full bg-success-soft/70 px-3 py-1 text-xs font-medium text-success'>
               ✓ {decoded.info.status}
             </span>
 
             <button
               onClick={copyAll}
-              className='rounded-md p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white'
+              className='rounded-md p-2 text-muted-foreground transition hover:bg-secondary hover:text-foreground'
             >
               {copiedAll ? (
-                <Check className='h-4 w-4 text-green-500' />
+                <Check className='h-4 w-4 text-success' />
               ) : (
                 <Copy className='h-4 w-4' />
               )}
@@ -72,13 +72,13 @@ export default function JwtOutput({ decoded, error }: JwtOutputProps) {
       </div>
 
       {error ? (
-        <div className='mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-red-400'>
+        <div className='mt-4 rounded-lg border border-danger/45 bg-danger-soft/70 p-3 text-danger'>
           {error}
         </div>
       ) : hasResult ? (
         <>
           {/* JWT Info */}
-          <div className='mt-3 border-b border-slate-700 pb-3 text-sm text-slate-400'>
+          <div className='mt-3 border-b border-control-border pb-3 text-sm text-muted-foreground'>
             <span>{decoded.info.algorithm}</span>
 
             <span className='mx-2'>•</span>
@@ -114,7 +114,7 @@ export default function JwtOutput({ decoded, error }: JwtOutputProps) {
           </div>
         </>
       ) : (
-        <div className='flex flex-1 items-center justify-center text-slate-500'>
+        <div className='flex flex-1 items-center justify-center text-muted-foreground'>
           Paste a JWT token and click{' '}
           <span className='mx-1 font-medium'>Decode</span>.
         </div>
@@ -134,21 +134,21 @@ function Section({ title, value, copied, onCopy }: SectionProps) {
   return (
     <div>
       <div className='mb-2 flex items-center justify-between'>
-        <h4 className='text-sm font-medium text-slate-400'>{title}</h4>
+        <h4 className='text-sm font-medium text-muted-foreground'>{title}</h4>
 
         <button
           onClick={onCopy}
-          className='rounded-md p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white'
+          className='rounded-md p-2 text-muted-foreground transition hover:bg-secondary hover:text-foreground'
         >
           {copied ? (
-            <Check className='h-4 w-4 text-green-500' />
+            <Check className='h-4 w-4 text-success' />
           ) : (
             <Copy className='h-4 w-4' />
           )}
         </button>
       </div>
 
-      <pre className='overflow-x-auto rounded-lg border border-slate-700 bg-slate-950 p-4 whitespace-pre-wrap break-words'>
+      <pre className='overflow-x-auto rounded-lg border border-control-border bg-inset p-4 whitespace-pre-wrap break-words'>
         {value}
       </pre>
     </div>
