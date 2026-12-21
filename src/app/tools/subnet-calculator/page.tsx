@@ -29,6 +29,14 @@ export default function SubnetCalculatorPage() {
     <ToolPageShell href="/tools/subnet-calculator" title="IPv4 Subnet Calculator"
       description="Enter an IP address and CIDR prefix or subnet mask to find the network, broadcast address, and usable host range. Your inputs stay in your browser.">
         <SubnetCalculator />
+        <section className="rounded-2xl border border-border bg-card p-4 sm:p-6" aria-labelledby="subnet-example-16">
+          <h2 id="subnet-example-16" className="text-xl font-semibold">What is a /16 subnet mask?</h2>
+          <p className="mt-3 text-sm leading-6 text-subtle">
+            A <code>/16</code> prefix is the same as the subnet mask <code>255.255.0.0</code>.
+            Enter <code>172.16.42.10</code> as the IP address and either <code>/16</code> or <code>255.255.0.0</code> in the mask field.
+            Both give the network address <code>172.16.0.0</code>.
+          </p>
+        </section>
         <section className="rounded-2xl border border-border bg-card p-4 sm:p-6" aria-labelledby="subnet-guide">
           <h2 id="subnet-guide" className="text-xl font-semibold">Worked example: 192.0.2.42/27</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm leading-6 text-subtle">
