@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     default:
-      'DevToolkit Hub | Privacy-minded Developer Workbench & Career Tools',
-    template: '%s | DevToolkit Hub',
+      'RidhaStack | Debug, Document & Grow as a Developer',
+    template: '%s | RidhaStack',
   },
   description:
     'Free browser-based developer workbench: mask sensitive JSON fields, sign PDFs locally, format data, practice technical interviews, and compare salary offers.',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     'developer roadmaps',
   ],
   openGraph: {
-    title: 'DevToolkit Hub | Build with care. Grow with confidence.',
+    title: 'RidhaStack | Turn everyday engineering work into progress.',
     description:
       'Browser-based developer utilities, JSON redaction, PDF signing, interview preparation, and salary calculators.',
     type: 'website',
@@ -66,7 +66,7 @@ export default function RootLayout({
         <Navbar />
         <main id='main-content' tabIndex={-1} className='flex-1'>{children}</main>
         <Footer />
-        {process.env.NODE_ENV === 'production' && (
+        {process.env.VERCEL_ENV === 'production' && (
           <GoogleAnalytics gaId='G-J6920SV1L5' />
         )}
       </body>

@@ -103,7 +103,7 @@ function json(payload: unknown, status = 200) {
 }
 export async function POST(req: NextRequest) {
   if (req.headers.get('sec-fetch-site') === 'cross-site') {
-    return json({ error: 'Submit the practice request from DevToolkit Hub.' }, 403);
+    return json({ error: 'Submit the practice request from RidhaStack.' }, 403);
   }
   if (req.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') {
     return json({ error: 'Send the practice request as JSON.' }, 415);

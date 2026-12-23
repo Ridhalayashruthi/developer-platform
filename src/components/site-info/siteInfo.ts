@@ -10,5 +10,5 @@ export const SITE_INFO_PAGES = [
 export type SiteInfoHref = (typeof SITE_INFO_PAGES)[number]['href'];
 
 export function supportMail(subject?: string) {
-  return 'mailto:' + SUPPORT_EMAIL + (subject ? '?subject=' + encodeURIComponent('DevToolkit Hub: ' + subject) : '');
+  return 'mailto:' + SUPPORT_EMAIL + (subject ? '?subject=' + encodeURIComponent('RidhaStack: ' + subject) : '');
 }
