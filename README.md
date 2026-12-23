@@ -1,14 +1,14 @@
-#### RidhaStack (formerly DevToolkit Hub)
+#### DevWorkKit (formerly DevToolkit Hub)
 
 **100% Client-Side Developer Utilities, DevDocuSign PDF Signer, Salary & Freelance Calculators, and Engineering Career Prep.** 
 
 🔗 **Live App:** [https://devtoolkit-hub.vercel.app/](https://devtoolkit-hub.vercel.app/) 
 
-#### ✨ Why RidhaStack?
+#### ✨ Why DevWorkKit?
 
 Developers often need to decode JWTs, format JSON payloads, generate UUIDs, or sign confidential PDF contracts—without pasting sensitive data into third-party servers. 
 
-**RidhaStack** processes the browser utilities locally. Interview search uses the server; page analytics may record visits: 
+**DevWorkKit** processes the browser utilities locally. Interview search uses the server; page analytics may record visits: 
 
 * **Zero Server Uploads:** Files, tokens, and inputs never leave your device.
 * **No Signups or Paywalls:** Instant access to every utility and calculator.

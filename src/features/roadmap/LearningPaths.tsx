@@ -86,11 +86,11 @@ export default function LearningPaths() {
   }
 
   function exportProgress() {
-    const backup = JSON.stringify({ app: 'RidhaStack', exportedAt: new Date().toISOString(), progress: completed }, null, 2);
+    const backup = JSON.stringify({ app: 'DevWorkKit', exportedAt: new Date().toISOString(), progress: completed }, null, 2);
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'ridhastack-roadmap-progress.json';
+    link.download = 'devworkkit-roadmap-progress.json';
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setNotice({ text: 'Progress backup downloaded.' });
@@ -101,7 +101,7 @@ export default function LearningPaths() {
     event.currentTarget.value = '';
     if (!file) return;
     if (file.size > MAX_BACKUP_BYTES) {
-      setNotice({ text: 'This backup is too large. Select a RidhaStack JSON backup under 32 KB.', error: true });
+      setNotice({ text: 'This backup is too large. Select a DevWorkKit JSON backup under 32 KB.', error: true });
       return;
     }
     try {

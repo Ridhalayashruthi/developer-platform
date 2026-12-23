@@ -11,7 +11,7 @@ export default function NotFound() {
       </h1>
       <p className='text-muted-foreground max-w-md mb-8'>
         This link may be outdated or mistyped. Browse the tools and guides
-        currently available on RidhaStack.
+        currently available on DevWorkKit.
       </p>
 
       <div className='flex flex-wrap justify-center gap-3'>

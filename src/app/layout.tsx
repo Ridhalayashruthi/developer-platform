@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     default:
-      'RidhaStack | Debug, Document & Grow as a Developer',
-    template: '%s | RidhaStack',
+      'DevWorkKit | Debug, Document & Grow as a Developer',
+    template: '%s | DevWorkKit',
   },
   description:
     'Free browser-based developer workbench: mask sensitive JSON fields, sign PDFs locally, format data, practice technical interviews, and compare salary offers.',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     'developer roadmaps',
   ],
   openGraph: {
-    title: 'RidhaStack | Turn everyday engineering work into progress.',
+    title: 'DevWorkKit | Turn everyday engineering work into progress.',
     description:
       'Browser-based developer utilities, JSON redaction, PDF signing, interview preparation, and salary calculators.',
     type: 'website',

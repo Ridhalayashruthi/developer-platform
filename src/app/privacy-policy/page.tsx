@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL, supportMail } from '@/components/site-info/siteInfo';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'What stays on your device and what RidhaStack receives when you search, visit, or email the site.',
+  description: 'What stays on your device and what DevWorkKit receives when you search, visit, or email the site.',
 };
 
 const sections = [
@@ -21,7 +21,7 @@ const sections = [
     id: 'interview-search',
     title: 'Interview search',
     content: <>
-      <p>Using Search Q&amp;A sends your search text, selected difficulty, and result page number to the RidhaStack server to find relevant questions. The server may look up community answers through the Stack Exchange API using predefined technical terms, such as <em>React</em> or <em>useEffect</em>. It doesn’t pass your full search text, difficulty, or browser identity to Stack Exchange.</p>
+      <p>Using Search Q&amp;A sends your search text, selected difficulty, and result page number to the DevWorkKit server to find relevant questions. The server may look up community answers through the Stack Exchange API using predefined technical terms, such as <em>React</em> or <em>useEffect</em>. It doesn’t pass your full search text, difficulty, or browser identity to Stack Exchange.</p>
       <p>Use general technical examples instead of sensitive or personal information. If you share a question-bank view, the link can contain your search text and filters. External results open on another site, where that site’s policies apply. See the <a href="https://stackoverflow.com/legal/privacy-policy" className={infoLink}>Stack Overflow privacy policy</a>.</p>
     </>,
   },
@@ -37,7 +37,7 @@ const sections = [
   {
     id: 'advertising',
     title: 'Advertising',
-    content: <p>RidhaStack does not currently serve ads. If advertising is introduced, this policy will be updated to explain the providers involved, the data they handle, and the available choices.</p>,
+    content: <p>DevWorkKit does not currently serve ads. If advertising is introduced, this policy will be updated to explain the providers involved, the data they handle, and the available choices.</p>,
   },
   {
     id: 'contact-and-requests',

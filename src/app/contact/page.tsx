@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL, supportMail } from '@/components/site-info/siteInfo';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Contact RidhaStack for a tool issue, feature request, or privacy question.',
+  description: 'Contact DevWorkKit for a tool issue, feature request, or privacy question.',
 };
 
 const reasons = [
@@ -17,7 +17,7 @@ const reasons = [
 
 export default function ContactPage() {
   return (
-    <SiteInfoPage current="/contact" title="Contact RidhaStack" intro="Found a bug, have a feature idea, or want to ask about privacy? Email is the best way to reach me.">
+    <SiteInfoPage current="/contact" title="Contact DevWorkKit" intro="Found a bug, have a feature idea, or want to ask about privacy? Email is the best way to reach me.">
       <section className={infoCard} aria-labelledby="contact-email">
         <h2 id="contact-email" className={detailHeading + ' flex items-center gap-2'}><Mail aria-hidden="true" className="size-5 shrink-0 text-brand" /> Email</h2>
         <a href={supportMail()} className={infoLink + ' inline-flex min-h-11 max-w-full items-center wrap-break-word'}>{SUPPORT_EMAIL}</a>

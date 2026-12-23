@@ -56,13 +56,13 @@ export default function HomePage() {
           <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
             <div className="max-w-xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-soft/60 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand">
-                <Sparkles aria-hidden="true" className="size-3.5" /> Engineering workflow studio
+                <Sparkles aria-hidden="true" className="size-3.5" /> Your everyday developer work kit
               </p>
               <h1 id="home-heading" className="mt-5 text-[clamp(2.3rem,5.3vw,4.15rem)] leading-[1.03] font-semibold tracking-[-0.055em] text-foreground">
-                Make your work<br /><span className="text-brand">ready to share.</span>
+                Work smarter.<br /><span className="text-brand">Build better.</span>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-subtle sm:text-lg">
-                Prepare clear bug reports, practice engineering interviews, and make career decisions. A workspace built for the work behind the code, with private local tools.
+                Grow your skills with a practical workspace for developer utilities, clear bug reports, technical interviews and career decisions. Browser tools keep your inputs on your device.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link href="/tools/bug-report-studio" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover">

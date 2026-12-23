@@ -8,7 +8,7 @@ export default function Footer() {
       <Container>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-10 border-b border-border/80">
           <div className="space-y-3">
-            <p className="text-base font-bold text-foreground">RidhaStack</p>
+            <p className="text-base font-bold text-foreground">DevWorkKit</p>
             <p className="text-xs text-muted-foreground leading-relaxed">
               A privacy-minded developer workbench, from everyday coding tasks to career decisions.
             </p>
@@ -94,7 +94,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} RidhaStack. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} DevWorkKit. All rights reserved.</p>
           <p>Browser utilities process tool inputs locally.</p>
         </div>
       </Container>

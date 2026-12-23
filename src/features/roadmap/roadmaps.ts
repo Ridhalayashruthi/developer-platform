@@ -223,7 +223,7 @@ export function readBackup(input: unknown): Progress | null {
   const record = asRecord(input);
   if (!record) return null;
   if ('progress' in record) {
-    if ('app' in record && record.app !== 'RidhaStack' && record.app !== 'DevToolkit Hub') return null;
+    if ('app' in record && record.app !== 'DevWorkKit' && record.app !== 'RidhaStack' && record.app !== 'DevToolkit Hub') return null;
     return readProgress(record.progress);
   }
   return readProgress(record);
