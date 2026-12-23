@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-url';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import ToolPageShell from '@/components/tools/ToolPageShell';
@@ -11,7 +12,7 @@ type ToolPageProps = {
 };
 
 export function conversionMetadata(title: string, description: string, href: string): Metadata {
-  const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://devtoolkit-hub.vercel.app';
+  const site = SITE_URL;
   return { title, description, alternates: { canonical: site + href }, openGraph: { title, description, url: site + href, type: 'website' } };
 }
 

@@ -1,11 +1,10 @@
+import { SITE_URL } from '@/lib/site-url';
 import type { MetadataRoute } from 'next';
 import { EFFECT_GUIDE_PATH } from '@/features/coding-fixes/effectLoop';
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
-  'https://devtoolkit-hub.vercel.app';
+const BASE_URL = SITE_URL;
 
 function getActualToolSlugs(): string[] {
   const toolsDir = path.join(process.cwd(), 'src/app/tools');

@@ -1,8 +1,9 @@
+import { SITE_URL } from '@/lib/site-url';
 import type { Metadata } from 'next';
 import ToolPageShell from '@/components/tools/ToolPageShell';
 import SubnetCalculator from '@/features/tools/subnet-calculator/SubnetCalculator';
 
-const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://devtoolkit-hub.vercel.app';
+const site = SITE_URL;
 const url = site + '/tools/subnet-calculator';
 const description = 'Calculate an IPv4 subnet from an IP address and CIDR prefix or netmask. Get the network, broadcast address, usable host range, wildcard mask, and address count.';
 
