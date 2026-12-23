@@ -1,11 +1,12 @@
 import {
   ArrowLeftRight, Braces, BriefcaseBusiness, Calculator, Clock3, FilePenLine,
-  Fingerprint, KeyRound, Link2, LockKeyhole, Network, Palette, Regex, Table2, TrendingUp, Wrench,
+  Fingerprint, KeyRound, Link2, LockKeyhole, Network, Palette, Regex, Table2, TrendingUp, Wrench, ShieldCheck,
 } from "lucide-react";
 
 const icons = {
   "/tools/pdf-signer": FilePenLine,
   "/tools/json-formatter": Braces,
+  "/tools/payload-redactor": ShieldCheck,
   "/tools/jwt-decoder": KeyRound,
   "/tools/uuid-generator": Fingerprint,
   "/tools/base64-encoder": ArrowLeftRight,

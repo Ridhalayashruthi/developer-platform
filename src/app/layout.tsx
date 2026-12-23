@@ -19,11 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     default:
-      'DevToolkit Hub | Free Browser Dev Tools, Interview Prep & Roadmaps',
+      'DevToolkit Hub | Privacy-minded Developer Workbench & Career Tools',
     template: '%s | DevToolkit Hub',
   },
   description:
-    'Free client-side developer tools (JSON Formatter, JWT Decoder, UUID Generator, Regex Tester, Base64, Password Generator), coding interview Q&A, and interactive career roadmaps.',
+    'Free browser-based developer workbench: mask sensitive JSON fields, sign PDFs locally, format data, practice technical interviews, and compare salary offers.',
   keywords: [
     'developer tools online',
     'JSON formatter',
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     'developer roadmaps',
   ],
   openGraph: {
-    title: 'DevToolkit Hub — Build Faster, Learn Smarter, Get Hired',
+    title: 'DevToolkit Hub | Build with care. Grow with confidence.',
     description:
-      '7+ browser-based developer utilities, searchable interview Q&A, and interactive career roadmaps.',
+      'Browser-based developer utilities, JSON redaction, PDF signing, interview preparation, and salary calculators.',
     type: 'website',
   },
   robots: {

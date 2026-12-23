@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="space-y-3">
             <p className="text-base font-bold text-foreground">DevToolkit Hub</p>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Browser utilities, searchable interview practice, and developer roadmaps.
+              A privacy-minded developer workbench, from everyday coding tasks to career decisions.
             </p>
           </div>
 
@@ -22,6 +22,11 @@ export default function Footer() {
               <li>
                 <Link href="/tools/json-formatter" className="hover:text-brand transition">
                   JSON Formatter &amp; Validator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/payload-redactor" className="hover:text-brand transition">
+                  JSON Payload Redactor
                 </Link>
               </li>
               <li>
