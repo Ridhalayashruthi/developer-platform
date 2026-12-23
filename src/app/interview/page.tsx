@@ -1,8 +1,9 @@
+import { SITE_URL } from '@/lib/site-url';
 import Link from "next/link";
 import Container from "@/components/common/Container";
 import InterviewPreparation from "@/features/interview/InterviewPreparation";
 
-const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://devtoolkit-hub.vercel.app';
+const site = SITE_URL;
 
 export const metadata = {
   title: "Frontend Interview Questions & Sample Answers",

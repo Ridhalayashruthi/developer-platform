@@ -2,7 +2,9 @@
 
 **100% Client-Side Developer Utilities, DevDocuSign PDF Signer, Salary & Freelance Calculators, and Engineering Career Prep.** 
 
-🔗 **Live App:** [https://devtoolkit-hub.vercel.app/](https://devtoolkit-hub.vercel.app/) 
+🔗 **Live App:** [https://devworkkit.vercel.app/](https://devworkkit.vercel.app/) 
+
+Existing DevToolkit Hub links continue to work. Roadmap progress is browser-domain-specific; export your old progress before importing it at the new address.
 
 #### ✨ Why DevWorkKit?
 
@@ -10,41 +12,45 @@ Developers often need to decode JWTs, format JSON payloads, generate UUIDs, or s
 
 **DevWorkKit** processes the browser utilities locally. Interview search uses the server; page analytics may record visits: 
 
-* **Zero Server Uploads:** Files, tokens, and inputs never leave your device.
+* **Local browser utilities:** Files, tokens, and tool inputs are processed on your device. Interview search may send your query to the site.
 * **No Signups or Paywalls:** Instant access to every utility and calculator.
 * **Fast & Privacy-First:** Built with Web Crypto APIs, pdf-lib, and PDF.js.
 
-#### 🛠️ What's Inside (12 Live Tools + Career Hub)
+#### 🛠️ What's Inside (17 Live Tools + Career Hub)
 
 #### ✍️ Flagship PDF Tool
 
-* **[DevDocuSign (PDF Signer)](https://devtoolkit-hub.vercel.app/tools/pdf-signer):** Draw, type, or upload signatures, position and resize across multi-page PDFs, add date stamps, and export flattened PDFs locally.
+* **[DevDocuSign (PDF Signer)](https://devworkkit.vercel.app/tools/pdf-signer):** Draw, type, or upload signatures, position and resize across multi-page PDFs, add date stamps, and export flattened PDFs locally.
 
 #### ⚡ Developer Utilities
 
-* **[Bug Report Studio](https://devtoolkit-hub.vercel.app/tools/bug-report-studio):** Build a reviewable Markdown issue report with reproduction steps and optional local JSON redaction.
-* **[JSON Payload Redactor](https://devtoolkit-hub.vercel.app/tools/payload-redactor):** Mask values under selected field names in nested JSON. Review the output before sharing; it does not detect every secret.
-* **[JSON Formatter & Validator](https://devtoolkit-hub.vercel.app/tools/json-formatter):** Beautify, minify, and validate JSON payloads with real-time syntax error detection.
-* **[JWT Decoder](https://devtoolkit-hub.vercel.app/tools/jwt-decoder):** Inspect JWT headers, payload claims, and expiration timestamps locally.
-* **[UUID Generator](https://devtoolkit-hub.vercel.app/tools/uuid-generator):** Generate cryptographically secure v4 UUIDs in single or bulk batches.
-* **[Base64 Encoder / Decoder](https://devtoolkit-hub.vercel.app/tools/base64-encoder):** Convert UTF-8 text and Base64 strings instantaneously.
-* **[Color Picker](https://devtoolkit-hub.vercel.app/tools/color-picker):** Convert visually between HEX, RGB, HSL, and CSS variables.
-* **[Regex Tester](https://devtoolkit-hub.vercel.app/tools/regex-tester):** Test JavaScript regular expressions with flags and live match highlighting.
-* **[Password Generator](https://devtoolkit-hub.vercel.app/tools/password-generator):** Generate high-entropy passwords via Web Crypto CSPRNG (crypto.getRandomValues).
-* **[Unix Timestamp Converter](https://devtoolkit-hub.vercel.app/tools/timestamp-converter):** Convert epoch timestamps (seconds/milliseconds) to UTC, ISO-8601, and local time.
+* **[Bug Report Studio](https://devworkkit.vercel.app/tools/bug-report-studio):** Build a reviewable Markdown issue report with reproduction steps and optional local JSON redaction.
+* **[JSON Payload Redactor](https://devworkkit.vercel.app/tools/payload-redactor):** Mask values under selected field names in nested JSON. Review the output before sharing; it does not detect every secret.
+* **[JSON Formatter & Validator](https://devworkkit.vercel.app/tools/json-formatter):** Beautify, minify, and validate JSON payloads with real-time syntax error detection.
+* **[JWT Decoder](https://devworkkit.vercel.app/tools/jwt-decoder):** Inspect JWT headers, payload claims, and expiration timestamps locally.
+* **[UUID Generator](https://devworkkit.vercel.app/tools/uuid-generator):** Generate cryptographically secure v4 UUIDs in single or bulk batches.
+* **[Base64 Encoder / Decoder](https://devworkkit.vercel.app/tools/base64-encoder):** Convert UTF-8 text and Base64 strings instantaneously.
+* **[Color Picker](https://devworkkit.vercel.app/tools/color-picker):** Convert visually between HEX, RGB, HSL, and CSS variables.
+* **[Regex Tester](https://devworkkit.vercel.app/tools/regex-tester):** Test JavaScript regular expressions with flags and live match highlighting.
+* **[Password Generator](https://devworkkit.vercel.app/tools/password-generator):** Generate high-entropy passwords via Web Crypto CSPRNG (crypto.getRandomValues).
+* **[Unix Timestamp Converter](https://devworkkit.vercel.app/tools/timestamp-converter):** Convert epoch timestamps (seconds/milliseconds) to UTC, ISO-8601, and local time.
+
+* **[IPv4 Subnet Calculator](https://devworkkit.vercel.app/tools/subnet-calculator):** Calculate CIDR blocks, host ranges and subnet masks.
+* **[URL Encoder & Decoder](https://devworkkit.vercel.app/tools/url-encoder-decoder):** Encode and decode URL parameters.
+* **[JSON to CSV Converter](https://devworkkit.vercel.app/tools/json-to-csv):** Convert JSON records into CSV locally.
 
 #### 💰 Salary & Freelance Calculators
 
-* **[CTC to In-Hand Calculator](https://devtoolkit-hub.vercel.app/tools/ctc-calculator):** Estimate monthly take-home salary under India's New Tax Regime with EPF and professional tax breakdowns.
-* **[Freelance Rate Calculator](https://devtoolkit-hub.vercel.app/tools/freelance-rate-calculator):** Calculate minimum sustainable hourly, daily, and monthly retainer rates across USD, EUR, and INR.
-* **[Salary Hike Calculator](https://devtoolkit-hub.vercel.app/tools/salary-hike-calculator):** Compare competing job offers, percentage increments, and monthly take-home jumps.
+* **[CTC to In-Hand Calculator](https://devworkkit.vercel.app/tools/ctc-calculator):** Estimate monthly take-home salary under India's New Tax Regime with EPF and professional tax breakdowns.
+* **[Freelance Rate Calculator](https://devworkkit.vercel.app/tools/freelance-rate-calculator):** Calculate minimum sustainable hourly, daily, and monthly retainer rates across USD, EUR, and INR.
+* **[Salary Hike Calculator](https://devworkkit.vercel.app/tools/salary-hike-calculator):** Compare competing job offers, percentage increments, and monthly take-home jumps.
 
 #### 🎯 Career & Learning Hub
 
-* **[Interview Sprint](https://devtoolkit-hub.vercel.app/interview/sprint):** Practice up to five curated questions, self-rate after reviewing worked answers, and copy a personal review plan.
-* **[Interview Q&A Bank](https://devtoolkit-hub.vercel.app/interview):** Senior-level technical interview questions, architecture trade-offs, and explanations.
-* **[Developer Roadmaps](https://devtoolkit-hub.vercel.app/roadmaps):** Interactive learning paths for Frontend, Backend, Full-Stack, and AI Engineering.
-* **[AI Prompt & Token Estimator](https://devtoolkit-hub.vercel.app/ai):** Estimate prompt token usage and LLM API costs locally.
+* **[Interview Sprint](https://devworkkit.vercel.app/interview/sprint):** Practice up to five curated questions, self-rate after reviewing worked answers, and copy a personal review plan.
+* **[Interview Q&A Bank](https://devworkkit.vercel.app/interview):** Senior-level technical interview questions, architecture trade-offs, and explanations.
+* **[Developer Roadmaps](https://devworkkit.vercel.app/roadmaps):** Interactive learning paths for Frontend, Backend, Full-Stack, and AI Engineering.
+* **[AI Prompt & Token Estimator](https://devworkkit.vercel.app/ai):** Estimate prompt token usage and LLM API costs locally.
 
 #### 🧱 Tech Stack
 

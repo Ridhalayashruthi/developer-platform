@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import Link from 'next/link';
+import { LEGACY_SITE_URL, SITE_URL } from '@/lib/site-url';
 import { ArrowDown, ArrowUpRight, Braces, Check, Download, ExternalLink, Map, Network, Server, Sparkles, Upload } from 'lucide-react';
 import CopyButton from '@/components/common/CopyButton';
 import Container from '@/components/common/Container';
@@ -80,7 +81,7 @@ export default function LearningPaths() {
 
   function progressSummary() {
     const names = track.milestones.filter((_, index) => completed[`${track.id}-${index}`]).map((item) => '• ' + item.label);
-    const url = new URL('/roadmaps', window.location.origin);
+    const url = new URL('/roadmaps', SITE_URL);
     url.hash = track.id;
     return [`${track.title}: ${done}/${track.milestones.length} milestones complete (${percent}%)`, ...names, url.toString()].join('\n');
   }
@@ -130,6 +131,11 @@ export default function LearningPaths() {
           </div>
           <p className="mt-3 max-w-3xl text-base leading-7 text-subtle">Pick a track, work through practical milestones, and finish with a portfolio project. Progress is stored in this browser.</p>
         </header>
+
+        <details className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-subtle">
+          <summary className="cursor-pointer font-semibold text-foreground">Moving from DevToolkit Hub?</summary>
+          <p className="mt-2 leading-6">Saved roadmap milestones are tied to your website address. <a href={`${LEGACY_SITE_URL}/roadmaps?legacy-progress=1`} className="font-semibold text-brand underline">Open your old roadmap</a>, export a backup, then <a href={`${SITE_URL}/roadmaps`} className="font-semibold text-brand underline">open the new roadmap</a> and import it. Nothing is uploaded.</p>
+        </details>
 
         <section aria-labelledby="track-chooser" className={panel}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
