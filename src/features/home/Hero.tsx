@@ -11,7 +11,7 @@ export default function Hero() {
           {/* Left Side */}
           <div>
             <span className='inline-flex rounded-full border border-control-border px-4 py-2 text-sm font-medium'>
-              🚀 Modern DevToolkit Hub
+              🚀 Modern DevWorkKit
             </span>
 
             <h1 className='mt-8 text-5xl sm:text-6xl font-bold leading-tight'>

@@ -4,7 +4,7 @@ import SiteInfoPage, { PolicySections, infoLink } from '@/components/site-info/S
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms for using DevToolkit Hub’s browser tools, estimates, and learning resources.',
+  description: 'Terms for using DevWorkKit’s browser tools, estimates, and learning resources.',
 };
 
 const sections = [
@@ -12,7 +12,7 @@ const sections = [
     id: 'using-the-site',
     title: 'Using the site',
     content: <>
-      <p>These terms apply to DevToolkit Hub’s tools, interview practice, and learning resources. You can use them for personal, educational, or work purposes. Don’t use the site to break the law, misuse someone else’s data, disrupt the service, or make automated requests that overload it.</p>
+      <p>These terms apply to DevWorkKit’s tools, interview practice, and learning resources. You can use them for personal, educational, or work purposes. Don’t use the site to break the law, misuse someone else’s data, disrupt the service, or make automated requests that overload it.</p>
       <p>Only process files and information you have permission to use. Avoid sharing passwords, private tokens, client data, or confidential documents in interview searches or support emails.</p>
     </>,
   },
@@ -43,7 +43,7 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <SiteInfoPage current="/terms" title="Terms of Service" updated="2026-12-11" intro="The rules for using DevToolkit Hub and what to check before relying on a result.">
+    <SiteInfoPage current="/terms" title="Terms of Service" updated="2026-12-11" intro="The rules for using DevWorkKit and what to check before relying on a result.">
       <PolicySections sections={sections} />
     </SiteInfoPage>
   );

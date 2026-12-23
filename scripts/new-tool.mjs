@@ -20,7 +20,7 @@ import Link from "next/link";
 import Container from "@/components/common/Container";
 
 export const metadata: Metadata = {
-  title: "${title} — Free Browser Tool | DevToolkit Hub",
+  title: "${title} — Free Browser Tool | DevWorkKit",
   description: "Use ${title} 100% locally in your browser with zero server uploads.",
 };
 

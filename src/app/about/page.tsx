@@ -5,7 +5,7 @@ import SiteInfoPage, { detailHeading, infoCard, infoLink } from '@/components/si
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Meet the developer behind DevToolkit Hub and see how its browser tools, interview practice, and learning roadmaps work.',
+  description: 'Meet the developer behind DevWorkKit and see how its browser tools, interview practice, and learning roadmaps work.',
 };
 
 const entryPoints = [
@@ -16,10 +16,10 @@ const entryPoints = [
 
 export default function AboutPage() {
   return (
-    <SiteInfoPage current="/about" title="About DevToolkit Hub" intro="An independent project for developers who want a quick tool, a useful interview question, or a clear place to start learning.">
+    <SiteInfoPage current="/about" title="About DevWorkKit" intro="An independent project for developers who want a quick tool, a useful interview question, or a clear place to start learning.">
       <section className={infoCard} aria-labelledby="why-hub">
         <h2 id="why-hub" className={detailHeading}>Why I built it</h2>
-        <p className="mt-2">I’m <strong className="text-foreground">Ridhalayasruthi Lakshmanan</strong>, a frontend engineer with over four years of experience building web applications. I started DevToolkit Hub for the small jobs that interrupt a workday: making a messy API response readable, checking a regex, or signing a PDF without uploading it.</p>
+        <p className="mt-2">I’m <strong className="text-foreground">Ridhalayasruthi Lakshmanan</strong>, a frontend engineer with over four years of experience building web applications. I started this project as DevToolkit Hub, now DevWorkKit, for the small jobs that interrupt a workday: making a messy API response readable, checking a regex, or signing a PDF without uploading it.</p>
         <p className="mt-3">You can use the tools and learning features without an account. Browser utilities handle inputs on your device. Interview search is different: it sends your query to the site to find matches. The <Link href="/privacy-policy" className={infoLink}>Privacy Policy</Link> explains the difference.</p>
       </section>
       <section aria-labelledby="start-here">

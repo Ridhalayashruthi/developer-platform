@@ -19,11 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     default:
-      'DevToolkit Hub | Free Browser Dev Tools, Interview Prep & Roadmaps',
-    template: '%s | DevToolkit Hub',
+      'DevWorkKit | Debug, Document & Grow as a Developer',
+    template: '%s | DevWorkKit',
   },
   description:
-    'Free client-side developer tools (JSON Formatter, JWT Decoder, UUID Generator, Regex Tester, Base64, Password Generator), coding interview Q&A, and interactive career roadmaps.',
+    'Free browser-based developer workbench: mask sensitive JSON fields, sign PDFs locally, format data, practice technical interviews, and compare salary offers.',
   keywords: [
     'developer tools online',
     'JSON formatter',
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     'developer roadmaps',
   ],
   openGraph: {
-    title: 'DevToolkit Hub — Build Faster, Learn Smarter, Get Hired',
+    title: 'DevWorkKit | Turn everyday engineering work into progress.',
     description:
-      '7+ browser-based developer utilities, searchable interview Q&A, and interactive career roadmaps.',
+      'Browser-based developer utilities, JSON redaction, PDF signing, interview preparation, and salary calculators.',
     type: 'website',
   },
   robots: {
@@ -66,7 +66,7 @@ export default function RootLayout({
         <Navbar />
         <main id='main-content' tabIndex={-1} className='flex-1'>{children}</main>
         <Footer />
-        {process.env.NODE_ENV === 'production' && (
+        {process.env.VERCEL_ENV === 'production' && (
           <GoogleAnalytics gaId='G-J6920SV1L5' />
         )}
       </body>

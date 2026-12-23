@@ -22,6 +22,26 @@ export const tools: ToolItem[] = [
     badge: "Flagship",
   },
   {
+    title: "Bug Report Studio",
+    description: "Create structured Markdown issue reports with clear reproduction steps, expected and actual results, and optional local JSON redaction.",
+    icon: "📝",
+    href: "/tools/bug-report-studio",
+    category: "dev",
+    available: true,
+    featured: true,
+    badge: "New",
+  },
+  {
+    title: "JSON Payload Redactor",
+    description: "Mask selected sensitive fields in nested JSON before sharing an API response or bug report, without uploading it.",
+    icon: "🛡️",
+    href: "/tools/payload-redactor",
+    category: "dev",
+    available: true,
+    featured: true,
+    badge: "New",
+  },
+  {
     title: "JSON Formatter",
     description:
       "Beautify, minify, and validate raw JSON payloads in real time with instant syntax error detection and line numbers.",

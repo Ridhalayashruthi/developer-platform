@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/tools',
     '/interview',
+    '/interview/sprint',
     '/roadmaps',
     '/ai',
     '/about',

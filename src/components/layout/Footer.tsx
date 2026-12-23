@@ -8,9 +8,9 @@ export default function Footer() {
       <Container>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-10 border-b border-border/80">
           <div className="space-y-3">
-            <p className="text-base font-bold text-foreground">DevToolkit Hub</p>
+            <p className="text-base font-bold text-foreground">DevWorkKit</p>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Browser utilities, searchable interview practice, and developer roadmaps.
+              A privacy-minded developer workbench, from everyday coding tasks to career decisions.
             </p>
           </div>
 
@@ -22,6 +22,14 @@ export default function Footer() {
               <li>
                 <Link href="/tools/json-formatter" className="hover:text-brand transition">
                   JSON Formatter &amp; Validator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/bug-report-studio" className="hover:text-brand transition">Bug Report Studio</Link>
+              </li>
+              <li>
+                <Link href="/tools/payload-redactor" className="hover:text-brand transition">
+                  JSON Payload Redactor
                 </Link>
               </li>
               <li>
@@ -51,6 +59,9 @@ export default function Footer() {
                 <Link href="/interview" className="hover:text-brand transition">
                   Interview Practice
                 </Link>
+              </li>
+              <li>
+                <Link href="/interview/sprint" className="hover:text-brand transition">Interview Sprint</Link>
               </li>
               <li>
                 <Link href="/roadmaps" className="hover:text-brand transition">
@@ -83,7 +94,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} DevToolkit Hub. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} DevWorkKit. All rights reserved.</p>
           <p>Browser utilities process tool inputs locally.</p>
         </div>
       </Container>

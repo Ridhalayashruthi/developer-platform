@@ -1,14 +1,14 @@
-#### DevToolkit Hub
+#### DevWorkKit (formerly DevToolkit Hub)
 
 **100% Client-Side Developer Utilities, DevDocuSign PDF Signer, Salary & Freelance Calculators, and Engineering Career Prep.** 
 
 🔗 **Live App:** [https://devtoolkit-hub.vercel.app/](https://devtoolkit-hub.vercel.app/) 
 
-#### ✨ Why DevToolkit Hub?
+#### ✨ Why DevWorkKit?
 
 Developers often need to decode JWTs, format JSON payloads, generate UUIDs, or sign confidential PDF contracts—without pasting sensitive data into third-party servers. 
 
-**DevToolkit Hub** executes all tool logic **100% locally in browser memory**: 
+**DevWorkKit** processes the browser utilities locally. Interview search uses the server; page analytics may record visits: 
 
 * **Zero Server Uploads:** Files, tokens, and inputs never leave your device.
 * **No Signups or Paywalls:** Instant access to every utility and calculator.
@@ -22,6 +22,8 @@ Developers often need to decode JWTs, format JSON payloads, generate UUIDs, or s
 
 #### ⚡ Developer Utilities
 
+* **[Bug Report Studio](https://devtoolkit-hub.vercel.app/tools/bug-report-studio):** Build a reviewable Markdown issue report with reproduction steps and optional local JSON redaction.
+* **[JSON Payload Redactor](https://devtoolkit-hub.vercel.app/tools/payload-redactor):** Mask values under selected field names in nested JSON. Review the output before sharing; it does not detect every secret.
 * **[JSON Formatter & Validator](https://devtoolkit-hub.vercel.app/tools/json-formatter):** Beautify, minify, and validate JSON payloads with real-time syntax error detection.
 * **[JWT Decoder](https://devtoolkit-hub.vercel.app/tools/jwt-decoder):** Inspect JWT headers, payload claims, and expiration timestamps locally.
 * **[UUID Generator](https://devtoolkit-hub.vercel.app/tools/uuid-generator):** Generate cryptographically secure v4 UUIDs in single or bulk batches.
@@ -39,6 +41,7 @@ Developers often need to decode JWTs, format JSON payloads, generate UUIDs, or s
 
 #### 🎯 Career & Learning Hub
 
+* **[Interview Sprint](https://devtoolkit-hub.vercel.app/interview/sprint):** Practice up to five curated questions, self-rate after reviewing worked answers, and copy a personal review plan.
 * **[Interview Q&A Bank](https://devtoolkit-hub.vercel.app/interview):** Senior-level technical interview questions, architecture trade-offs, and explanations.
 * **[Developer Roadmaps](https://devtoolkit-hub.vercel.app/roadmaps):** Interactive learning paths for Frontend, Backend, Full-Stack, and AI Engineering.
 * **[AI Prompt & Token Estimator](https://devtoolkit-hub.vercel.app/ai):** Estimate prompt token usage and LLM API costs locally.
