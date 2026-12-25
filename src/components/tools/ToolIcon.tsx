@@ -6,6 +6,7 @@ import {
 const icons = {
   "/tools/pdf-signer": FilePenLine,
   "/tools/json-formatter": Braces,
+  "/tools/api-contract-checker": ArrowLeftRight,
   "/tools/bug-report-studio": ClipboardList,
   "/tools/payload-redactor": ShieldCheck,
   "/tools/jwt-decoder": KeyRound,

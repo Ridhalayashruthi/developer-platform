@@ -1,0 +1,10 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { compareContracts } from "../src/features/tools/api-contract-checker/compare.ts";
+test("ignores value-only changes",()=>assert.deepEqual(compareContracts('{"id":1,"name":"A"}','{"id":2,"name":"B"}'),[]));
+test("detects type and missing field",()=>{let r=compareContracts('{"id":1,"name":"A"}','{"id":"1"}');assert.ok(r.some(c=>c.path==='$["id"]'&&c.kind==="type-change"));assert.ok(r.some(c=>c.path==='$["name"]'&&c.kind==="missing"));});
+test("detects less consistently present fields despite array ordering",()=>{let r=compareContracts('[{"x":1},{"x":2}]','[{"x":1},{}]');assert.ok(r.some(c=>c.path==='$[]["x"]'&&c.kind==="less-present"));});
+test("empty arrays are uncertain",()=>assert.ok(compareContracts('[{"x":1}]','[]').every(x=>x.kind==="uncertain")));
+test("null differs from object; new fields and union types identified",()=>{let r=compareContracts('[{"x":null}]','[{"x":null,"y":2},{"x":{}}]');assert.ok(r.some(c=>c.kind==="type-added"));assert.ok(r.some(c=>c.kind==="added"));});
+test("path escaping and no values leaked",()=>{let r=compareContracts('{"a.b":"PRIVATE"}','{"a.b":123}');assert.equal(r[0].path,'$["a.b"]');assert.doesNotMatch(JSON.stringify(r),/PRIVATE/);});
+test("invalid and large input rejected",()=>{assert.throws(()=>compareContracts('{','{}'));assert.throws(()=>compareContracts(' '.repeat(500001),'{}'));});

@@ -11,6 +11,16 @@ export interface ToolItem {
 
 export const tools: ToolItem[] = [
   {
+    title: "API Contract Checker",
+    description: "Compare JSON response shapes to spot missing fields, changed types, and inconsistent array items before releasing. Export a local, value-free review.",
+    icon: "🔍",
+    href: "/tools/api-contract-checker",
+    category: "dev",
+    available: true,
+    featured: true,
+    badge: "New",
+  },
+  {
     title: "DevDocuSign (PDF Signer)",
     description:
       "Draw or type signatures, drag to position across multi-page PDFs, and export locally with zero file uploads.",
